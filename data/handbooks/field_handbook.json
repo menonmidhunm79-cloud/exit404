@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "handbook_id": "hb_field_basics",
+  "title": "Field Handbook — Digital Investigation Basics",
+  "entries": [
+    {
+      "entry_id": "hb_001",
+      "topic": "Chain of Custody",
+      "body": "Record who collected each item of evidence, when, and how. Hash every file at collection so later tampering can be detected.",
+      "related_evidence_types": [
+        "log_file",
+        "device_image",
+        "file_metadata"
+      ]
+    },
+    {
+      "entry_id": "hb_002",
+      "topic": "Reading Authentication Logs",
+      "body": "Look for impossible travel, unfamiliar IP ranges, MFA resets shortly before privileged actions, and logins outside a user's normal hours.",
+      "related_evidence_types": [
+        "log_file"
+      ]
+    },
+    {
+      "entry_id": "hb_003",
+      "topic": "Spotting Phishing",
+      "body": "Compare the sender domain character by character, inspect Reply-To headers, and treat urgency as a warning sign rather than a reason to act.",
+      "related_evidence_types": [
+        "email"
+      ]
+    },
+    {
+      "entry_id": "hb_004",
+      "topic": "Timeline Reconstruction",
+      "body": "Normalise every timestamp to one time zone before comparing sources. Clock skew between systems can make cause appear after effect.",
+      "related_evidence_types": [
+        "log_file",
+        "network_capture",
+        "file_metadata"
+      ]
+    },
+    {
+      "entry_id": "hb_005",
+      "topic": "Following the Money",
+      "body": "Map each transfer from source to destination. New beneficiaries, round amounts and bursts of activity in short windows are classic signs of mule accounts.",
+      "related_evidence_types": [
+        "financial_record"
+      ]
+    },
+    {
+      "entry_id": "hb_006",
+      "topic": "Handling Ransomware Incidents",
+      "body": "Isolate affected systems, preserve memory and disk images before rebooting, and never contact the attacker without legal and leadership approval.",
+      "related_evidence_types": [
+        "screenshot",
+        "device_image"
+      ]
+    }
+  ]
+}

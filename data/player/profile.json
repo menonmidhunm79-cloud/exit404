@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "player_id": "det_0404",
+  "display_name": "Aarav Sen",
+  "callsign": "NULLPOINT",
+  "badge_number": "CCC-0404",
+  "unit": "Cyber Crime Cell — Bengaluru Division",
+  "joined": "2026-11-14",
+  "portrait_asset": "detective.svg",
+  "rank_id": "rank_01",
+  "xp": 150,
+  "active_case_id": null,
+  "preview_values": true,
+  "stats": {
+    "cases_solved": 0,
+    "cases_attempted": 0,
+    "evidence_examined": 0,
+    "accuracy_pct": 0,
+    "hours_on_duty": 0,
+    "streak_days": 1
+  },
+  "achievements": [
+    {
+      "achievement_id": "ach_badge_issued",
+      "title": "Badge Issued",
+      "description": "Joined the Cyber Crime Cell.",
+      "icon": "ach_badge.svg",
+      "unlocked": true,
+      "unlocked_at": "2026-11-14"
+    },
+    {
+      "achievement_id": "ach_first_case",
+      "title": "First Light",
+      "description": "Close your first investigation.",
+      "icon": "ach_case.svg",
+      "unlocked": false,
+      "unlocked_at": null
+    },
+    {
+      "achievement_id": "ach_sharp_eye",
+      "title": "Sharp Eye",
+      "description": "Find every critical clue in a single case.",
+      "icon": "ach_eye.svg",
+      "unlocked": false,
+      "unlocked_at": null
+    },
+    {
+      "achievement_id": "ach_clean_record",
+      "title": "Clean Record",
+      "description": "Solve a case without a wrong accusation.",
+      "icon": "ach_shield.svg",
+      "unlocked": false,
+      "unlocked_at": null
+    },
+    {
+      "achievement_id": "ach_against_clock",
+      "title": "Against the Clock",
+      "description": "Beat a case's time-bonus threshold.",
+      "icon": "ach_clock.svg",
+      "unlocked": false,
+      "unlocked_at": null
+    },
+    {
+      "achievement_id": "ach_network_ghost",
+      "title": "Network Ghost",
+      "description": "Close all four cases in the library.",
+      "icon": "ach_network.svg",
+      "unlocked": false,
+      "unlocked_at": null
+    }
+  ]
+}

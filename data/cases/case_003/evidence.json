@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_003",
+  "evidence": [
+    {
+      "evidence_id": "ev_201_scheduler_table",
+      "title": "Records Server Job Scheduler",
+      "type": "file_metadata",
+      "source": "EHR application server",
+      "collected_at": "2026-12-02T01:15:00+05:30",
+      "unlocked_by_default": true,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Scheduled jobs on the electronic health record server, with owners and last-modified times.",
+      "linked_characters": [
+        "char_owen_pereira",
+        "char_nisha_varma"
+      ],
+      "integrity_hash": "sha256:2d7f4a9c1e6b3d8f5a2c7e4b9d1f6a3c8e5b2d7f4a9c1e6b3d8f5a2c7e4b9d1f",
+      "clues": [
+        {
+          "clue_id": "clue_201_job",
+          "text": "A job named ehr_cleanup runs daily at 23:47 and was last edited from the IT office.",
+          "is_critical": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_202_ntp_capture",
+      "title": "Time Synchronisation Capture",
+      "type": "network_capture",
+      "source": "Hospital core switch mirror port",
+      "collected_at": "2026-12-02T02:40:00+05:30",
+      "unlocked_by_default": false,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Network capture of time-sync traffic between the records server and its time sources.",
+      "linked_characters": [
+        "char_owen_pereira"
+      ],
+      "integrity_hash": "sha256:6a1c8e3f5b2d9a7c4e1f6b8d3a5c2e9f7b4d1a6c8e3f5b2d9a7c4e1f6b8d3a5c",
+      "clues": [
+        {
+          "clue_id": "clue_202_skew",
+          "text": "The records server ignored the hospital time source and synced to an internal host instead.",
+          "is_critical": true
+        }
+      ]
+    }
+  ]
+}

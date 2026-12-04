@@ -1,0 +1,590 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "scenario_003",
+  "case_id": "case_003",
+  "title": "The Still Hour",
+  "setting": {
+    "location": "St. Aurelia General, IT basement",
+    "time_of_day": "night",
+    "atmosphere": "Humming generators, a wall clock that is two minutes fast, and corridors that smell of antiseptic.",
+    "background_asset": null,
+    "ambient_sound": null
+  },
+  "entry_scene": "scene_intro",
+  "routes": {
+    "core": "Command",
+    "records": "Audit Trail",
+    "people": "Interviews",
+    "clock": "Time Sync",
+    "shadow": "Hidden Lead",
+    "finale": "Resolution"
+  },
+  "objectives": [
+    {
+      "objective_id": "obj3_account_use",
+      "text": "Establish whether Dr. Varma's account was used by someone else.",
+      "briefing_index": 0
+    },
+    {
+      "objective_id": "obj3_why_1147",
+      "text": "Determine why every change happens at 11:47 PM.",
+      "briefing_index": 1
+    },
+    {
+      "objective_id": "obj3_audit_trail",
+      "text": "Restore confidence in the audit trail.",
+      "briefing_index": 2
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_intro",
+      "title": "Clockwork",
+      "kind": "standard",
+      "route": "core",
+      "location": "St. Aurelia General Hospital, Kochi",
+      "speaker_id": "char_mira_kade",
+      "narration": "The audit log scrolls past: the same timestamp, night after night.",
+      "dialogue": [
+        "Nobody is that punctual. Except a machine."
+      ],
+      "unlocks_evidence": [
+        "ev_201_scheduler_table"
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_003_doctor",
+          "label": "Speak to Dr. Varma",
+          "description": "The account in the audit trail is hers.",
+          "next_scene": "scene_doctor"
+        },
+        {
+          "choice_id": "ch_003_scheduler",
+          "label": "Open the records server's job scheduler",
+          "description": "If a machine is punctual, find the machine.",
+          "next_scene": "scheduler_review"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_doctor",
+      "title": "Alibi in Scrubs",
+      "kind": "standard",
+      "route": "people",
+      "location": "Surgical wing",
+      "speaker_id": "char_nisha_varma",
+      "narration": "She has not slept in two days, and she is angry.",
+      "dialogue": [
+        "I was holding a scalpel at 11:47. Ask anyone in theatre three.",
+        "Every one of those changes has my name on it. None of them are mine."
+      ],
+      "unlocks_evidence": [
+        "ev_202_ntp_capture"
+      ],
+      "on_enter": {
+        "set_flags": [
+          "alibi_heard"
+        ]
+      },
+      "choices": [
+        {
+          "choice_id": "ch_003_check_alibi",
+          "label": "Test her alibi against the records",
+          "description": "Theatre schedule, audit log, mail relay.",
+          "next_scene": "alibi_check"
+        },
+        {
+          "choice_id": "ch_003_doctor_to_warroom",
+          "label": "Regroup in the IT basement",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "alibi_check",
+      "title": "Three Independent Records",
+      "kind": "standard",
+      "route": "records",
+      "location": "IT basement",
+      "speaker_id": "char_mira_kade",
+      "narration": "You line up three systems that never talk to each other. The theatre schedule books Dr. Varma into THEATRE-3 from 22:50 to 00:40 every night from 24 to 30 November. The 23:47 changes under her account were made from workstation IT-04 — an IT workstation, not her theatre terminal. The automatic change summaries mailed to her afterwards were sent from IT-04 as well.",
+      "dialogue": [
+        "Her account. Not her hands. Not her room.",
+        "So who sits at IT-04?"
+      ],
+      "on_enter": {
+        "set_flags": [
+          "account_misused"
+        ],
+        "complete_objectives": [
+          "obj3_account_use"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_003_alibi_to_scheduler",
+          "label": "Open the job scheduler",
+          "next_scene": "scheduler_review"
+        },
+        {
+          "choice_id": "ch_003_alibi_to_warroom",
+          "label": "Regroup in the IT basement",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "scheduler_review",
+      "title": "The 23:47 Job",
+      "kind": "standard",
+      "route": "records",
+      "location": "EHR application server",
+      "speaker_id": "char_mira_kade",
+      "narration": "The scheduler lists a job named ehr_cleanup. It runs daily at 23:47, and its last edit came from the IT office. Every record change in the audit trail lands in that minute on the server clock.",
+      "dialogue": [
+        "There's your 11:47. Not a person. A job.",
+        "A job runs under somebody's credentials. Whose — and why does the log trust its clock?"
+      ],
+      "on_enter": {
+        "set_flags": [
+          "cleanup_job_found"
+        ],
+        "complete_objectives": [
+          "obj3_why_1147"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_003_check_clock",
+          "label": "Check the server's clock",
+          "description": "Either the logs are lying, or the clock is.",
+          "next_scene": "clock_check"
+        },
+        {
+          "choice_id": "ch_003_scheduler_to_warroom",
+          "label": "Regroup in the IT basement",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "clock_check",
+      "title": "Two Clocks",
+      "kind": "standard",
+      "route": "clock",
+      "location": "Core switch mirror port",
+      "speaker_id": "char_mira_kade",
+      "narration": "The time-synchronisation capture shows the records server ignoring the hospital's time source and syncing to an internal host instead. Measured against the audit proxy's synchronised clock, the server runs 132 seconds ahead.",
+      "dialogue": [
+        "Someone moved the clock, so the log tells a tidy story.",
+        "Jobs and time sources aren't settings doctors touch."
+      ],
+      "unlocks_evidence": [
+        "ev_202_ntp_capture"
+      ],
+      "on_enter": {
+        "set_flags": [
+          "clock_skew_found"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_003_clock_to_admin",
+          "label": "Find out who controls the jobs and the clock",
+          "next_scene": "admin_link"
+        },
+        {
+          "choice_id": "ch_003_clock_to_warroom",
+          "label": "Regroup in the IT basement",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "it_office",
+      "title": "The Man Who Keeps the Servers Alive",
+      "kind": "optional",
+      "route": "people",
+      "location": "IT office",
+      "speaker_id": "char_owen_pereira",
+      "narration": "Owen Pereira's desk is a wall of monitors and spare parts. He doesn't stand up.",
+      "dialogue": [
+        "ehr_cleanup is housekeeping. Every records server has one.",
+        "The clock syncs. Everything here syncs. If it didn't, I'd know."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "owen_questioned"
+        ]
+      },
+      "choices": [
+        {
+          "choice_id": "ch_003_owen_to_warroom",
+          "label": "Regroup in the IT basement",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "admin_link",
+      "title": "Who Holds the Clock",
+      "kind": "hidden",
+      "route": "shadow",
+      "location": "Records server configuration",
+      "locked": true,
+      "unlock_when": {
+        "all": [
+          {
+            "flag": "cleanup_job_found"
+          },
+          {
+            "flag": "clock_skew_found"
+          }
+        ]
+      },
+      "speaker_id": "char_mira_kade",
+      "narration": "The scheduled job and the server's time source are both administrator settings on the records server, and the job was last edited from the IT office. The systems administrator is Owen Pereira. The job did not log in as him: it ran under a cached copy of Dr. Varma's credentials, so every change it made carried her name.",
+      "dialogue": [
+        "The job, the clock and the credentials. All three explained, and all three point to one desk.",
+        "Now you can name someone."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "owen_linked"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_003_admin_to_warroom",
+          "label": "Take it to the IT basement",
+          "description": "This changes the story.",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "war_room",
+      "title": "The IT Basement",
+      "kind": "shared",
+      "route": "core",
+      "location": "IT basement",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira has commandeered a desk under the humming generators. The wall clock above her is two minutes fast. She keeps looking at it.",
+      "dialogue": [
+        "Talk to me. What do we actually know?",
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "She says she was in theatre. Saying isn't proving.",
+          "if": {
+            "all": [
+              {
+                "flag": "alibi_heard"
+              },
+              {
+                "not": {
+                  "flag": "account_misused"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "Her account, used from IT-04 while she was in THEATRE-3. Somebody borrowed her name.",
+          "if": {
+            "flag": "account_misused"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "ehr_cleanup, daily at 23:47. That's the why.",
+          "if": {
+            "flag": "cleanup_job_found"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "And a server 132 seconds ahead, synced to the wrong host.",
+          "if": {
+            "flag": "clock_skew_found"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "The job and the clock both sit on the systems administrator's side of the fence.",
+          "if": {
+            "flag": "owen_linked"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "That's thin. I'm not naming anyone at a hospital on a hunch.",
+          "if": {
+            "counter": "leads",
+            "lt": 2
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_003_warroom_doctor",
+          "label": "Speak to Dr. Varma",
+          "next_scene": "scene_doctor"
+        },
+        {
+          "choice_id": "ch_003_warroom_alibi",
+          "label": "Test the alibi against the records",
+          "next_scene": "alibi_check"
+        },
+        {
+          "choice_id": "ch_003_warroom_scheduler",
+          "label": "Open the job scheduler",
+          "next_scene": "scheduler_review"
+        },
+        {
+          "choice_id": "ch_003_warroom_clock",
+          "label": "Check the server's clock",
+          "next_scene": "clock_check"
+        },
+        {
+          "choice_id": "ch_003_warroom_owen",
+          "label": "Talk to the systems administrator",
+          "description": "Owen Pereira runs the servers.",
+          "tone": "optional",
+          "next_scene": "it_office"
+        },
+        {
+          "choice_id": "ch_003_warroom_admin",
+          "label": "Lay out who controls the jobs and the clock",
+          "next_scene": "admin_link"
+        },
+        {
+          "choice_id": "ch_003_restore",
+          "label": "Secure the audit trail",
+          "description": "Make the log trustworthy again before tonight's run.",
+          "conditions": {
+            "flag": "clock_skew_found"
+          },
+          "show_when_locked": true,
+          "locked_hint": "You can't fix a clock you haven't measured. Find out what is wrong with the server's time first.",
+          "next_scene": "restore_trail"
+        },
+        {
+          "choice_id": "ch_003_premature_accuse",
+          "label": "Go straight to an accusation",
+          "description": "Name someone now.",
+          "tone": "risky",
+          "next_scene": "accusation"
+        }
+      ]
+    },
+    {
+      "scene_id": "restore_trail",
+      "title": "Before 11:47 Comes Again",
+      "kind": "standard",
+      "route": "finale",
+      "location": "Records server console",
+      "speaker_id": "char_mira_kade",
+      "narration": "Tonight's run is scheduled. The skewed server, the job and the original logs are all still in place, and every one of them is evidence.",
+      "dialogue": [
+        "Fix it properly, or fix it fast. Fast destroys what we'll need in court."
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_003_secure_trail",
+          "label": "Preserve, resync and suspend",
+          "description": "Copy the original logs and settings, point the server back at the hospital time source, and suspend ehr_cleanup.",
+          "tone": "careful",
+          "next_scene": "accusation",
+          "effects": {
+            "set_flags": [
+              "trail_secured"
+            ],
+            "complete_objectives": [
+              "obj3_audit_trail"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_003_quick_reset",
+          "label": "Just reset the clock now",
+          "description": "Correct the time and move on.",
+          "tone": "risky",
+          "next_scene": "accusation",
+          "effects": {
+            "set_flags": [
+              "clock_reset_only"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "accusation",
+      "title": "Name the Hour",
+      "kind": "standard",
+      "route": "finale",
+      "location": "IT basement",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira turns away from the clock. Whatever you say next goes in a report the hospital board will read line by line.",
+      "dialogue": [
+        "Time to commit. Who changed those records?",
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "You haven't explained the job, the clock and the credentials together. I hope you're sure.",
+          "if": {
+            "not": {
+              "flag": "owen_linked"
+            }
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "And the job is still scheduled for tonight.",
+          "if": {
+            "not": {
+              "flag": "trail_secured"
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_003_accuse_owen",
+          "label": "Accuse Owen Pereira",
+          "description": "The administrator who controls the jobs and the clock.",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "accused_owen"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_003_accuse_varma",
+          "label": "Accuse Dr. Nisha Varma",
+          "description": "The audit trail names her account.",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "accused_varma"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_003_hold_case",
+          "label": "Hold — request more time",
+          "description": "Don't name anyone you can't prove.",
+          "tone": "careful",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "case_held"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending_id": "end_003_still_hour_broken",
+      "title": "The Still Hour, Broken",
+      "outcome": "success",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "flag": "accused_owen"
+          },
+          {
+            "flag": "account_misused"
+          },
+          {
+            "flag": "cleanup_job_found"
+          },
+          {
+            "flag": "clock_skew_found"
+          },
+          {
+            "flag": "owen_linked"
+          },
+          {
+            "flag": "trail_secured"
+          }
+        ]
+      },
+      "summary": "Your file explained all of it: ehr_cleanup firing at 23:47, a records server 132 seconds ahead after being pointed at an internal host, and a cached copy of Dr. Varma's credentials that put her name on changes she never made. The originals were preserved before the clock was corrected. Owen Pereira was charged; Dr. Varma was cleared in writing.",
+      "epilogue": "St. Aurelia restored the server's time source, rotated every cached credential and added independent time checks to the audit trail. Nothing changed at 11:47 again."
+    },
+    {
+      "ending_id": "end_003_trail_unrestored",
+      "title": "Right Name, Broken Clock",
+      "outcome": "partial",
+      "priority": 20,
+      "conditions": {
+        "all": [
+          {
+            "flag": "accused_owen"
+          },
+          {
+            "flag": "account_misused"
+          },
+          {
+            "flag": "cleanup_job_found"
+          },
+          {
+            "flag": "clock_skew_found"
+          },
+          {
+            "flag": "owen_linked"
+          }
+        ]
+      },
+      "summary": "Your case against Owen Pereira was sound, and Dr. Varma was cleared. But the audit trail was not secured before it was touched, so the hospital could not say with confidence which of its records had been changed.",
+      "epilogue": "Months of patient records had to be re-verified by hand."
+    },
+    {
+      "ending_id": "end_003_shaky_case",
+      "title": "A Name Without a Mechanism",
+      "outcome": "partial",
+      "priority": 30,
+      "conditions": {
+        "flag": "accused_owen"
+      },
+      "summary": "You named Owen Pereira, but the file did not explain the job, the clock and the credentials together. Without the mechanism, the board would not act on a hunch about the man who keeps their servers running.",
+      "epilogue": "Owen was moved to another role pending review. The 11:47 job was disabled; the question of who wrote it stayed open."
+    },
+    {
+      "ending_id": "end_003_wrong_doctor",
+      "title": "The Log Lied",
+      "outcome": "failure",
+      "priority": 40,
+      "conditions": {
+        "flag": "accused_varma"
+      },
+      "summary": "You accused Dr. Nisha Varma on the strength of a log you hadn't tested. The theatre schedule and a room full of witnesses put her in THEATRE-3 at 11:47, and the changes came from an IT workstation. She had done nothing wrong.",
+      "epilogue": "She was cleared within a day and received a formal apology. The real cause kept running at 11:47."
+    },
+    {
+      "ending_id": "end_003_cold_case",
+      "title": "The Clock Keeps Ticking",
+      "outcome": "failure",
+      "priority": 100,
+      "summary": "No one was named. At 11:47 that night, the records changed again.",
+      "epilogue": "The file was reassigned with a note: 'Check the clock before you check the people.'"
+    }
+  ]
+}

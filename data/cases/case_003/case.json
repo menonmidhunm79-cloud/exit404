@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_003",
+  "case_number": "003",
+  "sequence": 3,
+  "title": "The 11:47 Mystery",
+  "codename": "OPERATION STILL HOUR",
+  "status": "locked",
+  "difficulty": "specialist",
+  "estimated_minutes": 45,
+  "classification": "Data Tampering / Log Manipulation",
+  "scenario_id": "scenario_003",
+  "cover_asset": "case_003.svg",
+  "synopsis": "Every night at exactly 11:47 PM, patient records at St. Aurelia General change by themselves. The audit trail names Dr. Nisha Varma — who was in surgery each time, with a theatre full of witnesses. Either the logs are lying, or the clock is.",
+  "briefing": {
+    "issued_by": "char_mira_kade",
+    "location": "St. Aurelia General Hospital, Kochi",
+    "incident_time": "2026-12-01T23:47:00+05:30",
+    "objectives": [
+      "Establish whether Dr. Varma's account was used by someone else.",
+      "Determine why every change happens at 11:47 PM.",
+      "Restore confidence in the audit trail."
+    ]
+  },
+  "characters": [
+    "char_mira_kade",
+    "char_nisha_varma",
+    "char_owen_pereira"
+  ],
+  "evidence_ids": [
+    "ev_201_scheduler_table",
+    "ev_202_ntp_capture"
+  ],
+  "solution": {
+    "culprit_id": "char_owen_pereira",
+    "accomplice_id": null,
+    "key_evidence": [
+      "ev_201_scheduler_table",
+      "ev_202_ntp_capture"
+    ],
+    "explanation": "Owen Pereira scheduled a maintenance job that ran under a cached copy of Dr. Varma's credentials and shifted the records server clock so the logs appeared consistent."
+  },
+  "scoring": {
+    "max_score": 2200,
+    "time_bonus_threshold_minutes": 40,
+    "wrong_accusation_penalty": 550
+  },
+  "tags": [
+    "log-tampering",
+    "healthcare",
+    "time-skew"
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "characters": [
+    {
+      "character_id": "char_mira_kade",
+      "name": "Mira Kade",
+      "role": "ally",
+      "title": "Lead Investigator, Cyber Crime Cell",
+      "age": 41,
+      "portrait_asset": "char_mira_kade.svg",
+      "accent_color": "#18C8D9",
+      "bio": "Twenty years chasing ghosts through server logs. Speaks in short sentences and never repeats them.",
+      "traits": [
+        "methodical",
+        "blunt",
+        "protective"
+      ],
+      "appears_in": [
+        "case_001",
+        "case_002",
+        "case_003",
+        "case_004"
+      ],
+      "trust_level": 90
+    },
+    {
+      "character_id": "char_arjun_rao",
+      "name": "Arjun Rao",
+      "role": "victim",
+      "title": "Chief Financial Officer, Halcyon Pay",
+      "age": 52,
+      "portrait_asset": "char_arjun_rao.svg",
+      "accent_color": "#E6AA48",
+      "bio": "Built Halcyon's treasury from a spreadsheet. Trusts email more than he should.",
+      "traits": [
+        "proud",
+        "busy",
+        "careless with security"
+      ],
+      "appears_in": [
+        "case_001"
+      ],
+      "trust_level": 60
+    },
+    {
+      "character_id": "char_lena_fischer",
+      "name": "Lena Fischer",
+      "role": "witness",
+      "title": "Night-Shift Operations Analyst",
+      "age": 27,
+      "portrait_asset": "char_lena_fischer.svg",
+      "accent_color": "#2389FF",
+      "bio": "Noticed the batch sizes were wrong. Nobody listened.",
+      "traits": [
+        "observant",
+        "anxious",
+        "honest"
+      ],
+      "appears_in": [
+        "case_001"
+      ],
+      "trust_level": 75
+    },
+    {
+      "character_id": "char_sam_okoro",
+      "name": "Sam Okoro",
+      "role": "suspect",
+      "title": "Contract Penetration Tester",
+      "age": 34,
+      "portrait_asset": "char_sam_okoro.svg",
+      "accent_color": "#F05252",
+      "bio": "Hired last quarter to test Halcyon's defences. His contract ended two weeks ago. His access didn't.",
+      "traits": [
+        "charming",
+        "evasive",
+        "technically gifted"
+      ],
+      "appears_in": [
+        "case_001"
+      ],
+      "trust_level": 30
+    },
+    {
+      "character_id": "char_priya_menon",
+      "name": "Priya Menon",
+      "role": "victim",
+      "title": "Head of Merchant Operations, VaultLine",
+      "age": 38,
+      "portrait_asset": "char_priya_menon.svg",
+      "accent_color": "#E6AA48",
+      "bio": "Knows every merchant by name. Takes every lost rupee personally.",
+      "traits": [
+        "meticulous",
+        "impatient",
+        "loyal"
+      ],
+      "appears_in": [
+        "case_002"
+      ],
+      "trust_level": 70
+    },
+    {
+      "character_id": "char_victor_hale",
+      "name": "Victor Hale",
+      "role": "suspect",
+      "title": "Senior Integration Engineer, VaultLine",
+      "age": 31,
+      "portrait_asset": "char_victor_hale.svg",
+      "accent_color": "#F05252",
+      "bio": "Wrote half the refund service. Says the other half is someone else's problem.",
+      "traits": [
+        "brilliant",
+        "defensive",
+        "careless"
+      ],
+      "appears_in": [
+        "case_002"
+      ],
+      "trust_level": 35
+    },
+    {
+      "character_id": "char_dev_iyer",
+      "name": "Dev Iyer",
+      "role": "witness",
+      "title": "Customer Support Lead, VaultLine",
+      "age": 26,
+      "portrait_asset": "char_dev_iyer.svg",
+      "accent_color": "#2389FF",
+      "bio": "Fielded the first confused calls from customers who received refunds they never requested.",
+      "traits": [
+        "empathetic",
+        "nervous",
+        "thorough"
+      ],
+      "appears_in": [
+        "case_002"
+      ],
+      "trust_level": 65
+    },
+    {
+      "character_id": "char_nisha_varma",
+      "name": "Dr. Nisha Varma",
+      "role": "witness",
+      "title": "Chief of Surgery, St. Aurelia General",
+      "age": 47,
+      "portrait_asset": "char_nisha_varma.svg",
+      "accent_color": "#18C8D9",
+      "bio": "Her login is all over the tampered records. Her alibi is a theatre full of witnesses.",
+      "traits": [
+        "exacting",
+        "exhausted",
+        "furious"
+      ],
+      "appears_in": [
+        "case_003"
+      ],
+      "trust_level": 70
+    },
+    {
+      "character_id": "char_owen_pereira",
+      "name": "Owen Pereira",
+      "role": "suspect",
+      "title": "Systems Administrator, St. Aurelia General",
+      "age": 39,
+      "portrait_asset": "char_owen_pereira.svg",
+      "accent_color": "#F05252",
+      "bio": "Keeps the hospital's servers alive on a budget nobody else would accept. Keeps his own schedule, too.",
+      "traits": [
+        "quiet",
+        "resourceful",
+        "resentful"
+      ],
+      "appears_in": [
+        "case_003"
+      ],
+      "trust_level": 40
+    },
+    {
+      "character_id": "char_rhea_kapoor",
+      "name": "Rhea Kapoor",
+      "role": "ally",
+      "title": "Chief Information Security Officer, Hyderabad Metro Authority",
+      "age": 44,
+      "portrait_asset": "char_rhea_kapoor.svg",
+      "accent_color": "#18C8D9",
+      "bio": "Has warned the city council about this exact scenario three times in writing.",
+      "traits": [
+        "decisive",
+        "frustrated",
+        "principled"
+      ],
+      "appears_in": [
+        "case_004"
+      ],
+      "trust_level": 80
+    },
+    {
+      "character_id": "char_tomas_reyes",
+      "name": "Tomás Reyes",
+      "role": "suspect",
+      "title": "Field Engineer, SignalCore Systems",
+      "age": 36,
+      "portrait_asset": "char_tomas_reyes.svg",
+      "accent_color": "#E6AA48",
+      "bio": "Installed the signal controllers. Insists they are unbreakable.",
+      "traits": [
+        "confident",
+        "stubborn",
+        "cooperative"
+      ],
+      "appears_in": [
+        "case_004"
+      ],
+      "trust_level": 50
+    },
+    {
+      "character_id": "char_kestrel",
+      "name": "\"Kestrel\"",
+      "role": "suspect",
+      "title": "Ransomware operator (alias)",
+      "age": null,
+      "portrait_asset": "char_kestrel.svg",
+      "accent_color": "#F05252",
+      "bio": "Known only by a handle and a habit of signing notes with a hand-drawn bird.",
+      "traits": [
+        "patient",
+        "theatrical",
+        "unknown"
+      ],
+      "appears_in": [
+        "case_004"
+      ],
+      "trust_level": 0
+    }
+  ]
+}

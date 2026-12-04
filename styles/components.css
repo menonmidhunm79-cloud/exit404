@@ -1,0 +1,245 @@
+/* =========================================================================
+   EXIT 404 — components.css
+   Cards, chips, labels, lists, diagnostics, and Streamlit widget skins.
+   ========================================================================= */
+
+/* --- Cards --------------------------------------------------------------- */
+.x-card {
+  position: relative;
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  background: linear-gradient(180deg, var(--raised-slate), var(--deep-slate));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.x-card--transmission {
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), var(--glow-cyan);
+}
+
+.x-card--transmission::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  background: linear-gradient(180deg, var(--alert-red), var(--electric-blue));
+}
+
+.x-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: 0.78rem;
+}
+
+.x-card__title {
+  margin: 0 0 var(--space-3);
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.x-card__body {
+  margin: var(--space-3) 0;
+  line-height: 1.7;
+  color: rgba(232, 238, 247, 0.88);
+}
+
+.x-card__footer {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-subtle);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* --- Labels, dots and chips --------------------------------------------- */
+.x-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.x-label--alert { color: var(--alert-red); }
+
+.x-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyber-cyan);
+  box-shadow: 0 0 8px var(--cyber-cyan);
+}
+
+.x-dot--red {
+  background: var(--alert-red);
+  box-shadow: 0 0 8px var(--alert-red);
+}
+
+.x-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.x-chip {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--soft-white);
+  background: rgba(232, 238, 247, 0.06);
+  border: 1px solid rgba(232, 238, 247, 0.14);
+  border-radius: 999px;
+}
+
+.x-chip--amber { color: var(--signal-amber); border-color: rgba(230, 170, 72, 0.45); background: rgba(230, 170, 72, 0.08); }
+.x-chip--blue  { color: var(--electric-blue); border-color: rgba(35, 137, 255, 0.45); background: rgba(35, 137, 255, 0.08); }
+.x-chip--red   { color: var(--alert-red); border-color: rgba(240, 82, 82, 0.45); background: rgba(240, 82, 82, 0.08); }
+.x-chip--cyan  { color: var(--cyber-cyan); border-color: rgba(24, 200, 217, 0.45); background: rgba(24, 200, 217, 0.08); }
+.x-chip--muted { color: var(--text-muted); border-color: rgba(232, 238, 247, 0.12); background: rgba(232, 238, 247, 0.03); }
+
+/* --- Section titles, lists, meta ----------------------------------------- */
+.x-section-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyber-cyan) !important;
+}
+
+.x-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.8;
+}
+
+.x-list li::marker {
+  color: var(--signal-amber);
+  font-family: var(--font-ui);
+}
+
+.x-meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.x-meta dt {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.x-meta dd { margin: 0; }
+
+/* --- Diagnostics --------------------------------------------------------- */
+.x-diag { margin: 0; padding: var(--space-3); }
+
+.x-diag__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--border-subtle);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+}
+
+.x-diag__row:last-child { border-bottom: none; }
+.x-diag__label { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.x-state--ok   { color: var(--cyber-cyan); }
+.x-state--warn { color: var(--signal-amber); }
+.x-state--fail { color: var(--alert-red); }
+
+/* --- Streamlit widget skins --------------------------------------------- */
+.stButton > button {
+  width: 100%;
+  padding: 0.8rem 1.4rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--soft-white);
+  background: linear-gradient(90deg, rgba(35, 137, 255, 0.18), rgba(24, 200, 217, 0.18));
+  border: 1px solid var(--electric-blue);
+  border-radius: var(--radius-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stButton > button:hover {
+  color: var(--soft-white);
+  border-color: var(--cyber-cyan);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-1px);
+}
+
+.stButton > button:focus-visible {
+  outline: 2px solid var(--cyber-cyan);
+  outline-offset: 2px;
+}
+
+/* Primary / secondary variants (selectors cover Streamlit 1.42+ and older markup) */
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="stBaseButton-primary"] {
+  background: linear-gradient(90deg, var(--electric-blue), #1B6FD6);
+  border-color: var(--electric-blue);
+  box-shadow: 0 6px 22px rgba(35, 137, 255, 0.28);
+}
+
+.stButton > button[kind="primary"]:hover,
+.stButton > button[data-testid="stBaseButton-primary"]:hover {
+  background: linear-gradient(90deg, #3A97FF, var(--electric-blue));
+  border-color: var(--cyber-cyan);
+}
+
+.stButton > button p {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.stButton > button:disabled,
+.stButton > button:disabled:hover {
+  color: rgba(232, 238, 247, 0.38);
+  background: rgba(29, 41, 64, 0.55);
+  border-color: rgba(232, 238, 247, 0.12);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Tooltip skin */
+[data-testid="stTooltipContent"] {
+  background: var(--raised-slate);
+  color: var(--soft-white);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-testid="stExpander"] {
+  background: rgba(21, 30, 50, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+[data-testid="stExpander"] summary {
+  font-family: var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}

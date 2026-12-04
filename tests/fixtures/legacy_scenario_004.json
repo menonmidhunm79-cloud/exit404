@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "scenario_004",
+  "case_id": "case_004",
+  "title": "Red Light City",
+  "setting": {
+    "location": "Integrated Traffic Command Centre",
+    "time_of_day": "evening",
+    "atmosphere": "A wall of junction feeds frozen on red, horns outside, and a ransom note glowing on every screen.",
+    "background_asset": null,
+    "ambient_sound": null
+  },
+  "entry_scene": "scene_intro",
+  "scenes": [
+    {
+      "scene_id": "scene_intro",
+      "title": "Gridlock",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira is already on the floor when you arrive.",
+      "dialogue": [
+        "Six hours. Then the price doubles, and the hospitals start calling."
+      ],
+      "unlocks_evidence": [
+        "ev_301_ransom_note"
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_004_ciso",
+          "label": "Brief with the city CISO",
+          "next_scene": "scene_ciso"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_ciso",
+      "title": "Control Room",
+      "speaker_id": "char_rhea_kapoor",
+      "narration": "Rhea hands you a seized controller in an evidence bag.",
+      "dialogue": [
+        "The vendor says this box can't be reprogrammed remotely. Prove them wrong."
+      ],
+      "unlocks_evidence": [
+        "ev_302_firmware_image"
+      ],
+      "choices": []
+    }
+  ]
+}

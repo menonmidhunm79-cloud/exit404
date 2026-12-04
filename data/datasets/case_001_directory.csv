@@ -1,0 +1,23 @@
+account,owner,department,employment_type,status,contract_end,groups
+a.menon,A Menon,treasury,employee,ACTIVE,,staff
+k.bhat,K Bhat,treasury,employee,ACTIVE,,staff
+s.raman,S Raman,treasury,employee,ACTIVE,,staff
+r.iyer,R Iyer,engineering,employee,ACTIVE,,staff
+p.shah,P Shah,engineering,employee,ACTIVE,,staff
+n.joshi,N Joshi,engineering,employee,ACTIVE,,staff
+m.dsouza,M Dsouza,risk,employee,ACTIVE,,staff
+t.george,T George,risk,employee,ACTIVE,,staff
+v.nair,V Nair,support,employee,ACTIVE,,staff
+h.kapoor,H Kapoor,support,employee,ACTIVE,,staff
+j.thomas,J Thomas,finance,employee,ACTIVE,,staff
+l.pinto,L Pinto,finance,employee,ACTIVE,,staff
+lena.fischer,Lena Fischer,operations,employee,ACTIVE,,staff
+shift.lead,Shift Lead,operations,employee,ACTIVE,,staff
+d.rao,D Rao,operations,employee,ACTIVE,,staff
+arjun.rao,Arjun Rao,executive,employee,ACTIVE,,staff
+svc_batch,Settlement batch service,platform,service,ACTIVE,,batch-runners
+s.okoro_ext,Sam Okoro,security,contractor,ACTIVE,2026-10-31,settlement-approvers;vpn-contractors
+q.lim_ext,Quinn Lim,engineering,contractor,ACTIVE,2027-03-31,vpn-contractors
+b.adeyemi_ext,Bola Adeyemi,risk,contractor,DISABLED,2026-09-30,vpn-contractors
+f.costa_ext,Fia Costa,engineering,contractor,ACTIVE,2026-12-31,vpn-contractors
+e.watts_ext,Ed Watts,support,contractor,ACTIVE,2027-01-15,

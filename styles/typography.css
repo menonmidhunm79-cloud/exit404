@@ -1,0 +1,98 @@
+/* =========================================================================
+   EXIT 404 — typography.css  (Phase 3.1 type system)
+   Loaded after the component/screen sheets so it is the final authority
+   on font families. Sizes and letter-spacing stay with each component.
+
+   --font-display  Orbitron → Tektur   logo, major titles, cinematic headings
+   --font-ui       Rajdhani → Jura     navigation, interface headings, buttons, labels
+   --font-body     Sora     → Outfit   dialogue, narration, descriptions
+   --font-mono     IBM Plex Mono       terminal text, IPs, timestamps, logs, IDs
+
+   Rules: uppercase + tracking only on short UI labels; paragraphs stay in
+   sentence case; body text never below 0.86rem.
+   ========================================================================= */
+
+/* --- Base: readable body text everywhere ---------------------------------- */
+.stApp,
+.stApp [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stMarkdownContainer"] li,
+.stApp .x-card__body, .stApp .x-case-card__synopsis, .stApp .x-char-card__bio,
+.stApp .x-situation .x-typewriter, .stApp .x-scene__narration, .stApp .x-line__text,
+.stApp .x-choice__desc, .stApp .x-discovery__text, .stApp .x-guide__body,
+.stApp .x-ending__summary, .stApp .x-ending__epilogue, .stApp .x-empty__body,
+.stApp .x-achievement__desc, .stApp .x-objective__text, .stApp .x-check__text,
+.stApp .x-alert, .stApp .x-fact__value, .stApp .x-manifest__title, .stApp .x-record__title,
+.stApp .x-meta dd, .stApp .x-screen-header__subtitle, .stApp .x-hero__tagline,
+.stApp .x-evdetail__summary, .stApp .x-evdetail__clue-text, .stApp .x-speaker-intro__bio,
+.stApp .x-decision__desc, .stApp .x-mission__text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* --- Display: logo and major titles -------------------------------------- */
+.stApp h1, .stApp .x-hero__title, .stApp .x-screen-header__title, .stApp .x-mission-banner__title,
+.stApp .x-case-card__title, .stApp .x-scene__title, .stApp .x-ending__title, .stApp .x-console-head__title,
+.stApp .x-brand__name, .stApp .x-intro__logo, .stApp .x-player__name, .stApp .x-stat__value,
+.stApp .x-division__value, .stApp .x-console-head__value, .stApp .x-ending__value, .stApp .x-card__title,
+.stApp .x-graph-head__value, .stApp .x-ring__value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.stApp .x-hero__title, .stApp .x-intro__logo { letter-spacing: 0.12em; }
+
+/* --- Interface: navigation, headings, buttons, labels ---------------------- */
+.stApp h2, .stApp h3, .stApp h4,
+.stApp .stButton button p, .stApp [data-testid="stExpander"] summary p,
+.stApp [data-baseweb="tab"] p, .stApp [data-testid="stPills"] button p, .stApp [data-testid="stWidgetLabel"] p,
+.stApp .x-heading__title, .stApp .x-heading__kicker, .stApp .x-eyebrow, .stApp .x-chip, .stApp .x-label,
+.stApp .x-brand__screen, .stApp .x-hero__subtitle, .stApp .x-section-title,
+.stApp .x-char-card__name, .stApp .x-char-card__title, .stApp .x-char-card__role, .stApp .x-line__name,
+.stApp .x-stat__label, .stApp .x-fact__label, .stApp .x-meta dt, .stApp .x-xp__rank, .stApp .x-xp__caption,
+.stApp .x-difficulty__label, .stApp .x-objective__state, .stApp .x-objective__index, .stApp .x-manifest__type,
+.stApp .x-division__label, .stApp .x-ladder__title, .stApp .x-achievement__title, .stApp .x-achievement__stamp,
+.stApp .x-guide__topic, .stApp .x-empty__title, .stApp .x-notice, .stApp .x-card__footer, .stApp .x-footer,
+.stApp .x-console-head__label, .stApp .x-route__label, .stApp .x-route-legend, .stApp .x-node__tag,
+.stApp .x-choice__lock, .stApp .x-ending-card__outcome, .stApp .x-ending-card__title, .stApp .x-ending__label,
+.stApp .x-path__step, .stApp .x-meter__label, .stApp .x-case-card__codename, .stApp .x-scene__location,
+.stApp .x-gnode__label, .stApp .x-gnode__tag, .stApp .x-mnode__title, .stApp .x-mnode__meta, .stApp .x-graph-legend,
+.stApp .x-graph-col, .stApp .x-decision__label, .stApp .x-decision__tag, .stApp .x-feedback, .stApp .x-speaker-intro__name,
+.stApp .x-speaker-intro__role, .stApp .x-evcard__title, .stApp .x-evcard__type, .stApp .x-mission__label,
+.stApp .x-player__callsign, .stApp .x-letterbox__label {
+  font-family: var(--font-ui);
+}
+
+.stApp .stButton button p, .stApp .x-heading__title, .stApp .x-char-card__name, .stApp .x-chip,
+.stApp .x-guide__topic, .stApp .x-achievement__title, .stApp .x-empty__title, .stApp .x-decision__label,
+.stApp .x-mnode__title, .stApp .x-gnode__label, .stApp .x-evcard__title, .stApp .x-speaker-intro__name {
+  font-weight: 500;
+}
+
+/* --- Mono: terminal & forensic data --------------------------------------- */
+.stApp code, .stApp pre, .stApp .x-mono, .stApp .x-statusbar, .stApp .x-diag, .stApp .x-diag__row,
+.stApp .x-case-card__number, .stApp .x-record__num, .stApp .x-log, .stApp .x-log__step, .stApp .x-log__text,
+.stApp .x-ladder__xp, .stApp .x-guide__index, .stApp .x-gnode__id, .stApp .x-evcard__id, .stApp .x-evdetail__id,
+.stApp .x-evdetail__hash, .stApp .x-evdetail__meta dd, .stApp .x-intro__terminal, .stApp .x-intro__transmission,
+.stApp .x-intro__hex, .stApp .x-timestamp, .stApp .x-path__step::before {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+/* --- Weights for the interface face (Jura ships 300/500; Rajdhani 500–700) */
+.stApp .x-eyebrow, .stApp .x-heading__kicker, .stApp .x-stat__label, .stApp .x-fact__label,
+.stApp .x-meta dt, .stApp .x-console-head__label { font-weight: 500; }
+
+/* --- Phase 4: Interview Room & Evidence Vault ------------------------------------------- */
+.stApp .x-interview__name { font-family: var(--font-display); font-weight: 500; letter-spacing: .02em; }
+.stApp p.x-vrow__title, .stApp p.x-contra__title, .stApp p.x-interview__title, .stApp p.x-view__caption {
+  font-family: var(--font-ui); font-weight: 500;
+}
+.stApp p.x-tline__text, .stApp p.x-finding__text, .stApp p.x-contra__desc, .stApp p.x-interview__greeting,
+.stApp p.x-exam-hint, .stApp p.x-vault-relevance, .stApp .x-statement__text, .stApp .x-email__body {
+  font-family: var(--font-body);
+}
+.stApp .x-table, .stApp .x-chat__time, .stApp .x-chat__who, .stApp .x-email__v, .stApp .x-vrow__id,
+.stApp .x-record-kv dd, .stApp .x-trust__value, .stApp .x-interview__rec, .stApp .x-gnode__exam {
+  font-family: var(--font-mono);
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_004",
+  "title": "City traffic grid — 8 December",
+  "datasets": {
+    "syslog": {
+      "file": "case_004_controller_syslog.csv",
+      "title": "Controller syslog",
+      "description": "Syslog from 48 junction controllers between 16:30 and 18:10, including firmware updates, watchdog resets and signal-head states.",
+      "kind": "system_log",
+      "id_column": "log_id",
+      "time_column": "timestamp",
+      "requires": {
+        "evidence": "ev_301_ransom_note"
+      },
+      "columns": {
+        "log_id": {
+          "type": "id"
+        },
+        "timestamp": {
+          "type": "datetime"
+        },
+        "controller_id": {
+          "type": "category",
+          "normalize": "upper"
+        },
+        "level": {
+          "type": "category",
+          "normalize": "upper"
+        },
+        "component": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "message": {
+          "type": "text"
+        },
+        "firmware": {
+          "type": "category"
+        },
+        "actor": {
+          "type": "category",
+          "normalize": "lower"
+        }
+      },
+      "params": {
+        "frequency_columns": [
+          "level",
+          "component",
+          "firmware",
+          "actor"
+        ],
+        "hourly_by": "level",
+        "window_by": "level"
+      }
+    }
+  },
+  "timeline": {
+    "title": "17:45 – 18:10",
+    "start": "2026-12-08 17:45:00",
+    "end": "2026-12-08 18:10:00",
+    "sources": [
+      {
+        "dataset": "syslog",
+        "lane": "Controllers",
+        "label_columns": [
+          "controller_id",
+          "level",
+          "component",
+          "message"
+        ],
+        "filters": [
+          {
+            "column": "level",
+            "op": "in",
+            "value": [
+              "ERROR",
+              "CRIT",
+              "NOTICE"
+            ]
+          }
+        ],
+        "severity_column": "level"
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "challenge_id": "c004_pusher",
+      "title": "Who pushed it",
+      "skill": "Access analysis",
+      "dataset": "syslog",
+      "kind": "choice",
+      "question": "Which account applied the firmware update to the controllers?",
+      "answer": {
+        "fn": "top_value",
+        "dataset": "syslog",
+        "column": "actor",
+        "filters": [
+          {
+            "column": "component",
+            "op": "eq",
+            "value": "updater"
+          }
+        ]
+      },
+      "options": {
+        "fn": "distinct",
+        "dataset": "syslog",
+        "column": "actor"
+      },
+      "hint": "Filter component = updater.",
+      "explanation": "{answer} — a service account, minutes before the grid failed.",
+      "effects": {
+        "unlock_evidence": [
+          "ev_302_firmware_image"
+        ]
+      }
+    },
+    {
+      "challenge_id": "c004_first_error",
+      "title": "First fault",
+      "skill": "Timeline",
+      "dataset": "syslog",
+      "kind": "choice",
+      "question": "Which component logged the first ERROR after the update?",
+      "answer": {
+        "fn": "first_value",
+        "dataset": "syslog",
+        "column": "component",
+        "filters": [
+          {
+            "column": "level",
+            "op": "eq",
+            "value": "ERROR"
+          }
+        ]
+      },
+      "options": {
+        "fn": "distinct",
+        "dataset": "syslog",
+        "column": "component"
+      },
+      "hint": "Filter level = ERROR and sort by timestamp.",
+      "explanation": "{answer} — a checksum mismatch in the timing table: the new firmware's first symptom."
+    },
+    {
+      "challenge_id": "c004_watchdog",
+      "title": "Reset storm",
+      "skill": "Statistics",
+      "dataset": "syslog",
+      "kind": "numeric",
+      "unit": "resets",
+      "question": "How many watchdog resets were logged after the firmware push?",
+      "answer": {
+        "fn": "count_rows",
+        "dataset": "syslog",
+        "filters": [
+          {
+            "column": "component",
+            "op": "eq",
+            "value": "watchdog"
+          },
+          {
+            "column": "timestamp",
+            "op": "gte",
+            "value": "2026-12-08 17:52:03"
+          }
+        ]
+      },
+      "requires": {
+        "challenge": "c004_pusher"
+      },
+      "locked_hint": "Find out when the firmware was pushed first.",
+      "hint": "Filter component = watchdog after the update time and count.",
+      "explanation": "{answer} controllers rebooted in a loop — the failure was the update, not the network."
+    }
+  ]
+}

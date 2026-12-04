@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_002",
+  "case_number": "002",
+  "sequence": 2,
+  "title": "The Phantom Transaction",
+  "codename": "OPERATION GHOSTPAY",
+  "status": "locked",
+  "difficulty": "analyst",
+  "estimated_minutes": 35,
+  "classification": "Payment Fraud / API Abuse",
+  "scenario_id": "scenario_002",
+  "cover_asset": "case_002.svg",
+  "synopsis": "VaultLine, a Mumbai payments start-up, has refunded ₹1.3 crore for purchases that never happened. Every refund passed fraud checks. Every customer account is real — and none of them asked for their money back. Somewhere in the refund pipeline, a transaction that does not exist is paying out.",
+  "briefing": {
+    "issued_by": "char_mira_kade",
+    "location": "VaultLine Payments, Lower Parel, Mumbai",
+    "incident_time": "2026-11-22T23:40:00+05:30",
+    "objectives": [
+      "Trace how refunds were issued without matching purchases.",
+      "Identify who had access to the refund API in production.",
+      "Recover the list of beneficiary accounts before the next settlement."
+    ]
+  },
+  "characters": [
+    "char_mira_kade",
+    "char_priya_menon",
+    "char_victor_hale",
+    "char_dev_iyer"
+  ],
+  "evidence_ids": [
+    "ev_101_refund_api_log",
+    "ev_102_merchant_statement"
+  ],
+  "solution": {
+    "culprit_id": "char_victor_hale",
+    "accomplice_id": null,
+    "key_evidence": [
+      "ev_101_refund_api_log"
+    ],
+    "explanation": "Victor Hale left an undocumented debug endpoint in the refund service that skipped order matching, then used a former test token to trigger refunds into accounts he controlled."
+  },
+  "scoring": {
+    "max_score": 1500,
+    "time_bonus_threshold_minutes": 30,
+    "wrong_accusation_penalty": 375
+  },
+  "tags": [
+    "api-abuse",
+    "refund-fraud",
+    "insider",
+    "payments"
+  ]
+}

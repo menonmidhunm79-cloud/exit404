@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "scenario_003",
+  "case_id": "case_003",
+  "title": "The Still Hour",
+  "setting": {
+    "location": "St. Aurelia General, IT basement",
+    "time_of_day": "night",
+    "atmosphere": "Humming generators, a wall clock that is two minutes fast, and corridors that smell of antiseptic.",
+    "background_asset": null,
+    "ambient_sound": null
+  },
+  "entry_scene": "scene_intro",
+  "scenes": [
+    {
+      "scene_id": "scene_intro",
+      "title": "Clockwork",
+      "speaker_id": "char_mira_kade",
+      "narration": "The audit log scrolls past: the same timestamp, night after night.",
+      "dialogue": [
+        "Nobody is that punctual. Except a machine."
+      ],
+      "unlocks_evidence": [
+        "ev_201_scheduler_table"
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_003_doctor",
+          "label": "Speak to Dr. Varma",
+          "next_scene": "scene_doctor"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_doctor",
+      "title": "Alibi in Scrubs",
+      "speaker_id": "char_nisha_varma",
+      "narration": "She has not slept in two days, and she is angry.",
+      "dialogue": [
+        "I was holding a scalpel at 11:47. Ask anyone in theatre three."
+      ],
+      "unlocks_evidence": [
+        "ev_202_ntp_capture"
+      ],
+      "choices": []
+    }
+  ]
+}

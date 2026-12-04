@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_001",
+  "characters": {
+    "char_mira_kade": {
+      "available_when": {},
+      "greetings": [
+        { "if": { "contradictions": { "gte": 2 } }, "text": "Two lies on the board already. Someone's nervous." },
+        { "text": "Make it quick. The ledger doesn't wait." }
+      ],
+      "facts": [
+        { "fact_id": "mira_f1", "text": "Twenty years in the Cyber Crime Cell. She ran Halcyon's 2019 security audit." },
+        { "fact_id": "mira_f2", "if": { "asked": "mira_capture" }, "text": "Pulled the perimeter capture for you on her own authority." }
+      ],
+      "status_labels": [ { "text": "", "label": "Lead investigator" } ],
+      "topics": [
+        {
+          "topic_id": "mira_next",
+          "kind": "question",
+          "once": false,
+          "prompt": "What should I look at next?",
+          "response": "You've got what you need. Make the call before six.",
+          "variants": [
+            { "if": { "not": { "any": [ { "flag": "exit_node_found" }, { "finding": "f_001_exit" } ] } },
+              "response": "Start with the gateway logs. If someone came in, they left footprints. Open the vault and read them line by line." },
+            { "if": { "not": { "flag": "contractor_lead" } },
+              "response": "Who else had keys to that gateway? Contractors, vendors, ex-staff. Look for accounts that shouldn't exist. The phishing email's headers might help." },
+            { "if": { "not": { "flag": "funds_traced" } },
+              "response": "We know how, and we're close on who. Now find where the money went, before six." }
+          ]
+        },
+        {
+          "topic_id": "mira_capture",
+          "kind": "question",
+          "prompt": "Can you get me the perimeter capture for the gateway?",
+          "requires": { "all": [ { "counter": "leads", "gte": 2 }, { "not": { "evidence": "ev_005_vpn_capture" } } ] },
+          "show_when_locked": true,
+          "locked_hint": "Mira will only pull network captures once you have at least two solid leads.",
+          "response": [ "Two leads is enough for me to sign the request.", "Done. The capture is in your vault." ],
+          "trust": 2,
+          "reaction": "focused",
+          "effects": { "unlock_evidence": [ "ev_005_vpn_capture" ] }
+        },
+        {
+          "topic_id": "mira_contradictions",
+          "kind": "follow_up",
+          "once": false,
+          "prompt": "Walk me through the contradictions we have.",
+          "requires": { "contradictions": { "gte": 1 } },
+          "show_when_locked": true,
+          "locked_hint": "Catch someone in a contradiction first.",
+          "response": "One contradiction is a mistake. Watch for a pattern.",
+          "variants": [
+            { "if": { "contradictions": { "gte": 2, "character": "char_sam_okoro" } },
+              "response": "Okoro has lied to you twice now. People who lie about access usually used it." },
+            { "if": { "contradiction": "arjun_c1" },
+              "response": "Arjun gave away his own code. Embarrassing, not criminal. Don't chase the victim." }
+          ]
+        }
+      ]
+    },
+    "char_lena_fischer": {
+      "available_when": { "visited": "interview_lena" },
+      "unavailable_hint": "Interview her in the investigation first.",
+      "trust_modifiers": [
+        { "if": { "flag": "lena_hostile" }, "delta": -40 },
+        { "if": { "flag": "lena_cooperative" }, "delta": 10 }
+      ],
+      "greetings": [
+        { "if": { "all": [ { "flag": "lena_hostile" }, { "not": { "asked": "lena_apologise" } } ] }, "text": "I've said what I had to say, Detective." },
+        { "if": { "flag": "lena_hostile" }, "text": "Fine. Go on." },
+        { "text": "Detective. Anything I can do?" }
+      ],
+      "facts": [
+        { "fact_id": "lena_f1", "text": "Raised the 02:20 alert about batch SB-7731. Nobody escalated it." },
+        { "fact_id": "lena_f2", "if": { "any": [ { "asked": "lena_account" }, { "flag": "lena_cooperative" } ] },
+          "text": "Saw the contractor account s.okoro_ext online at 01:40." },
+        { "fact_id": "lena_f3", "if": { "flag": "lena_hostile" }, "text": "Filed an HR complaint about your first interview." },
+        { "fact_id": "lena_f4", "if": { "finding": "f_001_sessions" }, "text": "Logs clear her: one internal session from 02:02, no part in the transfers." }
+      ],
+      "status_labels": [
+        { "if": { "finding": "f_001_sessions" }, "label": "Cleared witness" },
+        { "if": { "all": [ { "flag": "lena_hostile" }, { "not": { "asked": "lena_apologise" } } ] }, "label": "Hostile witness" },
+        { "label": "Witness" }
+      ],
+      "topics": [
+        {
+          "topic_id": "lena_apologise",
+          "kind": "question",
+          "prompt": "I was out of line earlier. I'm sorry.",
+          "requires": { "flag": "lena_hostile" },
+          "response": [ "...", "Fine. Ask your questions. Quickly." ],
+          "trust": 25,
+          "reaction": "wary"
+        },
+        {
+          "topic_id": "lena_alert",
+          "kind": "question",
+          "prompt": "Walk me through the 02:20 alert.",
+          "response": [ "Batch SB-7731 was ten times normal size. I posted in #ops-night.", "The shift lead acknowledged it and went back to his phone." ],
+          "statements": [ { "statement_id": "lena_s1", "text": "Says she raised a clear alert about batch SB-7731 at 02:20.", "important": true } ],
+          "trust": 3,
+          "reaction": "earnest",
+          "effects": { "unlock_evidence": [ "ev_003_chat_export" ] },
+          "variants": [
+            { "if": { "trust": { "lt": 45 } },
+              "response": [ "It's all in the chat log. Here, take it.", "I flagged a batch that was ten times normal size. That's my job." ],
+              "trust": 0, "reaction": "guarded" }
+          ]
+        },
+        {
+          "topic_id": "lena_account",
+          "kind": "follow_up",
+          "prompt": "Did you notice anything else that night? Anything at all?",
+          "requires": { "all": [ { "asked": "lena_alert" }, { "trust": { "gte": 50 } } ] },
+          "show_when_locked": true,
+          "locked_hint": "She doesn't trust you enough to volunteer more.",
+          "response": [ "Actually, yes. At 01:40 an external account, s.okoro_ext, showed as online in the ops console.", "I thought his contract had ended. The shift lead told me to ignore it." ],
+          "statements": [ { "statement_id": "lena_s2", "text": "Saw s.okoro_ext online at 01:40; was told to ignore it.", "important": true } ],
+          "trust": 5,
+          "reaction": "relieved",
+          "effects": { "set_flags": [ "contractor_lead" ], "add_counters": { "leads": 1 } }
+        },
+        {
+          "topic_id": "lena_shiftlead",
+          "kind": "follow_up",
+          "prompt": "Why didn't the shift lead escalate it?",
+          "requires": { "asked": "lena_alert" },
+          "response": "He said batch spikes happen at month end. It isn't month end.",
+          "statements": [ { "statement_id": "lena_s3", "text": "The shift lead dismissed the spike as month-end volume.", "important": false } ],
+          "trust": 3,
+          "reaction": "frustrated"
+        },
+        {
+          "topic_id": "lena_wording",
+          "kind": "evidence",
+          "prompt": "Your 02:20 message says 'probably nothing'. Why play it down?",
+          "requires": { "finding": "f_003_ack" },
+          "response": "I was told not to cry wolf twice in one week. I regret it.",
+          "trust": 4,
+          "reaction": "regretful",
+          "variants": [
+            { "if": { "trust": { "lt": 50 } }, "response": "Are you accusing me of something now?", "trust": -10, "reaction": "defensive" }
+          ]
+        }
+      ]
+    },
+    "char_arjun_rao": {
+      "available_when": { "any": [ { "visited": "mfa_trail" }, { "visited": "call_cfo" }, { "finding": "f_002_domain" } ] },
+      "unavailable_hint": "You need a reason to wake the CFO: trace the phishing email or the MFA reset first.",
+      "trust_modifiers": [ { "if": { "flag": "cfo_confirmed" }, "delta": 10 } ],
+      "greetings": [
+        { "if": { "contradiction": "arjun_c1" }, "text": "I've told you everything now. Everything." },
+        { "text": "Detective. It's four in the morning. Is my money coming back?" }
+      ],
+      "facts": [
+        { "fact_id": "arjun_f1", "text": "Signed off every transfer, according to the system. He was asleep in Mysuru." },
+        { "fact_id": "arjun_f2", "if": { "statement": "arjun_s2" }, "text": "Typed his authenticator code into the phishing page." },
+        { "fact_id": "arjun_f3", "if": { "asked": "arjun_contractor" }, "text": "Personally approved Sam Okoro's penetration-testing contract." }
+      ],
+      "status_labels": [
+        { "if": { "contradiction": "arjun_c1" }, "label": "Victim (compromised credentials)" },
+        { "label": "Victim" }
+      ],
+      "topics": [
+        {
+          "topic_id": "arjun_email",
+          "kind": "question",
+          "prompt": "Tell me about the security-key email.",
+          "response": [ "It came from IT. It looked exactly like our portal.", "I clicked the link and it said my key was verified. I never typed in any code." ],
+          "statements": [ { "statement_id": "arjun_s1", "text": "Claims he never entered any code on the page.", "important": true } ],
+          "reaction": "anxious"
+        },
+        {
+          "topic_id": "arjun_code",
+          "kind": "confront",
+          "prompt": "Your authenticator approved an MFA reset at 01:52. Explain that.",
+          "requires": { "all": [ { "asked": "arjun_email" }, { "finding": "f_001_mfa" } ] },
+          "response": [ "...The page asked for the number from my authenticator.", "I thought that was the verification. I didn't think." ],
+          "statements": [ { "statement_id": "arjun_s2", "text": "Admits typing his authenticator code into the phishing page.", "important": true } ],
+          "trust": -5,
+          "reaction": "embarrassed",
+          "effects": { "add_counters": { "leads": 1 } }
+        },
+        {
+          "topic_id": "arjun_transfers",
+          "kind": "follow_up",
+          "prompt": "Show me the transfers you supposedly signed.",
+          "requires": { "asked": "arjun_email" },
+          "response": "Treasury forwarded the batch file an hour ago. Here. Thirty-seven of them, all with my name.",
+          "trust": 3,
+          "reaction": "cooperative",
+          "effects": { "unlock_evidence": [ "ev_004_transfer_batch" ] }
+        },
+        {
+          "topic_id": "arjun_contractor",
+          "kind": "question",
+          "prompt": "Who hired Sam Okoro?",
+          "requires": { "any": [ { "flag": "contractor_lead" }, { "evidence": "ev_006_contractor_account" } ] },
+          "response": [ "I did. Last quarter, for a penetration test of the settlement system.", "He had full access to test it. That was the point." ],
+          "statements": [ { "statement_id": "arjun_s3", "text": "Hired Sam Okoro with full settlement-system access.", "important": false } ],
+          "reaction": "uneasy"
+        }
+      ]
+    },
+    "char_sam_okoro": {
+      "available_when": { "any": [ { "flag": "contractor_lead" }, { "flag": "vpn_profile_linked" }, { "evidence": "ev_006_contractor_account" } ] },
+      "unavailable_hint": "Nothing links him to the case yet. Find a lead that points to the contractor.",
+      "closed_when": { "asked": "sam_pressure" },
+      "closed_line": "\"Talk to my lawyer.\" He hasn't said another word.",
+      "greetings": [
+        { "if": { "contradictions": { "gte": 1, "character": "char_sam_okoro" } }, "text": "You again. Is this an arrest, or are we still chatting?" },
+        { "text": "Am I under arrest? No? Then make it quick." }
+      ],
+      "facts": [
+        { "fact_id": "sam_f1", "text": "Former penetration tester for Halcyon Pay. His contract ended on 31 October." },
+        { "fact_id": "sam_f2", "if": { "finding": "f_005_cert" }, "text": "His VPN certificate opened a tunnel to the gateway at 01:58." },
+        { "fact_id": "sam_f3", "if": { "statement": "sam_s3" }, "text": "Admits his account still worked after his contract ended." },
+        { "fact_id": "sam_f4", "if": { "finding": "f_002_registrant" }, "text": "Registered the look-alike phishing domain under his own name." }
+      ],
+      "status_labels": [
+        { "if": { "contradictions": { "gte": 2, "character": "char_sam_okoro" } }, "label": "Prime suspect" },
+        { "if": { "contradictions": { "gte": 1, "character": "char_sam_okoro" } }, "label": "Suspect: caught lying" },
+        { "label": "Person of interest" }
+      ],
+      "topics": [
+        {
+          "topic_id": "sam_whereabouts",
+          "kind": "question",
+          "prompt": "Where were you between 01:30 and 02:30?",
+          "response": [ "Asleep. Alone.", "My contract ended weeks ago. I don't even have access any more." ],
+          "statements": [ { "statement_id": "sam_s1", "text": "Claims he had no access to Halcyon after his contract ended.", "important": true } ],
+          "reaction": "dismissive"
+        },
+        {
+          "topic_id": "sam_role",
+          "kind": "question",
+          "prompt": "What exactly did you do for Halcyon?",
+          "response": "Penetration testing. I found more holes than they ever patched.",
+          "statements": [ { "statement_id": "sam_s2", "text": "Says Halcyon never patched the holes he reported.", "important": false } ],
+          "reaction": "smug"
+        },
+        {
+          "topic_id": "sam_vpn",
+          "kind": "evidence",
+          "prompt": "Your VPN certificate opened a tunnel to the gateway at 01:58.",
+          "requires": { "finding": "f_005_cert" },
+          "response": "Certificates get stolen, Detective. Ever heard of that?",
+          "trust": -10,
+          "reaction": "defensive"
+        },
+        {
+          "topic_id": "sam_account",
+          "kind": "evidence",
+          "prompt": "Your account was never disabled. Did you know?",
+          "requires": { "evidence": "ev_006_contractor_account" },
+          "response": "If it still works, that's Halcyon's problem, not mine.",
+          "reaction": "evasive",
+          "variants": [
+            { "if": { "contradiction": "sam_c1" },
+              "response": [ "...Fine. I noticed it still worked.", "I logged in once, to check. Checking isn't a crime." ],
+              "statements": [ { "statement_id": "sam_s3", "text": "Admits logging in after his contract ended.", "important": true } ],
+              "trust": -5, "reaction": "cornered" }
+          ]
+        },
+        {
+          "topic_id": "sam_email",
+          "kind": "evidence",
+          "prompt": "This reply-to address: sam.ext.ops@inboxvault.co. Yours?",
+          "requires": { "finding": "f_002_replyto" },
+          "response": "Never seen it. Anyone can type my name into an email address.",
+          "statements": [ { "statement_id": "sam_s4", "text": "Denies any connection to sam.ext.ops@inboxvault.co.", "important": true } ],
+          "reaction": "defensive"
+        },
+        {
+          "topic_id": "sam_pressure",
+          "kind": "confront",
+          "prompt": "You've lied to me more than once tonight. Want to start again?",
+          "requires": { "contradictions": { "gte": 2, "character": "char_sam_okoro" } },
+          "response": [ "He leans back and folds his arms.", "\"I want my lawyer.\"" ],
+          "trust": -10,
+          "reaction": "silent"
+        }
+      ]
+    }
+  },
+  "contradictions": [
+    {
+      "contradiction_id": "lena_c1",
+      "character_id": "char_lena_fischer",
+      "title": "'Clear alert' vs 'probably nothing'",
+      "description": "Lena describes a clear alert, but her own 02:20 message called the batch 'probably nothing'.",
+      "statement_id": "lena_s1",
+      "evidence_id": "ev_003_chat_export",
+      "severity": "minor",
+      "when": { "all": [ { "statement": "lena_s1" }, { "finding": "f_003_ack" } ] }
+    },
+    {
+      "contradiction_id": "arjun_c1",
+      "character_id": "char_arjun_rao",
+      "title": "The code he 'never entered'",
+      "description": "Arjun says he never entered a code, but the MFA reset was approved with his own authenticator.",
+      "statement_id": "arjun_s1",
+      "evidence_id": "ev_001_auth_log",
+      "severity": "major",
+      "when": { "all": [ { "statement": "arjun_s1" }, { "finding": "f_001_mfa" } ] }
+    },
+    {
+      "contradiction_id": "sam_c1",
+      "character_id": "char_sam_okoro",
+      "title": "No access, yet a live tunnel",
+      "description": "Sam claims he had no access, but his certificate opened a VPN tunnel to the gateway at 01:58.",
+      "statement_id": "sam_s1",
+      "evidence_id": "ev_005_vpn_capture",
+      "severity": "critical",
+      "when": { "all": [ { "statement": "sam_s1" }, { "finding": "f_005_cert" } ] }
+    },
+    {
+      "contradiction_id": "sam_c2",
+      "character_id": "char_sam_okoro",
+      "title": "He 'checked' his account",
+      "description": "Sam first denied any access, then admitted logging in after his contract ended.",
+      "statement_id": "sam_s1",
+      "evidence_id": "ev_006_contractor_account",
+      "severity": "critical",
+      "when": { "all": [ { "statement": "sam_s1" }, { "statement": "sam_s3" } ] }
+    },
+    {
+      "contradiction_id": "sam_c3",
+      "character_id": "char_sam_okoro",
+      "title": "The address with his name on it",
+      "description": "Sam denies the reply-to alias, but the phishing domain is registered to 'S. Okoro'.",
+      "statement_id": "sam_s4",
+      "evidence_id": "ev_002_phish_email",
+      "severity": "major",
+      "when": { "all": [ { "statement": "sam_s4" }, { "finding": "f_002_registrant" } ] }
+    }
+  ],
+  "relationships": [
+    { "from": "char_mira_kade", "to": "char_lena_fischer", "label": "Briefing officer · witness interview" },
+    { "from": "char_arjun_rao", "to": "char_sam_okoro", "label": "Hired him as a contractor", "if": { "asked": "arjun_contractor" } },
+    { "from": "char_lena_fischer", "to": "char_sam_okoro", "label": "Saw his account online at 01:40",
+      "if": { "any": [ { "asked": "lena_account" }, { "flag": "lena_cooperative" }, { "finding": "f_003_okoro" } ] } },
+    { "from": "char_sam_okoro", "to": "char_arjun_rao", "label": "Phished his security key", "if": { "finding": "f_002_registrant" } }
+  ]
+}

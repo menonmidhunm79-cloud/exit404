@@ -1,0 +1,570 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "scenario_002",
+  "case_id": "case_002",
+  "title": "Refunds From Nowhere",
+  "setting": {
+    "location": "VaultLine war room, Lower Parel",
+    "time_of_day": "night",
+    "atmosphere": "Whiteboards full of arrows, cold chai, and a finance team that has stopped talking.",
+    "background_asset": null,
+    "ambient_sound": null
+  },
+  "entry_scene": "scene_intro",
+  "routes": {
+    "core": "Command",
+    "logs": "API Logs",
+    "people": "Interviews",
+    "money": "Settlement",
+    "shadow": "Hidden Lead",
+    "finale": "Resolution"
+  },
+  "objectives": [
+    {
+      "objective_id": "obj2_refund_path",
+      "text": "Trace how refunds were issued without matching purchases.",
+      "briefing_index": 0
+    },
+    {
+      "objective_id": "obj2_api_access",
+      "text": "Identify who had access to the refund API in production.",
+      "briefing_index": 1
+    },
+    {
+      "objective_id": "obj2_beneficiaries",
+      "text": "Recover the list of beneficiary accounts before the next settlement.",
+      "briefing_index": 2
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_intro",
+      "title": "Money Going Backwards",
+      "kind": "standard",
+      "route": "core",
+      "location": "VaultLine Payments, Lower Parel",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira forwards you a spreadsheet with one column highlighted in red.",
+      "dialogue": [
+        "Refunds without purchases. The system thinks it's being generous.",
+        "Start with the API logs. Systems lie less than people."
+      ],
+      "unlocks_evidence": [
+        "ev_101_refund_api_log"
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_002_logs",
+          "label": "Inspect the refund API log",
+          "description": "Every refund call, with the token that made it.",
+          "next_scene": "debug_route"
+        },
+        {
+          "choice_id": "ch_002_merchant",
+          "label": "Hear the merchant's side first",
+          "description": "Priya has printed every statement herself.",
+          "next_scene": "scene_merchant"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_merchant",
+      "title": "The Merchant's Story",
+      "kind": "standard",
+      "route": "people",
+      "location": "Merchant operations desk",
+      "speaker_id": "char_priya_menon",
+      "narration": "Priya has printed every statement herself.",
+      "dialogue": [
+        "My shops are paying customers who never walked in. Tell me how that's possible.",
+        "Three of my merchants refunded more than they sold on the 21st."
+      ],
+      "unlocks_evidence": [
+        "ev_102_merchant_statement"
+      ],
+      "on_enter": {
+        "set_flags": [
+          "merchant_loss_confirmed"
+        ]
+      },
+      "choices": [
+        {
+          "choice_id": "ch_002_merchant_to_logs",
+          "label": "Inspect the refund API log",
+          "description": "Find the calls behind those refunds.",
+          "next_scene": "debug_route"
+        },
+        {
+          "choice_id": "ch_002_merchant_to_support",
+          "label": "Talk to customer support",
+          "description": "Someone took the first confused calls.",
+          "tone": "optional",
+          "next_scene": "support_desk"
+        },
+        {
+          "choice_id": "ch_002_merchant_to_warroom",
+          "label": "Regroup in the war room",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "support_desk",
+      "title": "Refunds Nobody Asked For",
+      "kind": "optional",
+      "route": "people",
+      "location": "Customer support floor",
+      "speaker_id": "char_dev_iyer",
+      "narration": "Dev Iyer has a headset around his neck and a notebook full of call references.",
+      "dialogue": [
+        "People were calling to ask why we'd sent them money. Not complaining — confused.",
+        "None of them had asked for a refund."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "refunds_unrequested"
+        ]
+      },
+      "choices": [
+        {
+          "choice_id": "ch_002_support_to_logs",
+          "label": "Inspect the refund API log",
+          "next_scene": "debug_route"
+        },
+        {
+          "choice_id": "ch_002_support_to_warroom",
+          "label": "Regroup in the war room",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "debug_route",
+      "title": "A Route Missing From the Docs",
+      "kind": "standard",
+      "route": "logs",
+      "location": "API gateway console",
+      "speaker_id": "char_mira_kade",
+      "narration": "You group the refund calls by route. Most go through /v1/refunds and match an order. 214 do not: they went through /v1/refunds/_debug, a path that appears nowhere in the public API documentation, and every one of them skipped order matching.",
+      "dialogue": [
+        "A debug route. In production. Paying out real money.",
+        "Somebody built a shortcut and never took it down. Find the key that opens it."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "debug_route_found"
+        ],
+        "complete_objectives": [
+          "obj2_refund_path"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_002_trace_token",
+          "label": "Trace the token on the debug calls",
+          "description": "A route is a door. Someone still had a key.",
+          "next_scene": "token_trace"
+        },
+        {
+          "choice_id": "ch_002_route_to_warroom",
+          "label": "Take it to the war room",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "token_trace",
+      "title": "A Key From March",
+      "kind": "standard",
+      "route": "logs",
+      "location": "API gateway console",
+      "speaker_id": "char_mira_kade",
+      "narration": "Every call on the debug route carries the same token: tk_test_77a. It was issued to the integration team in March for testing. It was never revoked, and the live refund service accepted it as if it were a production key.",
+      "dialogue": [
+        "A test token that the live system still trusts. Two mistakes stacked on each other.",
+        "Knowing the door exists and holding the key are different things. Who had both?"
+      ],
+      "on_enter": {
+        "set_flags": [
+          "token_traced"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_002_token_to_owner",
+          "label": "Find out who built the refund routes",
+          "description": "Who wrote them, and whose team held the key?",
+          "next_scene": "route_owner"
+        },
+        {
+          "choice_id": "ch_002_token_to_warroom",
+          "label": "Take it to the war room",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "route_owner",
+      "title": "Whose Shortcut?",
+      "kind": "hidden",
+      "route": "shadow",
+      "location": "Refund service repository",
+      "locked": true,
+      "unlock_when": {
+        "all": [
+          {
+            "flag": "debug_route_found"
+          },
+          {
+            "flag": "token_traced"
+          }
+        ]
+      },
+      "speaker_id": "char_mira_kade",
+      "narration": "You put the two facts side by side. The debug route sits in the part of the refund service written by Victor Hale, VaultLine's Senior Integration Engineer. The token that opens it was issued to his integration team in March. The route reached production; the key still worked.",
+      "dialogue": [
+        "He wrote the door, and his team held the key.",
+        "Ask him what he knew. Then check his answer against the log."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "route_owner_linked"
+        ],
+        "complete_objectives": [
+          "obj2_api_access"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_002_owner_to_warroom",
+          "label": "Take it to the war room",
+          "description": "This changes the story.",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "war_room",
+      "title": "The War Room",
+      "kind": "shared",
+      "route": "core",
+      "location": "VaultLine war room",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira has split the whiteboard in two: WHAT PAID OUT and WHO COULD MAKE IT PAY. The next settlement run is written beside the clock in red marker.",
+      "dialogue": [
+        "Talk to me. What do we actually know?",
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "Three merchants paid out more than they took. That's where it bleeds.",
+          "if": {
+            "flag": "merchant_loss_confirmed"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "And customers who never asked for refunds. So the requests weren't theirs.",
+          "if": {
+            "flag": "refunds_unrequested"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "214 refunds through a debug route that skips order matching. That's the how.",
+          "if": {
+            "flag": "debug_route_found"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "All on tk_test_77a — a test key the live system still accepts.",
+          "if": {
+            "flag": "token_traced"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "Victor's code, Victor's team's key. That's a who.",
+          "if": {
+            "flag": "route_owner_linked"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "That's thin. I can't stop a settlement run on a feeling.",
+          "if": {
+            "counter": "leads",
+            "lt": 2
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_002_warroom_logs",
+          "label": "Go back to the API log",
+          "description": "Back to the machines.",
+          "next_scene": "debug_route"
+        },
+        {
+          "choice_id": "ch_002_warroom_merchant",
+          "label": "Talk to Priya Menon",
+          "description": "Merchant operations.",
+          "next_scene": "scene_merchant"
+        },
+        {
+          "choice_id": "ch_002_warroom_support",
+          "label": "Talk to customer support",
+          "next_scene": "support_desk"
+        },
+        {
+          "choice_id": "ch_002_warroom_token",
+          "label": "Trace the token",
+          "next_scene": "token_trace"
+        },
+        {
+          "choice_id": "ch_002_warroom_owner",
+          "label": "Lay out who built the route",
+          "next_scene": "route_owner"
+        },
+        {
+          "choice_id": "ch_002_review_settlement",
+          "label": "Review the next settlement with finance",
+          "description": "Find every account the debug route paid before the money moves again.",
+          "conditions": {
+            "flag": "debug_route_found"
+          },
+          "show_when_locked": true,
+          "locked_hint": "Finance won't touch the settlement until you can show which refunds were fake. Establish how they were issued first.",
+          "next_scene": "settlement_review"
+        },
+        {
+          "choice_id": "ch_002_premature_accuse",
+          "label": "Go straight to an accusation",
+          "description": "Name someone now.",
+          "tone": "risky",
+          "next_scene": "accusation"
+        }
+      ]
+    },
+    {
+      "scene_id": "settlement_review",
+      "title": "Before the Money Moves",
+      "kind": "standard",
+      "route": "money",
+      "location": "Finance office",
+      "speaker_id": "char_priya_menon",
+      "narration": "Priya and finance filter the refund export to the debug route. After removing rows the log exported twice, it comes to 214 refunds paid to 214 customer accounts at three merchants — ₹1,30,00,000 in total. Those accounts are now a list, and the next settlement run is hours away.",
+      "dialogue": [
+        "One crore thirty lakh. For nothing.",
+        "If we hold the run for these accounts, honest payouts wait too. Your call."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "beneficiaries_listed"
+        ],
+        "complete_objectives": [
+          "obj2_beneficiaries"
+        ]
+      },
+      "choices": [
+        {
+          "choice_id": "ch_002_hold_settlement",
+          "label": "Hold the settlement for the listed accounts",
+          "description": "Stop the debug-route payouts before the next run.",
+          "tone": "careful",
+          "next_scene": "accusation",
+          "effects": {
+            "set_flags": [
+              "settlement_held"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_002_release_settlement",
+          "label": "Let the settlement run on schedule",
+          "description": "Don't delay honest merchants on a hunch.",
+          "tone": "risky",
+          "next_scene": "accusation",
+          "effects": {
+            "set_flags": [
+              "settlement_released"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "accusation",
+      "title": "Name the Ghost",
+      "kind": "standard",
+      "route": "finale",
+      "location": "VaultLine war room",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira caps her marker. The board is as full as it is going to get. Whatever you say next goes in the report with your name on it.",
+      "dialogue": [
+        "Time to commit. Who made the refunds pay?",
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "You haven't tied the route to anyone yet. I hope you're sure.",
+          "if": {
+            "not": {
+              "flag": "route_owner_linked"
+            }
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "And the settlement is running while we talk.",
+          "if": {
+            "flag": "settlement_released"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_002_accuse_victor",
+          "label": "Accuse Victor Hale",
+          "description": "The engineer who wrote the refund service.",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "accused_victor"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_002_accuse_dev",
+          "label": "Accuse Dev Iyer",
+          "description": "Every customer call went through him.",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "accused_dev"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_002_accuse_priya",
+          "label": "Accuse Priya Menon",
+          "description": "Her merchants were the ones paying out.",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "accused_priya"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_002_hold_case",
+          "label": "Hold — request more time",
+          "description": "Don't name anyone you can't prove.",
+          "tone": "careful",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "case_held"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending_id": "end_002_route_closed",
+      "title": "Ghost Route Closed",
+      "outcome": "success",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "flag": "accused_victor"
+          },
+          {
+            "flag": "debug_route_found"
+          },
+          {
+            "flag": "token_traced"
+          },
+          {
+            "flag": "route_owner_linked"
+          },
+          {
+            "flag": "settlement_held"
+          }
+        ]
+      },
+      "summary": "The settlement held. Your file showed the 214 refunds on /v1/refunds/_debug, the March test token tk_test_77a that opened the route, and the refund service Victor Hale wrote. The debug route was pulled from production that night.",
+      "epilogue": "VaultLine revoked every test token accepted in production and added a release check for undocumented routes. The next run paid nothing to the listed accounts."
+    },
+    {
+      "ending_id": "end_002_settlement_ran",
+      "title": "Right Name, Money Moved",
+      "outcome": "partial",
+      "priority": 20,
+      "conditions": {
+        "all": [
+          {
+            "flag": "accused_victor"
+          },
+          {
+            "flag": "debug_route_found"
+          },
+          {
+            "flag": "token_traced"
+          },
+          {
+            "flag": "route_owner_linked"
+          }
+        ]
+      },
+      "summary": "Your case against Victor Hale held up: the debug route, the test token and his refund service all pointed to him. But the next settlement ran before the debug-route accounts were stopped.",
+      "epilogue": "Recovering the money became a long fight with the banks. The route was closed; the losses were not."
+    },
+    {
+      "ending_id": "end_002_shaky_case",
+      "title": "A Name Without a File",
+      "outcome": "partial",
+      "priority": 30,
+      "conditions": {
+        "flag": "accused_victor"
+      },
+      "summary": "You named Victor Hale, but the file could not show both the route and the key that opened it, or tie them to him. His lawyer called it a misconfigured build, and nobody could prove otherwise.",
+      "epilogue": "The route was disabled quietly. The question of who used it stayed open."
+    },
+    {
+      "ending_id": "end_002_wrong_suspect",
+      "title": "Wrong Suspect",
+      "outcome": "failure",
+      "priority": 40,
+      "conditions": {
+        "any": [
+          {
+            "flag": "accused_dev"
+          },
+          {
+            "flag": "accused_priya"
+          }
+        ]
+      },
+      "summary": "You named someone the evidence never pointed to. Nothing in the API log connected them to the debug route or the token, and while the accusation was untangled the route kept paying out.",
+      "epilogue": "An apology was issued. The refunds continued until a second team found the route."
+    },
+    {
+      "ending_id": "end_002_cold_case",
+      "title": "Phantom Still Paying",
+      "outcome": "failure",
+      "priority": 100,
+      "summary": "No one was named. The route stayed open, and the next settlement paid out again.",
+      "epilogue": "The file was reassigned with a note: 'The money is still going backwards.'"
+    }
+  ]
+}

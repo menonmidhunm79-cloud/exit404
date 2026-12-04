@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_002",
+  "characters": {
+    "char_priya_menon": {
+      "available_when": {},
+      "greetings": [ { "text": "Every hour this goes on, my merchants lose more. Ask." } ],
+      "facts": [ { "fact_id": "priya_f1", "text": "Runs merchant operations; printed every statement herself." } ],
+      "topics": [
+        {
+          "topic_id": "priya_merchants",
+          "kind": "question",
+          "prompt": "Which merchants were hit hardest?",
+          "response": [ "Three of them refunded more than they sold on the 21st.", "I've got the settlement statements here. Take them." ],
+          "statements": [ { "statement_id": "priya_s1", "text": "Three merchants refunded more than they sold on 21 November.", "important": true } ],
+          "trust": 5,
+          "reaction": "determined",
+          "effects": { "unlock_evidence": [ "ev_102_merchant_statement" ] }
+        }
+      ]
+    },
+    "char_victor_hale": {
+      "available_when": { "any": [ { "visited": "scene_merchant" }, { "visited": "debug_route" } ] },
+      "unavailable_hint": "Find out what went wrong first: hear the merchant's side or read the API log.",
+      "greetings": [ { "text": "I wrote half that service. The other half isn't my problem." } ],
+      "status_labels": [
+        { "if": { "contradiction": "victor_c1" }, "label": "Suspect: caught lying" },
+        { "label": "Person of interest" }
+      ],
+      "topics": [
+        {
+          "topic_id": "victor_debug",
+          "kind": "question",
+          "prompt": "Does the refund service have a debug endpoint?",
+          "response": "Not in production. Debug routes are stripped at build time.",
+          "statements": [ { "statement_id": "victor_s1", "text": "Says debug routes never reach production.", "important": true } ],
+          "reaction": "confident"
+        },
+        {
+          "topic_id": "victor_route",
+          "kind": "evidence",
+          "prompt": "Then why did 214 refunds go through /v1/refunds/_debug?",
+          "requires": { "finding": "f_101_debug" },
+          "response": "...That must be a misconfigured build. Not mine.",
+          "trust": -10,
+          "reaction": "defensive"
+        }
+      ]
+    }
+  },
+  "contradictions": [
+    {
+      "contradiction_id": "victor_c1",
+      "character_id": "char_victor_hale",
+      "title": "The debug route that 'doesn't exist'",
+      "description": "Victor says debug routes never reach production, but the API log shows 214 refunds through one.",
+      "statement_id": "victor_s1",
+      "evidence_id": "ev_101_refund_api_log",
+      "severity": "major",
+      "when": { "all": [ { "statement": "victor_s1" }, { "finding": "f_101_debug" } ] }
+    }
+  ],
+  "relationships": []
+}

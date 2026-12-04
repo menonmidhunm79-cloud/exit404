@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_003",
+  "description": "Evaluation of OPERATION STILL HOUR (Phase 9.1: full accusation stage). Accusation flags, evidence sufficiency and outcome classes mirror the scenario's own ending conditions; the culprit comes from case.json.",
+  "weights": {
+    "evidence": 22,
+    "analysis": 26,
+    "decisions": 20,
+    "interviews": 0,
+    "objectives": 14,
+    "outcome": 18
+  },
+  "accusations": {
+    "accused_owen": "char_owen_pereira",
+    "accused_varma": "char_nisha_varma"
+  },
+  "evidence_sufficiency": {
+    "all": [
+      {
+        "flag": "account_misused"
+      },
+      {
+        "flag": "cleanup_job_found"
+      },
+      {
+        "flag": "clock_skew_found"
+      },
+      {
+        "flag": "owen_linked"
+      }
+    ]
+  },
+  "decision_rules": [
+    {
+      "rule_id": "accusation_backed",
+      "label": "Accusation backed by the file",
+      "points": 3,
+      "applies": {
+        "flag": "accused_owen"
+      },
+      "supported": {
+        "all": [
+          {
+            "flag": "account_misused"
+          },
+          {
+            "flag": "cleanup_job_found"
+          },
+          {
+            "flag": "clock_skew_found"
+          },
+          {
+            "flag": "owen_linked"
+          }
+        ]
+      },
+      "praise": "The alibi, the 23:47 job, the skewed clock and who controls them were all explained before naming anyone.",
+      "mistake": "Named the suspect before the job, the clock and the credentials were all explained."
+    },
+    {
+      "rule_id": "accusation_wrong",
+      "label": "Accusation matches the evidence",
+      "points": 3,
+      "applies": {
+        "flag": "accused_varma"
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Accused Dr. Varma on the strength of an audit log whose clock had not been tested.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "accusation_withheld",
+      "label": "Case brought to a conclusion",
+      "points": 3,
+      "applies": {
+        "flag": "case_held"
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Asked for more time at the accusation instead of naming a suspect.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "trail_decision",
+      "label": "Securing the audit trail",
+      "points": 2,
+      "applies": {
+        "any": [
+          {
+            "flag": "trail_secured"
+          },
+          {
+            "flag": "clock_reset_only"
+          }
+        ]
+      },
+      "supported": {
+        "flag": "trail_secured"
+      },
+      "praise": "Preserved the original logs before resyncing the clock and suspending the job.",
+      "mistake": "Reset the clock without preserving the original logs or stopping the 23:47 job."
+    },
+    {
+      "rule_id": "premature_accusation",
+      "label": "Timing of the accusation",
+      "points": 2,
+      "applies": {
+        "decision": "ch_003_premature_accuse"
+      },
+      "supported": {
+        "any": [
+          {
+            "all": [
+              {
+                "objective": "obj3_account_use"
+              },
+              {
+                "objective": "obj3_why_1147"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj3_account_use"
+              },
+              {
+                "objective": "obj3_audit_trail"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj3_why_1147"
+              },
+              {
+                "objective": "obj3_audit_trail"
+              }
+            ]
+          }
+        ]
+      },
+      "praise": "Named a suspect early, but with most objectives already established.",
+      "mistake": "Went to the accusation before establishing at least two of the three objectives."
+    }
+  ],
+  "outcomes": {
+    "end_003_still_hour_broken": {
+      "class": "solved_strong",
+      "score": 1.0,
+      "impact": "prevented",
+      "note": "The job, the clock and the credentials were all explained, and the audit trail was preserved before it was corrected."
+    },
+    "end_003_trail_unrestored": {
+      "class": "solved_consequences",
+      "score": 0.55,
+      "impact": "not_prevented",
+      "note": "The right person was named, but the audit trail was not secured, so the affected records could not be trusted."
+    },
+    "end_003_shaky_case": {
+      "class": "solved_weak",
+      "score": 0.4,
+      "impact": "not_applicable",
+      "note": "The accusation was right, but the mechanism was not explained."
+    },
+    "end_003_wrong_doctor": {
+      "class": "wrong_accusation",
+      "score": 0.0,
+      "impact": "not_prevented",
+      "note": "Dr. Varma's alibi held; the records kept changing at 11:47."
+    },
+    "end_003_cold_case": {
+      "class": "cold_case",
+      "score": 0.1,
+      "impact": "not_prevented",
+      "note": "No one was named and the records changed again that night."
+    }
+  }
+}

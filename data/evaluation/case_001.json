@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_001",
+  "description": "Evaluation of OPERATION NIGHTFALL. Accusation flags, evidence sufficiency and outcome classes mirror the scenario's own ending conditions; the culprit comes from case.json.",
+  "weights": {
+    "evidence": 22,
+    "analysis": 18,
+    "decisions": 20,
+    "interviews": 10,
+    "objectives": 12,
+    "outcome": 18
+  },
+  "accusations": {
+    "accused_sam": "char_sam_okoro",
+    "accused_lena": "char_lena_fischer",
+    "accused_arjun": "char_arjun_rao"
+  },
+  "evidence_sufficiency": {
+    "all": [
+      {
+        "flag": "dormant_account_found"
+      },
+      {
+        "any": [
+          {
+            "flag": "phishing_confirmed"
+          },
+          {
+            "flag": "vpn_profile_linked"
+          }
+        ]
+      }
+    ]
+  },
+  "decision_rules": [
+    {
+      "rule_id": "accusation_backed",
+      "label": "Accusation backed by the file",
+      "points": 3,
+      "applies": {
+        "flag": "accused_sam"
+      },
+      "supported": {
+        "all": [
+          {
+            "flag": "dormant_account_found"
+          },
+          {
+            "any": [
+              {
+                "flag": "phishing_confirmed"
+              },
+              {
+                "flag": "vpn_profile_linked"
+              }
+            ]
+          }
+        ]
+      },
+      "praise": "The contractor account and the phishing or VPN trail were in the file.",
+      "mistake": "Named the suspect before the file tied him to the dormant contractor account and to the phishing or VPN trail."
+    },
+    {
+      "rule_id": "accusation_wrong",
+      "label": "Accusation matches the evidence",
+      "points": 3,
+      "applies": {
+        "any": [
+          {
+            "flag": "accused_lena"
+          },
+          {
+            "flag": "accused_arjun"
+          }
+        ]
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Accused someone the evidence does not implicate.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "accusation_withheld",
+      "label": "Case brought to a conclusion",
+      "points": 3,
+      "applies": {
+        "flag": "case_held"
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Asked for more time at the accusation instead of naming a suspect.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "funds_decision",
+      "label": "Decision on the mule accounts",
+      "points": 2,
+      "applies": {
+        "any": [
+          {
+            "flag": "funds_frozen"
+          },
+          {
+            "flag": "funds_watched"
+          }
+        ]
+      },
+      "supported": {
+        "any": [
+          {
+            "flag": "funds_frozen"
+          },
+          {
+            "all": [
+              {
+                "flag": "funds_watched"
+              },
+              {
+                "flag": "vpn_profile_linked"
+              },
+              {
+                "flag": "dormant_account_found"
+              }
+            ]
+          }
+        ]
+      },
+      "praise": "The choice on the funds was backed by the trail needed to act on it.",
+      "mistake": "Let the cash-out run without the contractor VPN and account trail needed to catch the collectors."
+    },
+    {
+      "rule_id": "premature_accusation",
+      "label": "Timing of the accusation",
+      "points": 2,
+      "applies": {
+        "decision": "ch_premature_accuse"
+      },
+      "supported": {
+        "any": [
+          {
+            "all": [
+              {
+                "objective": "obj_access"
+              },
+              {
+                "objective": "obj_insider"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj_access"
+              },
+              {
+                "objective": "obj_funds"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj_insider"
+              },
+              {
+                "objective": "obj_funds"
+              }
+            ]
+          }
+        ]
+      },
+      "praise": "Named a suspect early, but with most objectives already established.",
+      "mistake": "Went to the accusation from the war room before establishing at least two of the three objectives."
+    }
+  ],
+  "outcomes": {
+    "end_caught_in_the_act": {
+      "class": "solved_strong",
+      "score": 1.0,
+      "impact": "prevented",
+      "note": "Letting the cash-out run was backed by the traced VPN profile, so it ended in an arrest and full recovery."
+    },
+    "end_clean_sweep": {
+      "class": "solved_strong",
+      "score": 1.0,
+      "impact": "prevented",
+      "note": "The mule accounts were frozen before the cash-out and the file tied the suspect to the attack."
+    },
+    "end_money_lost": {
+      "class": "solved_consequences",
+      "score": 0.55,
+      "impact": "not_prevented",
+      "note": "The right person was charged, but the cash-out ran and ₹4.82 crore was not recovered."
+    },
+    "end_shaky_case": {
+      "class": "solved_weak",
+      "score": 0.4,
+      "impact": "not_applicable",
+      "note": "The accusation was right, but the file was too thin: the suspect was released on bail."
+    },
+    "end_wrong_suspect": {
+      "class": "wrong_accusation",
+      "score": 0.0,
+      "impact": "not_prevented",
+      "note": "While the wrong person was dealt with, the real attacker cashed out at 06:00."
+    },
+    "end_cold_case": {
+      "class": "cold_case",
+      "score": 0.1,
+      "impact": "not_prevented",
+      "note": "The ledger reconciled at six and the trail went cold."
+    }
+  }
+}

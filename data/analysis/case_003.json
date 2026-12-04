@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_003",
+  "title": "St Aurelia — EHR access, 24–30 November",
+  "datasets": {
+    "ehr": {
+      "file": "case_003_ehr_access.csv",
+      "title": "EHR access log",
+      "description": "Every view and update in the electronic health record, stamped by the EHR server's clock and by the hospital's NTP-synchronised audit proxy.",
+      "kind": "access_log",
+      "id_column": "access_id",
+      "time_column": "server_time",
+      "requires": {
+        "evidence": "ev_201_scheduler_table"
+      },
+      "columns": {
+        "access_id": {
+          "type": "id"
+        },
+        "server_time": {
+          "type": "datetime"
+        },
+        "ntp_time": {
+          "type": "datetime"
+        },
+        "account": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "workstation": {
+          "type": "category",
+          "normalize": "upper"
+        },
+        "action": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "record_id": {
+          "type": "category"
+        }
+      },
+      "params": {
+        "frequency_columns": [
+          "account",
+          "workstation",
+          "action"
+        ],
+        "hourly_by": "workstation"
+      }
+    },
+    "theatre": {
+      "file": "case_003_theatre_schedule.csv",
+      "title": "Theatre schedule",
+      "description": "Operating-theatre bookings for the same week.",
+      "kind": "schedule",
+      "id_column": "date",
+      "time_column": "start",
+      "requires": {
+        "evidence": "ev_201_scheduler_table"
+      },
+      "columns": {
+        "date": {
+          "type": "date",
+          "formats": [
+            "%Y-%m-%d"
+          ]
+        },
+        "surgeon": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "start": {
+          "type": "datetime"
+        },
+        "end": {
+          "type": "datetime"
+        },
+        "theatre": {
+          "type": "category"
+        }
+      },
+      "params": {
+        "frequency_columns": [
+          "surgeon",
+          "theatre"
+        ]
+      }
+    },
+    "mail": {
+      "file": "case_003_mail_log.csv",
+      "title": "Mail relay log",
+      "description": "Messages relayed to and from clinical staff, with the client that sent each one.",
+      "kind": "email",
+      "id_column": "mail_id",
+      "time_column": "timestamp",
+      "requires": {
+        "evidence": "ev_201_scheduler_table"
+      },
+      "columns": {
+        "mail_id": {
+          "type": "id"
+        },
+        "timestamp": {
+          "type": "datetime"
+        },
+        "sender": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "recipient": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "subject": {
+          "type": "text"
+        },
+        "client": {
+          "type": "category",
+          "normalize": "upper"
+        }
+      },
+      "params": {
+        "frequency_columns": [
+          "sender",
+          "client"
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "title": "Night of 24 November",
+    "start": "2026-11-24 22:30:00",
+    "end": "2026-11-25 01:00:00",
+    "sources": [
+      {
+        "dataset": "ehr",
+        "lane": "EHR",
+        "label_columns": [
+          "account",
+          "workstation",
+          "action",
+          "record_id"
+        ]
+      },
+      {
+        "dataset": "theatre",
+        "lane": "Theatre",
+        "label_columns": [
+          "surgeon",
+          "theatre"
+        ]
+      },
+      {
+        "dataset": "mail",
+        "lane": "Mail",
+        "label_columns": [
+          "sender",
+          "client",
+          "subject"
+        ]
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "challenge_id": "c003_recurring_minute",
+      "title": "Clockwork",
+      "skill": "Timeline",
+      "dataset": "ehr",
+      "kind": "text",
+      "question": "Record updates keep happening at the same minute every night. Which time (HH:MM, server clock)?",
+      "answer": {
+        "fn": "recurring_minute",
+        "dataset": "ehr",
+        "filters": [
+          {
+            "column": "action",
+            "op": "eq",
+            "value": "update"
+          }
+        ]
+      },
+      "hint": "Count, for each HH:MM, on how many different days updates happened.",
+      "explanation": "{answer} — every night, to the minute. People are not that punctual."
+    },
+    {
+      "challenge_id": "c003_clock_offset",
+      "title": "Two clocks",
+      "skill": "Statistics",
+      "dataset": "ehr",
+      "kind": "numeric",
+      "tolerance": 1,
+      "unit": "seconds",
+      "question": "By how many seconds is the EHR server clock ahead of NTP time (median of server_time − ntp_time)?",
+      "answer": {
+        "fn": "clock_offset",
+        "dataset": "ehr",
+        "a": "server_time",
+        "b": "ntp_time"
+      },
+      "hint": "Subtract the two timestamp columns and take the median.",
+      "explanation": "{answer} seconds. The real time of each edit is earlier than the log suggests.",
+      "effects": {
+        "unlock_evidence": [
+          "ev_202_ntp_capture"
+        ]
+      }
+    },
+    {
+      "challenge_id": "c003_mail_client",
+      "title": "Who pressed send",
+      "skill": "Correlation",
+      "dataset": "mail",
+      "kind": "choice",
+      "question": "Which client sent the automatic ehr-notify summaries that follow each edit?",
+      "answer": {
+        "fn": "top_value",
+        "dataset": "mail",
+        "column": "client",
+        "filters": [
+          {
+            "column": "sender",
+            "op": "eq",
+            "value": "ehr-notify@staurelia.example"
+          }
+        ]
+      },
+      "options": {
+        "fn": "distinct",
+        "dataset": "mail",
+        "column": "client"
+      },
+      "requires": {
+        "challenge": "c003_recurring_minute"
+      },
+      "locked_hint": "Find the recurring time first.",
+      "hint": "Filter sender = ehr-notify and look at the client column.",
+      "explanation": "{answer} — an IT workstation, not the doctor's theatre terminal."
+    }
+  ]
+}

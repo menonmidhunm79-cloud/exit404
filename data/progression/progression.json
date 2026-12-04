@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "description": "Progression rules: what counts as a successful investigation, and which cases unlock after closing earlier ones (the existing 'Close earlier cases to unlock this file' rule).",
+  "player_id": "det_0404",
+  "success": {
+    "exclude_outcomes": [
+      "wrong_accusation",
+      "cold_case"
+    ],
+    "min_grade": "D"
+  },
+  "case_unlocks": {
+    "case_002": {
+      "requires_completed": [
+        "case_001"
+      ]
+    },
+    "case_003": {
+      "requires_completed": [
+        "case_001",
+        "case_002"
+      ]
+    },
+    "case_004": {
+      "requires_completed": [
+        "case_001",
+        "case_002",
+        "case_003"
+      ]
+    }
+  },
+  "recent_history": 8
+}

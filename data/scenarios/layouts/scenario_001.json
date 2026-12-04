@@ -1,0 +1,21 @@
+{
+  "scenario_id": "scenario_001",
+  "description": "Display-only grid positions for the Investigation Map (column, row). Not used by the scenario engine.",
+  "columns": 7,
+  "rows": 5,
+  "positions": {
+    "breach_alert": [0, 2],
+    "server_logs": [1, 0],
+    "mfa_trail": [2, 0],
+    "call_cfo": [3, 0],
+    "interview_lena": [1, 1.5],
+    "lena_notes": [2, 1.2],
+    "lena_defensive": [2, 2.3],
+    "network_analysis": [1, 3.3],
+    "vpn_profile": [2, 3.4],
+    "dormant_account": [3, 4],
+    "war_room": [4, 2],
+    "ledger_trace": [5, 1],
+    "accusation": [6, 2]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_004",
+  "case_number": "004",
+  "sequence": 4,
+  "title": "The Broken System",
+  "codename": "OPERATION GRIDLOCK",
+  "status": "locked",
+  "difficulty": "elite",
+  "estimated_minutes": 60,
+  "classification": "Ransomware / Critical Infrastructure",
+  "scenario_id": "scenario_004",
+  "cover_asset": "case_004.svg",
+  "synopsis": "At rush hour, every traffic signal in Hyderabad froze on red. A ransom note appeared on the control centre's screens, signed by an operator called Kestrel. The city has six hours before the demand doubles — and the vendor swears its system cannot be broken.",
+  "briefing": {
+    "issued_by": "char_mira_kade",
+    "location": "Integrated Traffic Command Centre, Hyderabad",
+    "incident_time": "2026-12-08T18:05:00+05:30",
+    "objectives": [
+      "Determine how the attackers entered the traffic control network.",
+      "Identify the operator behind the Kestrel alias.",
+      "Restore signal control without paying the ransom."
+    ]
+  },
+  "characters": [
+    "char_mira_kade",
+    "char_rhea_kapoor",
+    "char_tomas_reyes",
+    "char_kestrel"
+  ],
+  "evidence_ids": [
+    "ev_301_ransom_note",
+    "ev_302_firmware_image"
+  ],
+  "solution": {
+    "culprit_id": "char_kestrel",
+    "accomplice_id": null,
+    "key_evidence": [
+      "ev_301_ransom_note",
+      "ev_302_firmware_image"
+    ],
+    "explanation": "Kestrel gained access through a vendor remote-maintenance account with a default password, then pushed modified firmware to the signal controllers."
+  },
+  "scoring": {
+    "max_score": 3000,
+    "time_bonus_threshold_minutes": 55,
+    "wrong_accusation_penalty": 750
+  },
+  "tags": [
+    "ransomware",
+    "ics",
+    "infrastructure",
+    "finale"
+  ]
+}

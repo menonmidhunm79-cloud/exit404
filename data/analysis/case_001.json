@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_001",
+  "title": "Halcyon Pay — night of 13–14 November",
+  "datasets": {
+    "auth": {
+      "file": "case_001_auth_gateway.csv",
+      "title": "Authentication gateway",
+      "description": "Every login, failure, MFA change and logout recorded by Halcyon's authentication gateway between 12 and 14 November. Exported straight from the SIEM, so expect double-ingested rows, mixed date formats and inconsistent casing.",
+      "kind": "auth_log",
+      "id_column": "event_id",
+      "time_column": "timestamp",
+      "requires": {"evidence": "ev_001_auth_log"},
+      "columns": {
+        "event_id": {"type": "id", "description": "Gateway event number"},
+        "timestamp": {"type": "datetime", "description": "Gateway clock (IST)"},
+        "user": {"type": "category", "normalize": "lower", "description": "Account name"},
+        "event": {"type": "category", "normalize": "lower", "description": "login, logout, mfa_reset…"},
+        "source_ip": {"type": "ip", "description": "Client address seen by the gateway"},
+        "location": {"type": "category", "missing": "unknown", "description": "GeoIP / site lookup"},
+        "device": {"type": "category", "description": "Device fingerprint"},
+        "result": {"type": "category", "normalize": "lower", "description": "success, failed, approved…"}
+      },
+      "params": {
+        "detector": {
+          "type": "login", "time_col": "timestamp", "user_col": "user", "ip_col": "source_ip",
+          "event_col": "event", "result_col": "result", "login_values": ["login"], "success_values": ["success"],
+          "fail_values": ["failed"], "baseline_end": "2026-11-14 00:00:00", "burst_window_min": 15, "burst_threshold": 5
+        },
+        "ip": {"user_col": "user", "result_col": "result", "fail_values": ["failed"]},
+        "frequency_columns": ["user", "event", "result", "source_ip", "location"],
+        "hourly_by": "result"
+      }
+    },
+    "directory": {
+      "file": "case_001_directory.csv",
+      "title": "Staff directory",
+      "description": "HR and identity-team export of every account with access to the settlement platform, including contractors and service accounts.",
+      "kind": "directory",
+      "id_column": "account",
+      "time_column": null,
+      "requires": {"evidence": "ev_001_auth_log"},
+      "columns": {
+        "account": {"type": "id"},
+        "owner": {"type": "text"},
+        "department": {"type": "category", "normalize": "lower"},
+        "employment_type": {"type": "category", "normalize": "lower"},
+        "status": {"type": "category", "normalize": "upper"},
+        "contract_end": {"type": "date", "formats": ["%Y-%m-%d"], "required": true},
+        "groups": {"type": "text", "missing": "(none)"}
+      },
+      "params": {"frequency_columns": ["department", "employment_type", "status"]}
+    },
+    "transfers": {
+      "file": "case_001_transfers.csv",
+      "title": "Settlement transfers",
+      "description": "Core-banking ledger extract: every outbound settlement for the week, with the moment each beneficiary was registered and the session that approved it.",
+      "kind": "transactions",
+      "id_column": "transfer_id",
+      "time_column": "timestamp",
+      "requires": {"evidence": "ev_004_transfer_batch"},
+      "locked_hint": "Sealed dataset — released when related evidence enters your case file.",
+      "columns": {
+        "transfer_id": {"type": "id"},
+        "timestamp": {"type": "datetime"},
+        "batch_id": {"type": "category"},
+        "beneficiary": {"type": "text"},
+        "beneficiary_added_at": {"type": "datetime"},
+        "ifsc": {"type": "category", "normalize": "upper"},
+        "amount_inr": {"type": "number"},
+        "approved_by": {"type": "category", "normalize": "lower"},
+        "session_ip": {"type": "ip"}
+      },
+      "params": {
+        "detector": {
+          "type": "transactions", "amount_col": "amount_inr", "time_col": "timestamp", "added_col": "beneficiary_added_at",
+          "bank_col": "ifsc", "window_col": "batch_id", "recent_minutes": 60, "structuring_limit": 1500000
+        },
+        "amount_column": "amount_inr",
+        "frequency_columns": ["batch_id", "ifsc", "approved_by", "session_ip"],
+        "correlation_columns": ["amount_inr", "robust_z", "minutes_since_added"]
+      }
+    },
+    "netflow": {
+      "file": "case_001_netflow.csv",
+      "title": "Network flows",
+      "description": "Flow records from the data-centre edge between 22:00 and 03:00: who talked to which internal service, how much data moved and over which VPN profile.",
+      "kind": "network",
+      "id_column": "flow_id",
+      "time_column": "timestamp",
+      "requires": {"evidence": "ev_005_vpn_capture"},
+      "locked_hint": "Sealed dataset — released when related evidence enters your case file.",
+      "columns": {
+        "flow_id": {"type": "id"},
+        "timestamp": {"type": "datetime"},
+        "src_ip": {"type": "ip"},
+        "dst_host": {"type": "category", "normalize": "lower"},
+        "dst_port": {"type": "number"},
+        "protocol": {"type": "category", "normalize": "upper"},
+        "bytes_out": {"type": "number"},
+        "bytes_in": {"type": "number"},
+        "duration_s": {"type": "number"},
+        "vpn_profile": {"type": "category", "missing": "(none)"},
+        "detail": {"type": "text"}
+      },
+      "params": {
+        "ip": {},
+        "amount_column": "bytes_out",
+        "frequency_columns": ["dst_host", "vpn_profile", "src_ip", "protocol"],
+        "correlation_columns": ["bytes_out", "bytes_in", "duration_s"],
+        "hourly_by": "dst_host"
+      }
+    }
+  },
+  "timeline": {
+    "title": "01:15 – 02:35 · the breach window",
+    "start": "2026-11-14 01:15:00",
+    "end": "2026-11-14 02:35:00",
+    "sources": [
+      {"dataset": "auth", "lane": "Gateway", "label_columns": ["user", "event", "result", "source_ip"],
+       "filters": [{"column": "event", "op": "ne", "value": "heartbeat"}], "collapse_column": "source_ip"},
+      {"dataset": "netflow", "lane": "Network", "label_columns": ["src_ip", "dst_host", "detail"],
+       "filters": [{"column": "detail", "op": "ne", "value": "routine"}, {"column": "detail", "op": "ne", "value": "login attempt"}]},
+      {"dataset": "transfers", "lane": "Ledger", "label_columns": ["batch_id", "beneficiary", "amount_inr"]}
+    ]
+  },
+  "challenges": [
+    {
+      "challenge_id": "c001_clean_count",
+      "title": "Clean the export",
+      "skill": "Cleaning",
+      "dataset": "auth",
+      "kind": "numeric",
+      "question": "The SIEM double-ingested part of the night. After cleaning (whitespace, casing, date formats, exact duplicates), how many gateway events remain?",
+      "answer": {"fn": "count_rows", "dataset": "auth"},
+      "alternatives": [
+        {"spec": {"fn": "count_rows", "dataset": "auth", "cleaned": false},
+         "message": "That is the raw export. Some rows were ingested twice — remove exact duplicates first (Clean & Profile tab)."}
+      ],
+      "hint": "Compare the raw and cleaned row counts in the Clean & Profile tab.",
+      "explanation": "{answer} events survive cleaning. Every later answer in this lab is computed on the cleaned data.",
+      "unit": "events",
+      "effects": {}
+    },
+    {
+      "challenge_id": "c001_exit_ip",
+      "title": "Find the spray source",
+      "skill": "Access analysis",
+      "dataset": "auth",
+      "kind": "choice",
+      "question": "Which source IP produced the most failed logins?",
+      "answer": {"fn": "top_value", "dataset": "auth", "column": "source_ip",
+                 "filters": [{"column": "result", "op": "eq", "value": "failed"}]},
+      "options": {"fn": "ranked_values", "dataset": "auth", "column": "source_ip", "metric": "count", "n": 4,
+                  "filters": [{"column": "event", "op": "eq", "value": "login"}]},
+      "hint": "Filter result = failed, then count by source_ip (Patterns & Anomalies → IP analysis).",
+      "explanation": "{answer} failed against many accounts in a few minutes — a password spray from a public exit node.",
+      "reveal_findings": [["ev_001_auth_log", "f_001_exit"]]
+    },
+    {
+      "challenge_id": "c001_new_ip_logins",
+      "title": "Unfamiliar addresses",
+      "skill": "Anomaly detection",
+      "dataset": "auth",
+      "kind": "select_records",
+      "question": "Select every successful login made after midnight from an IP address that account had never used before.",
+      "answer": {"fn": "flagged_ids", "dataset": "auth", "flag": "new_ip"},
+      "candidates": {
+        "filters": [{"column": "event", "op": "eq", "value": "login"}, {"column": "result", "op": "eq", "value": "success"},
+                    {"column": "timestamp", "op": "gte", "value": "2026-11-14 00:00:00"}],
+        "label_columns": ["timestamp", "user", "source_ip", "location", "device"]
+      },
+      "hint": "Compare each login's IP with the addresses that user had before 14 November.",
+      "explanation": "Flagged: {answer}. A new IP is a lead, not a verdict — one of these is a staff member on the office VPN.",
+      "effects": {"add_counters": {"leads": 1}}
+    },
+    {
+      "challenge_id": "c001_mfa_gap",
+      "title": "Reset to takeover",
+      "skill": "Timeline",
+      "dataset": "auth",
+      "kind": "numeric",
+      "tolerance": 1,
+      "unit": "minutes",
+      "question": "How many minutes passed between the MFA reset and the next successful login to arjun.rao? (nearest minute)",
+      "answer": {"fn": "minutes_between", "dataset": "auth",
+                 "first": [{"column": "event", "op": "eq", "value": "mfa_reset"}],
+                 "then": [{"column": "user", "op": "eq", "value": "arjun.rao"}, {"column": "event", "op": "eq", "value": "login"},
+                          {"column": "result", "op": "eq", "value": "success"}]},
+      "alternatives": [
+        {"spec": {"fn": "minutes_between", "dataset": "auth",
+                  "first": [{"column": "event", "op": "eq", "value": "password_reset_email_opened"}],
+                  "then": [{"column": "user", "op": "eq", "value": "arjun.rao"}, {"column": "event", "op": "eq", "value": "login"},
+                           {"column": "result", "op": "eq", "value": "success"}]},
+         "message": "You measured from the phishing email being opened. Start the clock at the MFA reset itself."}
+      ],
+      "hint": "Search the timeline for mfa_reset, then find arjun.rao's next successful login.",
+      "explanation": "{answer} minutes. Enough time to enrol a new authenticator, not enough for anyone to notice.",
+      "reveal_findings": [["ev_001_auth_log", "f_001_mfa"]]
+    },
+    {
+      "challenge_id": "c001_expired_contract",
+      "title": "Ghost contractor",
+      "skill": "Correlation",
+      "dataset": "directory",
+      "kind": "choice",
+      "question": "Join the gateway log with the staff directory. Which account logged in successfully after its contract had ended?",
+      "answer": {"fn": "values_after_reference", "dataset": "auth", "key": "user", "reference": "directory",
+                 "reference_key": "account", "reference_date": "contract_end",
+                 "filters": [{"column": "event", "op": "eq", "value": "login"}, {"column": "result", "op": "eq", "value": "success"}]},
+      "options": {"fn": "distinct", "dataset": "directory", "column": "account",
+                  "filters": [{"column": "employment_type", "op": "eq", "value": "contractor"}]},
+      "hint": "Compare each contractor's contract_end with their latest successful login.",
+      "explanation": "{answer} — still ACTIVE in the directory, two weeks after the contract ended.",
+      "effects": {"set_flags": ["contractor_lead"], "add_counters": {"leads": 1}, "unlock_evidence": ["ev_006_contractor_account"]}
+    },
+    {
+      "challenge_id": "c001_branch",
+      "title": "Where the money went",
+      "skill": "Transactions",
+      "dataset": "transfers",
+      "kind": "choice",
+      "question": "Between 00:00 and 06:00 on 14 November, which receiving bank branch (IFSC) received the most transfers?",
+      "answer": {"fn": "top_value", "dataset": "transfers", "column": "ifsc",
+                 "filters": [{"column": "timestamp", "op": "between", "value": ["2026-11-14 00:00:00", "2026-11-14 06:00:00"]}]},
+      "options": {"fn": "ranked_values", "dataset": "transfers", "column": "ifsc", "n": 4,
+                  "filters": [{"column": "timestamp", "op": "gte", "value": "2026-11-13 00:00:00"}]},
+      "hint": "Filter the night window, then count transfers by ifsc.",
+      "explanation": "{answer} — one small branch received the entire suspicious batch.",
+      "reveal_findings": [["ev_004_transfer_batch", "f_004_branch"]]
+    },
+    {
+      "challenge_id": "c001_fresh_beneficiaries",
+      "title": "Minutes-old payees",
+      "skill": "Anomaly detection",
+      "dataset": "transfers",
+      "kind": "numeric",
+      "unit": "transfers",
+      "question": "How many transfers went to a beneficiary registered less than 60 minutes before the transfer?",
+      "answer": {"fn": "count_flagged", "dataset": "transfers", "flag": "new_beneficiary"},
+      "alternatives": [
+        {"spec": {"fn": "count_rows", "dataset": "transfers", "cleaned": false,
+                  "filters": [{"column": "batch_id", "op": "eq", "value": "SB-7731"}]},
+         "message": "You counted the raw ledger rows — three transfers were exported twice. Clean the data first."}
+      ],
+      "requires": {"challenge": "c001_exit_ip"},
+      "locked_hint": "Identify the spray source in the gateway log first.",
+      "hint": "Compute timestamp − beneficiary_added_at for each transfer (Patterns & Anomalies → Transactions).",
+      "explanation": "{answer} transfers — every payee in the batch was registered minutes before being paid, from the same session.",
+      "reveal_findings": [["ev_004_transfer_batch", "f_004_session"]]
+    },
+    {
+      "challenge_id": "c001_vpn_profile",
+      "title": "The quiet tunnel",
+      "skill": "Access analysis",
+      "dataset": "netflow",
+      "kind": "choice",
+      "question": "Which VPN profile had a session to gw.settlement in the 15 minutes before the exit-node CFO login (01:55–02:09:58)?",
+      "answer": {"fn": "top_value", "dataset": "netflow", "column": "vpn_profile",
+                 "filters": [{"column": "dst_host", "op": "eq", "value": "gw.settlement"},
+                             {"column": "vpn_profile", "op": "ne", "value": "(none)"},
+                             {"column": "timestamp", "op": "between", "value": ["2026-11-14 01:55:00", "2026-11-14 02:09:58"]}]},
+      "options": {"fn": "distinct", "dataset": "netflow", "column": "vpn_profile",
+                  "filters": [{"column": "vpn_profile", "op": "ne", "value": "(none)"}]},
+      "hint": "Filter dst_host = gw.settlement and the time window, then look at vpn_profile.",
+      "explanation": "{answer} — a contractor tunnel staging a settlement session minutes before the attacker used it.",
+      "reveal_findings": [["ev_005_vpn_capture", "f_005_cert"]]
+    },
+    {
+      "challenge_id": "c001_common_ip",
+      "title": "One address, three systems",
+      "skill": "Correlation",
+      "dataset": "transfers",
+      "kind": "text",
+      "question": "Which public IP address appears in the gateway log, the network flows AND the transfer approvals?",
+      "answer": {"fn": "common_public_values", "columns": [
+        {"dataset": "auth", "column": "source_ip"}, {"dataset": "netflow", "column": "src_ip"}, {"dataset": "transfers", "column": "session_ip"}]},
+      "requires": {"all": [{"challenge": "c001_exit_ip"}, {"evidence": "ev_005_vpn_capture"}]},
+      "locked_hint": "Needs the spray source and access to a second data source.",
+      "hint": "List public addresses in each dataset and intersect them.",
+      "explanation": "{answer} — the spray, the CFO session and the batch approval share a single exit node.",
+      "effects": {"add_counters": {"leads": 1}}
+    }
+  ]
+}

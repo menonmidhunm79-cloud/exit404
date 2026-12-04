@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_004",
+  "evidence": [
+    {
+      "evidence_id": "ev_301_ransom_note",
+      "title": "Ransom Screen Capture",
+      "type": "screenshot",
+      "source": "Command centre operator console",
+      "collected_at": "2026-12-08T18:20:00+05:30",
+      "unlocked_by_default": true,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "The full-screen ransom message displayed on all operator consoles.",
+      "linked_characters": [
+        "char_kestrel"
+      ],
+      "integrity_hash": "sha256:9e4b2d7a1c6f3e8b5d2a9c4f7e1b6d3a8c5f2e9b4d7a1c6f3e8b5d2a9c4f7e1b",
+      "clues": [
+        {
+          "clue_id": "clue_301_wallet",
+          "text": "The payment wallet in the note was used in a 2025 attack on a European port.",
+          "is_critical": false
+        },
+        {
+          "clue_id": "clue_302_signature",
+          "text": "The note contains a controller serial number only visible from inside the network.",
+          "is_critical": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_302_firmware_image",
+      "title": "Signal Controller Firmware Image",
+      "type": "device_image",
+      "source": "Junction 14 controller (seized)",
+      "collected_at": "2026-12-08T21:00:00+05:30",
+      "unlocked_by_default": false,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Forensic image of a signal controller's flash storage.",
+      "linked_characters": [
+        "char_tomas_reyes",
+        "char_kestrel"
+      ],
+      "integrity_hash": "sha256:3f8a5c2e9b6d1f4a7c3e8b5d2f9a6c1e4b7d3f8a5c2e9b6d1f4a7c3e8b5d2f9a",
+      "clues": [
+        {
+          "clue_id": "clue_303_vendor_acct",
+          "text": "Firmware was pushed using the vendor maintenance account 'svc_tomas', unchanged since installation.",
+          "is_critical": true
+        }
+      ]
+    }
+  ]
+}

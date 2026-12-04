@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_001",
+  "evidence": [
+    {
+      "evidence_id": "ev_001_auth_log",
+      "title": "Authentication Log — Settlement Gateway",
+      "type": "log_file",
+      "source": "Halcyon Pay SIEM export",
+      "collected_at": "2026-11-14T03:05:00+05:30",
+      "unlocked_by_default": true,
+      "dataset_file": "case_001_auth_log.csv",
+      "asset_file": null,
+      "summary": "Login events for the settlement gateway between 01:30 and 02:30 IST.",
+      "linked_characters": [
+        "char_arjun_rao",
+        "char_sam_okoro"
+      ],
+      "integrity_hash": "sha256:9f2c1e7a4b8d3f60c5e1a2b9d7f4c3e8a1b6d5f2e9c8b7a4d3f6e1c2b5a8d9f0",
+      "clues": [
+        {
+          "clue_id": "clue_001_foreign_ip",
+          "text": "CFO login at 02:09 originated from 185.220.101.47, a known anonymising exit node.",
+          "is_critical": true
+        },
+        {
+          "clue_id": "clue_002_mfa_reset",
+          "text": "An MFA reset for the CFO account was approved at 01:52, eight minutes after a password-reset email was opened.",
+          "is_critical": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_002_phish_email",
+      "title": "\"Urgent: Verify Your Security Key\" Email",
+      "type": "email",
+      "source": "CFO mailbox (preserved copy)",
+      "collected_at": "2026-11-14T03:20:00+05:30",
+      "unlocked_by_default": true,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "A message styled as an internal IT notice, sent from a look-alike domain.",
+      "linked_characters": [
+        "char_arjun_rao",
+        "char_sam_okoro"
+      ],
+      "integrity_hash": "sha256:1a7d4c2e9b8f3e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d",
+      "clues": [
+        {
+          "clue_id": "clue_003_lookalike_domain",
+          "text": "Sender domain is halcyonpay-secure.co, not halcyonpay.com.",
+          "is_critical": true
+        },
+        {
+          "clue_id": "clue_004_reply_to",
+          "text": "Reply-To header points to a mailbox registered under a contractor alias.",
+          "is_critical": false
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_003_chat_export",
+      "title": "Internal Chat Export — #ops-night",
+      "type": "chat_transcript",
+      "source": "Workplace chat archive",
+      "collected_at": "2026-11-14T04:10:00+05:30",
+      "unlocked_by_default": false,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Night-shift operations chat. Lena Fischer flagged unusual batch sizes at 02:20.",
+      "linked_characters": [
+        "char_lena_fischer"
+      ],
+      "integrity_hash": "sha256:3c5e7a9b1d2f4e6a8c0b2d4f6e8a0c2e4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b",
+      "clues": [
+        {
+          "clue_id": "clue_005_early_warning",
+          "text": "Lena raised an alert at 02:20 that was acknowledged but never escalated.",
+          "is_critical": false
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_004_transfer_batch",
+      "title": "Settlement Batch #SB-7731",
+      "type": "financial_record",
+      "source": "Core banking ledger",
+      "collected_at": "2026-11-14T04:45:00+05:30",
+      "unlocked_by_default": false,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "37 outbound transfers totalling ₹4.82 crore to newly added beneficiaries.",
+      "linked_characters": [],
+      "integrity_hash": "sha256:7e9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b",
+      "clues": [
+        {
+          "clue_id": "clue_006_mule_accounts",
+          "text": "All beneficiaries were added within the same 4-minute window using the CFO session.",
+          "is_critical": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_005_vpn_capture",
+      "title": "Perimeter VPN Capture",
+      "type": "network_capture",
+      "source": "Halcyon Pay edge firewall mirror port",
+      "collected_at": "2026-11-14T03:40:00+05:30",
+      "unlocked_by_default": false,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Packet capture of VPN and gateway traffic between 01:30 and 02:30 IST.",
+      "linked_characters": [
+        "char_sam_okoro"
+      ],
+      "integrity_hash": "sha256:3b1cd06bb47172566bc38a462cad9c2540acc4be854aed34a6b537763b440b8c",
+      "clues": [
+        {
+          "clue_id": "clue_007_staging_tunnel",
+          "text": "Six minutes before the 02:09 login, a contractor VPN profile opened a tunnel to the settlement gateway.",
+          "is_critical": true
+        },
+        {
+          "clue_id": "clue_008_profile_name",
+          "text": "The tunnel authenticated with certificate profile 'ext-okoro'.",
+          "is_critical": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_006_contractor_account",
+      "title": "Contractor Account Record — s.okoro_ext",
+      "type": "file_metadata",
+      "source": "Halcyon Pay identity directory",
+      "collected_at": "2026-11-14T04:20:00+05:30",
+      "unlocked_by_default": false,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Directory entry for a penetration-testing contractor account that was never deprovisioned.",
+      "linked_characters": [
+        "char_sam_okoro"
+      ],
+      "integrity_hash": "sha256:7d8de39270fb6bbc853c58fea5d8c882adbca8b23b0e64cdb845bfc672698efc",
+      "clues": [
+        {
+          "clue_id": "clue_009_never_disabled",
+          "text": "Contract ended 31 October; the account and its VPN certificate were never disabled.",
+          "is_critical": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_001",
+  "evidence": {
+    "ev_001_auth_log": {
+      "category": "Access logs",
+      "importance": "critical",
+      "relevance": "Shows when and from where the CFO's account was used. Central to how the breach happened.",
+      "view": { "kind": "log", "dataset_file": "case_001_auth_log.csv" },
+      "findings": [
+        {
+          "finding_id": "f_001_exit",
+          "action": "Trace the 02:09 login source",
+          "text": "185.220.101.47 is a public anonymising exit node. No Halcyon employee connects from there; the CFO's phone was on a home network in Mysuru.",
+          "significance": "key",
+          "highlight": ["185.220.101.47"],
+          "effects": { "set_flags": ["exit_node_found"], "add_counters": { "leads": 1 } }
+        },
+        {
+          "finding_id": "f_001_mfa",
+          "action": "Correlate the MFA reset with the email",
+          "text": "The MFA reset at 01:52 was approved with the CFO's own authenticator code, eight minutes after he opened the password-reset email at 01:44.",
+          "significance": "key",
+          "highlight": ["mfa_reset", "password_reset_email_opened"],
+          "effects": { "set_flags": ["mfa_reset_found"] }
+        },
+        {
+          "finding_id": "f_001_sessions",
+          "action": "Check every other session in the window",
+          "text": "Lena Fischer's only session began at 02:02 from an internal workstation, and she raised an alert at 02:20. Nothing ties her to the transfers.",
+          "significance": "context",
+          "highlight": ["lena.fischer"]
+        }
+      ]
+    },
+    "ev_002_phish_email": {
+      "category": "Communications",
+      "importance": "critical",
+      "relevance": "The lure that handed the attacker the CFO's security key.",
+      "view": {
+        "kind": "email",
+        "headers": [
+          ["From", "IT Security <it-security@halcyonpay-secure.co>"],
+          ["To", "arjun.rao@halcyonpay.com"],
+          ["Reply-To", "sam.ext.ops@inboxvault.co"],
+          ["Date", "Fri, 14 Nov 2026 01:41:07 +0530"],
+          ["Subject", "Urgent: Verify Your Security Key"],
+          ["Received", "from mail.halcyonpay-secure.co (185.220.101.47)"]
+        ],
+        "body": "Dear Arjun,\n\nOur systems detected an unusual sign-in to your treasury account. To keep settlement approvals running tonight, please verify your security key within 15 minutes:\n\nhttps://halcyonpay-secure.co/verify\n\nIf you do not verify, settlement approvals will be suspended.\n\nHalcyon Pay IT Security"
+      },
+      "findings": [
+        {
+          "finding_id": "f_002_domain",
+          "action": "Compare the sender domain",
+          "text": "halcyonpay-secure.co is a look-alike domain registered three days before the attack. The real domain is halcyonpay.com.",
+          "significance": "key",
+          "highlight": ["halcyonpay-secure.co"]
+        },
+        {
+          "finding_id": "f_002_replyto",
+          "action": "Inspect the Reply-To header",
+          "text": "Replies go to sam.ext.ops@inboxvault.co: an external alias, not Halcyon IT. The 'ext' naming matches Halcyon's contractor accounts.",
+          "significance": "key",
+          "highlight": ["sam.ext.ops@inboxvault.co"],
+          "effects": { "set_flags": ["contractor_lead"], "add_counters": { "leads": 1 } }
+        },
+        {
+          "finding_id": "f_002_registrant",
+          "action": "Look up the domain registrant",
+          "requires": { "all": [ { "finding": "f_002_domain" }, { "finding": "f_002_replyto" } ] },
+          "locked_hint": "Examine the sender domain and the Reply-To header first.",
+          "text": "The registration contact is 'S. Okoro', paid with the same card used on a 2025 Halcyon contractor invoice.",
+          "significance": "key",
+          "effects": { "add_counters": { "leads": 1 } }
+        },
+        {
+          "finding_id": "f_002_origin",
+          "action": "Trace the sending server",
+          "requires": { "finding": "f_001_exit" },
+          "locked_hint": "Needs a traced IP address from another piece of evidence.",
+          "text": "The email was sent through 185.220.101.47: the same exit node that logged into the settlement gateway at 02:09.",
+          "significance": "supporting",
+          "highlight": ["185.220.101.47"]
+        }
+      ]
+    },
+    "ev_003_chat_export": {
+      "category": "Communications",
+      "importance": "medium",
+      "relevance": "The night shift's own record of what was seen, and what was ignored.",
+      "view": {
+        "kind": "chat",
+        "channel": "#ops-night",
+        "messages": [
+          ["01:40", "lena.fischer", "anyone know why s.okoro_ext is showing online? thought his contract ended"],
+          ["01:41", "shift.lead", "contractors come and go. ignore"],
+          ["02:20", "lena.fischer", "batch SB-7731 is 10x normal size. probably nothing but flagging"],
+          ["02:21", "shift.lead", "ack"],
+          ["02:47", "lena.fischer", "still no reply from treasury?"]
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "f_003_ack",
+          "action": "Review how the alert was handled",
+          "text": "Lena called her own alert 'probably nothing', and the shift lead acknowledged it with one word and never escalated.",
+          "significance": "supporting",
+          "highlight": ["02:20", "02:21"]
+        },
+        {
+          "finding_id": "f_003_okoro",
+          "action": "Search the export for account names",
+          "text": "At 01:40 Lena asked why s.okoro_ext was online. The shift lead told her to ignore it.",
+          "significance": "key",
+          "highlight": ["s.okoro_ext"],
+          "effects": { "set_flags": ["contractor_lead"], "add_counters": { "leads": 1 } }
+        }
+      ]
+    },
+    "ev_004_transfer_batch": {
+      "category": "Financial records",
+      "importance": "critical",
+      "relevance": "Where the money went, and when it leaves for good.",
+      "view": {
+        "kind": "table",
+        "caption": "Settlement batch SB-7731 · 37 transfers · ₹4,82,00,000 (first 8 rows)",
+        "columns": ["#", "Time", "Beneficiary", "Bank / IFSC", "Amount (₹)"],
+        "rows": [
+          ["1", "02:14:02", "R. Kumar", "Sahyadri Co-op Bank · SHCB0000412", "13,02,700"],
+          ["2", "02:14:02", "M. D'Souza", "Sahyadri Co-op Bank · SHCB0000412", "12,98,450"],
+          ["3", "02:14:03", "A. Nair", "Sahyadri Co-op Bank · SHCB0000412", "13,04,100"],
+          ["4", "02:14:03", "P. Shetty", "Sahyadri Co-op Bank · SHCB0000412", "13,00,900"],
+          ["5", "02:14:04", "K. Gowda", "Sahyadri Co-op Bank · SHCB0000412", "13,01,250"],
+          ["6", "02:14:04", "S. Iyer", "Sahyadri Co-op Bank · SHCB0000412", "12,99,800"],
+          ["7", "02:14:05", "V. Rao", "Sahyadri Co-op Bank · SHCB0000412", "13,03,600"],
+          ["8", "02:14:05", "N. Pillai", "Sahyadri Co-op Bank · SHCB0000412", "13,02,050"]
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "f_004_branch",
+          "action": "Group beneficiaries by bank",
+          "text": "All 37 beneficiaries bank at a single branch of Sahyadri Co-operative Bank, with amounts kept just under ₹13.05 lakh: a classic mule pattern.",
+          "significance": "key",
+          "highlight": ["SHCB0000412"]
+        },
+        {
+          "finding_id": "f_004_cashout",
+          "action": "Check scheduled withdrawals",
+          "text": "A bulk cash-out is queued for 06:00 at three ATMs in Koramangala.",
+          "significance": "key"
+        },
+        {
+          "finding_id": "f_004_session",
+          "action": "Check who added the beneficiaries",
+          "requires": { "finding": "f_001_exit" },
+          "locked_hint": "Needs a traced IP address from another piece of evidence.",
+          "text": "Every beneficiary was added from the 185.220.101.47 session between 02:10 and 02:14, three seconds apart: a script, not a person.",
+          "significance": "supporting",
+          "highlight": ["02:14:0"]
+        }
+      ]
+    },
+    "ev_005_vpn_capture": {
+      "category": "Network captures",
+      "importance": "critical",
+      "relevance": "Links the outside login to a tunnel opened from inside Halcyon's own VPN.",
+      "view": {
+        "kind": "table",
+        "caption": "Perimeter capture · settlement gateway · 01:55–02:30 IST",
+        "columns": ["Time", "Source", "Destination", "Protocol", "Detail"],
+        "rows": [
+          ["01:58:12", "10.8.0.14", "gw.settlement:443", "TLS", "VPN tunnel up · cert CN=ext-okoro · serial 4F:A2:91"],
+          ["02:03:40", "10.8.0.14", "gw.settlement:443", "HTTPS", "Session staging · 14 KB"],
+          ["02:09:58", "185.220.101.47", "gw.settlement:443", "HTTPS", "CFO login (exit node)"],
+          ["02:10:41", "185.220.101.47", "gw.settlement:443", "HTTPS", "POST /beneficiaries × 37"],
+          ["02:27:09", "185.220.101.47", "gw.settlement:443", "HTTPS", "Logout"]
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "f_005_cert",
+          "action": "Inspect the tunnel certificate",
+          "text": "The tunnel authenticated with certificate CN=ext-okoro, issued to Sam Okoro in August and never revoked.",
+          "significance": "key",
+          "highlight": ["ext-okoro"],
+          "effects": { "set_flags": ["contractor_lead"], "add_counters": { "leads": 1 } }
+        },
+        {
+          "finding_id": "f_005_staging",
+          "action": "Compare internal and external traffic",
+          "requires": { "finding": "f_001_exit" },
+          "locked_hint": "Needs a traced IP address from another piece of evidence.",
+          "text": "The internal tunnel staged the gateway session six minutes before the exit-node login. The outsider and the tunnel are the same operator.",
+          "significance": "key",
+          "highlight": ["10.8.0.14"]
+        }
+      ]
+    },
+    "ev_006_contractor_account": {
+      "category": "Account records",
+      "importance": "high",
+      "relevance": "Explains how an outsider still had keys to the settlement system.",
+      "view": {
+        "kind": "record",
+        "fields": [
+          ["Account", "s.okoro_ext"],
+          ["Owner", "Sam Okoro (external contractor)"],
+          ["Contract end", "2026-10-31"],
+          ["Status", "ACTIVE"],
+          ["Groups", "settlement-approvers, vpn-contractors"],
+          ["Last login", "2026-11-14 01:40 IST"],
+          ["Deprovision ticket", "HR-2291 · open · unassigned"]
+        ]
+      },
+      "findings": [
+        {
+          "finding_id": "f_006_ticket",
+          "action": "Check the deprovisioning ticket",
+          "text": "Ticket HR-2291 was opened on 31 October and never assigned. Nobody switched him off.",
+          "significance": "supporting",
+          "highlight": ["HR-2291"]
+        },
+        {
+          "finding_id": "f_006_lastlogin",
+          "action": "Check the last login",
+          "text": "Last interactive login: 01:40 on 14 November, 34 minutes before the transfers.",
+          "significance": "key",
+          "highlight": ["01:40"]
+        }
+      ]
+    }
+  }
+}

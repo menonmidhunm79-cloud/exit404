@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "book_id": "case002_book",
+  "kind": "case",
+  "case_id": "case_002",
+  "title": "Case Book 002 — The Phantom Transaction",
+  "subtitle": "VaultLine Payments · refund fraud · 21–23 November",
+  "description": "Working notes for OPERATION GHOSTPAY: how refunds should flow, how to read VaultLine's refund API log, and how to measure money that left without a purchase behind it.",
+  "file_code": "LIB-CB-002",
+  "classification": "CASE FILE · OPERATION GHOSTPAY",
+  "chapters": [
+    {
+      "chapter_id": "cb002_refund_flow",
+      "title": "How a Refund Should Work",
+      "category": "Financial Crime",
+      "reading_minutes": 3,
+      "intro": "VaultLine has refunded ₹1.3 crore for purchases that never happened. Every refund passed fraud checks and every customer account is real. To see what broke, start with what a normal refund looks like.",
+      "sections": [
+        {"heading": "The normal path", "body": "A refund is the reverse of a purchase and should always point back to one.", "points": [
+          "A customer pays a merchant: an order is created.",
+          "The customer or merchant requests a refund for that order.",
+          "The refund service checks the order exists, was paid, and has not been refunded already.",
+          "Money returns to the customer; the merchant's settlement is reduced."
+        ]},
+        {"heading": "Where it can fail", "points": [
+          "A refund that references no order at all.",
+          "A refund larger than, or in addition to, the original payment.",
+          "A route into the service that skips the order checks.",
+          "A credential that should never work in production."
+        ], "body": "Fraud checks that look only at the customer miss problems in the pipeline itself."}
+      ],
+      "diagram": {"kind": "flow", "title": "Refund pipeline", "steps": [
+        {"label": "Order", "detail": "paid purchase"},
+        {"label": "Refund request", "detail": "API call"},
+        {"label": "Order matching", "detail": "does it exist?"},
+        {"label": "Payout", "detail": "to customer"},
+        {"label": "Settlement", "detail": "merchant total reduced"}
+      ]},
+      "terms": [
+        {"term": "Order matching", "definition": "The check that ties a refund to a real, paid order."},
+        {"term": "Settlement", "definition": "The daily payment VaultLine makes to each merchant after refunds are deducted."}
+      ],
+      "examples": [
+        {"title": "Real customers, fake purchases", "body": "If refunds land in genuine customer accounts, the customers are not necessarily involved. Ask who could choose which accounts to pay."}
+      ],
+      "detective_notes": [
+        "Speak to the people who saw the symptoms first: merchant operations and customer support."
+      ],
+      "applications": [
+        {"case_id": "case_002", "text": "Begin with the refund API log in the Vault and the refunds dataset in the Analysis Lab."}
+      ],
+      "related_chapters": ["mh_financial_crime", "cb002_api_log"],
+      "links": {
+        "evidence": ["ev_101_refund_api_log"],
+        "datasets": ["case_002:refunds"],
+        "scenes": ["case_002:scene_intro"]
+      },
+      "tags": ["refund", "order matching", "VaultLine", "payments"]
+    },
+    {
+      "chapter_id": "cb002_api_log",
+      "title": "Reading the Refund API Log",
+      "category": "Logs & Time",
+      "reading_minutes": 4,
+      "intro": "The API gateway recorded every call to the refund service for 72 hours, including the route that was called and the token that called it. That is enough to separate normal refunds from the phantom ones.",
+      "sections": [
+        {"heading": "Fields in the refunds dataset", "points": [
+          "refund_id, timestamp",
+          "merchant_id and customer_id",
+          "route — the API path that handled the call",
+          "token — the API credential used",
+          "order_id — the purchase being refunded (should never be empty)",
+          "amount_inr"
+        ], "body": "Some rows were exported twice; clean before totalling."},
+        {"heading": "Missing values are evidence", "body": "In most datasets a missing value is a nuisance. Here a refund without an order_id is the whole case. Use the Clean & Profile tab to see which column has missing values and how many."},
+        {"heading": "Group, then compare", "points": [
+          "Group refunds by route: which routes exist, and which handle refunds without orders?",
+          "Group the suspicious refunds by token: which credential made them?",
+          "Look at the times: do they follow business hours like real customers?"
+        ], "body": "Each grouping can be done in the Statistics tab or with filters in Preview."}
+      ],
+      "terms": [
+        {"term": "API route", "definition": "The path (such as /v1/refunds) that selects which code handles a request."},
+        {"term": "API token", "definition": "A secret string that identifies and authorises the caller of an API."},
+        {"term": "Undocumented endpoint", "definition": "A route that works but is not in the published API documentation."}
+      ],
+      "examples": [
+        {"title": "Two routes, one service", "body": "If one route performs order matching and another does not, both still produce 'successful refund' log lines. Only grouping by route reveals the difference."}
+      ],
+      "detective_notes": [
+        "Record the route and token exactly as logged; you will need them when you ask who created and used them."
+      ],
+      "applications": [
+        {"case_id": "case_002", "text": "Solve 'Refunds without orders' and 'Whose key?' in the Analysis Lab."}
+      ],
+      "related_chapters": ["mh_logs", "cb002_tokens", "cb002_refund_flow"],
+      "links": {
+        "evidence": ["ev_101_refund_api_log"],
+        "findings": ["f_101_debug"],
+        "challenges": ["c002_orphan_route"],
+        "datasets": ["case_002:refunds"]
+      },
+      "tags": ["API log", "route", "missing values", "order_id", "refunds"]
+    },
+    {
+      "chapter_id": "cb002_tokens",
+      "title": "Debug Endpoints and Test Tokens",
+      "category": "Identity & Access",
+      "reading_minutes": 3,
+      "intro": "Engineers build shortcuts to test their code. When those shortcuts reach production, they become doors — and the keys are whatever credentials were used during testing.",
+      "sections": [
+        {"heading": "Why debug routes exist", "body": "During development a route may skip slow or external checks so engineers can test quickly. Good practice is to remove it, or disable it by configuration, before release."},
+        {"heading": "Test and live credentials", "points": [
+          "Test tokens should only be accepted by test systems.",
+          "Tokens should be scoped to the actions their owner needs.",
+          "Tokens should be rotated, and revoked when a project or team changes."
+        ], "body": "A test token accepted in production breaks all three rules at once."},
+        {"heading": "Questions for the interviews", "points": [
+          "Who wrote and deployed the refund service routes?",
+          "Who was issued the token found in the log, and when?",
+          "Who knew the route existed in production?"
+        ], "body": "Statements can be checked against the log and the Vault findings."}
+      ],
+      "terms": [
+        {"term": "Token scope", "definition": "The set of actions a credential is permitted to perform."},
+        {"term": "Rotation", "definition": "Replacing a credential on a schedule or after a change, so old copies stop working."}
+      ],
+      "examples": [
+        {"title": "A key from March", "body": "A credential issued for an old integration project and never revoked can still work months later. Find out who received it and who could still use it."}
+      ],
+      "detective_notes": [
+        "Knowing that a route exists, and having a key that works on it, are both needed. Establish each separately."
+      ],
+      "applications": [
+        {"case_id": "case_002", "text": "Trace the calling token in the Vault examination of the refund API log."}
+      ],
+      "related_chapters": ["mh_auth", "mh_methodology", "cb002_api_log"],
+      "links": {
+        "evidence": ["ev_101_refund_api_log"],
+        "findings": ["f_101_token"],
+        "challenges": ["c002_token"],
+        "datasets": ["case_002:refunds"]
+      },
+      "tags": ["debug endpoint", "test token", "API key", "rotation", "scope"]
+    },
+    {
+      "chapter_id": "cb002_measuring_loss",
+      "title": "Measuring the Loss: Reconciliation",
+      "category": "Data Analysis",
+      "reading_minutes": 3,
+      "intro": "Merchants are paying out to customers who never walked in. Reconciliation compares two records of the same money — refunds against sales — to show exactly how much left and where.",
+      "sections": [
+        {"heading": "The merchant settlement statement", "body": "VaultLine finance's daily totals for the affected merchants show refunds exceeding sales; on 21 November three merchants recorded more refunds than sales."},
+        {"heading": "Computing the total", "points": [
+          "Filter the refunds dataset to the suspicious calls.",
+          "Remove duplicate rows first — the log exported some calls twice.",
+          "Sum amount_inr and compare with the statement and the reported ₹1.3 crore."
+        ], "body": "Report the filters with the total."}
+      ],
+      "terms": [
+        {"term": "Reconciliation", "definition": "Matching two independent records of the same money to explain every difference."},
+        {"term": "Negative settlement day", "definition": "A day on which a merchant's refunds exceed its sales."}
+      ],
+      "examples": [
+        {"title": "When duplicates cost money", "body": "A total computed on the raw export counts the twice-exported calls twice and overstates the loss."}
+      ],
+      "detective_notes": [
+        "The merchant is a victim reporting losses; their statement is independent evidence that corroborates the log."
+      ],
+      "applications": [
+        {"case_id": "case_002", "text": "Solve 'Size of the leak' in the Analysis Lab; it brings the merchant statement into your case file."}
+      ],
+      "related_chapters": ["mh_financial_crime", "mh_data_analysis", "cb002_refund_flow"],
+      "links": {
+        "evidence": ["ev_102_merchant_statement"],
+        "challenges": ["c002_debug_total"],
+        "datasets": ["case_002:refunds"],
+        "scenes": ["case_002:scene_merchant"]
+      },
+      "tags": ["reconciliation", "settlement statement", "duplicates", "loss", "merchant"]
+    }
+  ]
+}

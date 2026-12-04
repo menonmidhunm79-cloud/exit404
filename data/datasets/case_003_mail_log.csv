@@ -1,0 +1,15 @@
+mail_id,timestamp,sender,recipient,subject,client
+MAIL-0001,2026-11-24 17:11:00,pharmacy@staurelia.example,n.varma@staurelia.example,Dispensing report,PHARM-1
+MAIL-0002,2026-11-24 23:47:30,ehr-notify@staurelia.example,n.varma@staurelia.example,Record change summary,IT-04
+MAIL-0003,2026-11-25 17:00:00,pharmacy@staurelia.example,n.varma@staurelia.example,Dispensing report,PHARM-1
+MAIL-0004,2026-11-25 23:47:30,ehr-notify@staurelia.example,n.varma@staurelia.example,Record change summary,IT-04
+MAIL-0005,2026-11-26 09:39:00,pharmacy@staurelia.example,n.varma@staurelia.example,Dispensing report,PHARM-1
+MAIL-0006,2026-11-26 23:47:30,ehr-notify@staurelia.example,n.varma@staurelia.example,Record change summary,IT-04
+MAIL-0007,2026-11-27 10:23:00,pharmacy@staurelia.example,n.varma@staurelia.example,Dispensing report,PHARM-1
+MAIL-0008,2026-11-27 23:47:30,ehr-notify@staurelia.example,n.varma@staurelia.example,Record change summary,IT-04
+MAIL-0009,2026-11-28 10:30:00,pharmacy@staurelia.example,n.varma@staurelia.example,Dispensing report,PHARM-1
+MAIL-0010,2026-11-28 23:47:30,ehr-notify@staurelia.example,n.varma@staurelia.example,Record change summary,IT-04
+MAIL-0011,2026-11-29 15:00:00,pharmacy@staurelia.example,n.varma@staurelia.example,Dispensing report,PHARM-1
+MAIL-0012,2026-11-29 23:47:30,ehr-notify@staurelia.example,n.varma@staurelia.example,Record change summary,IT-04
+MAIL-0013,2026-11-30 16:49:00,pharmacy@staurelia.example,n.varma@staurelia.example,Dispensing report,PHARM-1
+MAIL-0014,2026-11-30 23:47:30,ehr-notify@staurelia.example,n.varma@staurelia.example,Record change summary,IT-04

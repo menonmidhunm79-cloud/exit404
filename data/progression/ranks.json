@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "description": "Detective rank ladder. Add ranks by appending them with a higher xp threshold; rank IDs must stay stable.",
+  "ranks": [
+    {
+      "rank_id": "rank_01",
+      "title": "Trainee Detective",
+      "xp": 0
+    },
+    {
+      "rank_id": "rank_02",
+      "title": "Junior Investigator",
+      "xp": 300
+    },
+    {
+      "rank_id": "rank_03",
+      "title": "Field Investigator",
+      "xp": 900
+    },
+    {
+      "rank_id": "rank_04",
+      "title": "Cyber Detective",
+      "xp": 1700
+    },
+    {
+      "rank_id": "rank_05",
+      "title": "Senior Cyber Detective",
+      "xp": 2600
+    },
+    {
+      "rank_id": "rank_06",
+      "title": "Special Investigation Officer",
+      "xp": 3600
+    },
+    {
+      "rank_id": "rank_07",
+      "title": "Elite Cyber Investigator",
+      "xp": 4400
+    },
+    {
+      "rank_id": "rank_08",
+      "title": "Master Detective",
+      "xp": 5200
+    }
+  ],
+  "balance_note": "Perfect play of Case 001 alone reaches Senior Cyber Detective; Master Detective needs strong results across all four cases (about 5,400 XP is available)."
+}

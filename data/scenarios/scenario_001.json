@@ -1,0 +1,354 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "scenario_001",
+  "case_id": "case_001",
+  "title": "Night Shift at Halcyon Pay",
+  "setting": {
+    "location": "Halcyon Pay Security Operations Centre",
+    "time_of_day": "night",
+    "atmosphere": "Rain on glass, a wall of muted monitors, one alert that will not stop blinking.",
+    "background_asset": null,
+    "ambient_sound": null
+  },
+  "entry_scene": "breach_alert",
+  "routes": {
+    "core": "Command",
+    "logs": "Server Logs",
+    "people": "Interviews",
+    "network": "Network Analysis",
+    "shadow": "Hidden Lead",
+    "finale": "Resolution"
+  },
+  "objectives": [
+    { "objective_id": "obj_access", "text": "Identify how the CFO's account was accessed.", "briefing_index": 0 },
+    { "objective_id": "obj_insider", "text": "Determine whether an insider assisted the attack.", "briefing_index": 1 },
+    { "objective_id": "obj_funds", "text": "Locate the destination of the stolen funds.", "briefing_index": 2 }
+  ],
+  "scenes": [
+    {
+      "scene_id": "breach_alert",
+      "title": "The Call",
+      "kind": "standard",
+      "route": "core",
+      "location": "Your apartment → SOC, 03:01",
+      "speaker_id": "char_mira_kade",
+      "narration": "Your phone lights up at 03:01. Mira doesn't say hello. By 03:20 you are standing in Halcyon Pay's security operations centre, rain still on your coat.",
+      "dialogue": [
+        "Thirty-seven transfers. One signature. And the man who owns it is asleep in Mysuru.",
+        "The ledger reconciles at six. After that the money is someone else's problem — and ours forever.",
+        { "speaker_id": "char_mira_kade", "text": "Pick a thread and pull. Logs, people or wires. Just don't stand still." }
+      ],
+      "unlocks_evidence": ["ev_001_auth_log", "ev_002_phish_email"],
+      "choices": [
+        { "choice_id": "ch_open_logs", "label": "Pull the gateway logs", "description": "Start with the machines. Systems lie less than people.", "next_scene": "server_logs" },
+        { "choice_id": "ch_interview_lena", "label": "Interview the night-shift analyst", "description": "Lena Fischer flagged something at 02:20. Talk to her while it's fresh.", "next_scene": "interview_lena" },
+        { "choice_id": "ch_network_feeds", "label": "Tap the network capture", "description": "Follow the traffic, not the story.", "next_scene": "network_analysis" }
+      ]
+    },
+    {
+      "scene_id": "server_logs",
+      "title": "Gateway Logs",
+      "kind": "standard",
+      "route": "logs",
+      "location": "SOC terminal 4",
+      "speaker_id": null,
+      "narration": "Rows of timestamps scroll past. Two of them don't belong: an MFA reset on the CFO's account at 01:52, and a login at 02:09 from 185.220.101.47 — a known anonymising exit node.",
+      "dialogue": [],
+      "on_enter": { "set_flags": ["exit_node_found", "mfa_reset_found"], "add_counters": { "leads": 1 } },
+      "choices": [
+        { "choice_id": "ch_trace_mfa", "label": "Trace the MFA reset", "description": "Someone approved a new security key eight minutes before the login. Find out how.", "next_scene": "mfa_trail" },
+        { "choice_id": "ch_logs_to_network", "label": "Take the IP to network analysis", "description": "An exit node hides a route. The capture might show the rest of it.", "next_scene": "network_analysis" },
+        { "choice_id": "ch_logs_to_warroom", "label": "Brief Mira", "description": "Report what you have and regroup.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "mfa_trail",
+      "title": "The Security Key",
+      "kind": "standard",
+      "route": "logs",
+      "location": "SOC terminal 4",
+      "speaker_id": "char_mira_kade",
+      "narration": "The reset was approved eight minutes after the CFO opened an email titled \"Urgent: Verify Your Security Key\". The sender domain is halcyonpay-secure.co — one hyphen away from the real thing.",
+      "dialogue": [
+        "He typed his own code into their page. They didn't break in. He let them in.",
+        { "speaker_id": "char_mira_kade", "text": "That answers the how. It doesn't answer the who.", "if": { "not": { "flag": "contractor_lead" } } },
+        { "speaker_id": "char_mira_kade", "text": "Phishing page plus a contractor tunnel. Someone planned this from both ends.", "if": { "flag": "contractor_lead" } }
+      ],
+      "on_enter": { "set_flags": ["phishing_confirmed"], "complete_objectives": ["obj_access"], "add_counters": { "leads": 1 } },
+      "choices": [
+        { "choice_id": "ch_call_cfo", "label": "Wake the CFO and confirm", "description": "Optional. A sworn statement makes the phishing story stick.", "tone": "optional", "next_scene": "call_cfo" },
+        { "choice_id": "ch_mfa_to_warroom", "label": "Take it to the war room", "description": "You have the how. Regroup with Mira.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "call_cfo",
+      "title": "A Groggy Voice",
+      "kind": "optional",
+      "route": "logs",
+      "location": "Phone call to Mysuru",
+      "speaker_id": "char_arjun_rao",
+      "narration": "Arjun Rao answers on the sixth ring, and goes very quiet when you read him the sender address.",
+      "dialogue": [
+        "IT emailed me. It looked exactly like our portal. I entered the code from my phone.",
+        "Am I... is this on me?"
+      ],
+      "on_enter": { "set_flags": ["cfo_confirmed"] },
+      "choices": [
+        { "choice_id": "ch_cfo_to_warroom", "label": "Thank him and hang up", "description": "His statement goes in the file.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "interview_lena",
+      "title": "The Analyst Who Noticed",
+      "kind": "standard",
+      "route": "people",
+      "location": "SOC break room",
+      "speaker_id": "char_lena_fischer",
+      "narration": "Lena Fischer has been awake for nineteen hours. She raised an alert at 02:20 about batch sizes. Someone acknowledged it. Nobody acted on it.",
+      "dialogue": [
+        "I flagged it. I flagged it and the shift lead clicked 'acknowledge' and went back to his phone.",
+        "Am I in trouble?"
+      ],
+      "choices": [
+        { "choice_id": "ch_reassure_lena", "label": "Reassure her and listen", "description": "\"You did the right thing. Walk me through exactly what you saw.\"", "tone": "careful", "next_scene": "lena_notes" },
+        { "choice_id": "ch_pressure_lena", "label": "Press her hard", "description": "\"If you saw it, why didn't you escalate it yourself?\"", "tone": "aggressive", "next_scene": "lena_defensive" }
+      ]
+    },
+    {
+      "scene_id": "lena_notes",
+      "title": "Lena's Notes",
+      "kind": "standard",
+      "route": "people",
+      "location": "SOC break room",
+      "speaker_id": "char_lena_fischer",
+      "narration": "She relaxes, then opens a notebook full of timestamps.",
+      "dialogue": [
+        "At 01:40 an account called s.okoro_ext showed as online in the ops console. External contractor. I thought it was strange — I was told his contract ended.",
+        "Here — the whole channel export. Everything I posted is in there."
+      ],
+      "on_enter": {
+        "set_flags": ["lena_cooperative", "contractor_lead"],
+        "unlock_evidence": ["ev_003_chat_export"],
+        "add_counters": { "leads": 1 }
+      },
+      "choices": [
+        { "choice_id": "ch_notes_to_dormant", "label": "Look up the contractor account", "description": "An account that should not exist was online at 01:40.", "next_scene": "dormant_account" },
+        { "choice_id": "ch_notes_to_network", "label": "Hand the name to network analysis", "description": "If s.okoro_ext connected, the capture will show it.", "next_scene": "network_analysis" },
+        { "choice_id": "ch_notes_to_warroom", "label": "Brief Mira", "description": "Report the lead and regroup.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "lena_defensive",
+      "title": "Closed Door",
+      "kind": "standard",
+      "route": "people",
+      "location": "SOC break room",
+      "speaker_id": "char_lena_fischer",
+      "narration": "Her face shuts like a door. She slides her laptop across the table and folds her arms.",
+      "dialogue": [
+        "It's in the chat log. Read it yourself. I'd like a union rep before I say anything else."
+      ],
+      "on_enter": {
+        "set_flags": ["lena_hostile"],
+        "unlock_evidence": ["ev_003_chat_export"],
+        "add_counters": { "suspicion_lena": 1 }
+      },
+      "choices": [
+        { "choice_id": "ch_defensive_to_logs", "label": "Check the logs yourself", "description": "If she won't talk, the machines will.", "next_scene": "server_logs" },
+        { "choice_id": "ch_defensive_to_warroom", "label": "Walk out to the war room", "description": "Regroup with Mira.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "network_analysis",
+      "title": "The Wire",
+      "kind": "standard",
+      "route": "network",
+      "location": "Network operations bay",
+      "speaker_id": null,
+      "narration": "The perimeter capture confirms the 02:09 session from the exit node. But six minutes earlier, something else touched the settlement gateway — an internal VPN tunnel, opened with a contractor certificate.",
+      "dialogue": [],
+      "on_enter": {
+        "set_flags": ["vpn_traced"],
+        "unlock_evidence": ["ev_005_vpn_capture"],
+        "add_counters": { "leads": 1 }
+      },
+      "choices": [
+        { "choice_id": "ch_trace_vpn", "label": "Identify the VPN profile", "description": "Certificates have owners.", "next_scene": "vpn_profile" },
+        { "choice_id": "ch_network_to_logs", "label": "Correlate with the gateway logs", "description": "Line the capture up against authentication events.", "next_scene": "server_logs" },
+        { "choice_id": "ch_network_to_warroom", "label": "Brief Mira", "description": "Report the tunnel and regroup.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "vpn_profile",
+      "title": "Profile ext-okoro",
+      "kind": "standard",
+      "route": "network",
+      "location": "Network operations bay",
+      "speaker_id": null,
+      "narration": "The certificate profile is 'ext-okoro', issued to Sam Okoro — the penetration tester Halcyon hired last quarter. His contract ended two weeks ago. The certificate is still valid.",
+      "dialogue": [],
+      "on_enter": {
+        "set_flags": ["vpn_profile_linked", "contractor_lead"],
+        "add_counters": { "leads": 1 }
+      },
+      "choices": [
+        { "choice_id": "ch_vpn_to_dormant", "label": "Pull Okoro's account record", "description": "Who forgot to switch him off?", "next_scene": "dormant_account" },
+        { "choice_id": "ch_vpn_to_warroom", "label": "Brief Mira", "description": "Put a name on the whiteboard.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "dormant_account",
+      "title": "The Account That Never Died",
+      "kind": "hidden",
+      "route": "shadow",
+      "location": "Identity directory",
+      "locked": true,
+      "unlock_when": { "flag": "contractor_lead" },
+      "speaker_id": "char_mira_kade",
+      "narration": "The directory entry for s.okoro_ext: contract ended 31 October, deprovisioning ticket opened and never closed. The account, its VPN certificate and its batch-approval rights are all still live.",
+      "dialogue": [
+        "So there's no insider. Just an outsider who never handed back his keys.",
+        "Someone at Halcyon is going to have a very bad Monday."
+      ],
+      "on_enter": {
+        "set_flags": ["dormant_account_found"],
+        "unlock_evidence": ["ev_006_contractor_account"],
+        "complete_objectives": ["obj_insider"],
+        "add_counters": { "leads": 1 }
+      },
+      "choices": [
+        { "choice_id": "ch_dormant_to_warroom", "label": "Take it to the war room", "description": "This changes the story.", "next_scene": "war_room" }
+      ]
+    },
+    {
+      "scene_id": "war_room",
+      "title": "The War Room",
+      "kind": "shared",
+      "route": "core",
+      "location": "SOC conference room",
+      "speaker_id": "char_mira_kade",
+      "narration": "A whiteboard, three cold coffees and a wall clock that keeps moving toward six. Mira has drawn a line down the middle of the board: KNOWN and GUESSED.",
+      "dialogue": [
+        "Talk to me. What do we actually know?",
+        { "speaker_id": "char_mira_kade", "text": "So the CFO handed over his own key. A phishing page. Textbook.", "if": { "flag": "phishing_confirmed" } },
+        { "speaker_id": "char_mira_kade", "text": "And he's confirmed it on the record. Good — that'll hold up.", "if": { "flag": "cfo_confirmed" } },
+        { "speaker_id": "char_mira_kade", "text": "A contractor VPN profile that should have died two weeks ago. Interesting.", "if": { "flag": "vpn_profile_linked" } },
+        { "speaker_id": "char_mira_kade", "text": "No insider, then. Just an outsider who never gave his keys back.", "if": { "flag": "dormant_account_found" } },
+        { "speaker_id": "char_mira_kade", "text": "Also — HR called. Lena filed a complaint about your interview. Tread lighter.", "if": { "flag": "lena_hostile" } },
+        { "speaker_id": "char_mira_kade", "text": "That's thin. The ledger closes at six and I can't freeze accounts on a hunch.", "if": { "counter": "leads", "lt": 2 } }
+      ],
+      "choices": [
+        { "choice_id": "ch_warroom_logs", "label": "Pull the gateway logs", "description": "Go back to the machines.", "next_scene": "server_logs" },
+        { "choice_id": "ch_warroom_lena", "label": "Interview Lena Fischer", "description": "The analyst who raised the alert.", "next_scene": "interview_lena" },
+        { "choice_id": "ch_warroom_network", "label": "Analyse the network capture", "description": "Follow the traffic.", "next_scene": "network_analysis" },
+        { "choice_id": "ch_warroom_dormant", "label": "Dig into the contractor account", "description": "The lead nobody else has noticed yet.", "next_scene": "dormant_account" },
+        {
+          "choice_id": "ch_follow_money",
+          "label": "Follow the money",
+          "description": "Ask Mira to authorise a trace on the 37 transfers.",
+          "next_scene": "ledger_trace",
+          "conditions": { "any": [ { "objective": "obj_access" }, { "counter": "leads", "gte": 3 } ] },
+          "show_when_locked": true,
+          "locked_hint": "Mira won't authorise a trace yet: establish how the account was accessed, or bring three solid leads."
+        },
+        { "choice_id": "ch_premature_accuse", "label": "Name a suspect now", "description": "The clock is running. Go with what you have.", "tone": "risky", "next_scene": "accusation" }
+      ]
+    },
+    {
+      "scene_id": "ledger_trace",
+      "title": "Follow the Money",
+      "kind": "standard",
+      "route": "finale",
+      "location": "Treasury operations",
+      "speaker_id": "char_mira_kade",
+      "narration": "The batch file opens: 37 transfers totalling ₹4.82 crore, each to a beneficiary added in the same four-minute window. All 37 accounts sit at one cooperative bank. A cash-out is queued for 06:00.",
+      "dialogue": [
+        "That's not a person clicking. That's a script. And it wants its money at six.",
+        "Your call. Freeze them now, or let the cash-out run and see who turns up to collect."
+      ],
+      "on_enter": {
+        "set_flags": ["funds_traced"],
+        "unlock_evidence": ["ev_004_transfer_batch"],
+        "complete_objectives": ["obj_funds"]
+      },
+      "choices": [
+        { "choice_id": "ch_freeze_funds", "label": "Freeze the mule accounts now", "description": "Stop the bleeding. The attacker will know you're onto him.", "tone": "careful", "next_scene": "accusation", "effects": { "set_flags": ["funds_frozen"] } },
+        { "choice_id": "ch_watch_funds", "label": "Let the cash-out run and watch", "description": "Risky. If you can't tie the collector to the attack, the money is gone.", "tone": "risky", "next_scene": "accusation", "effects": { "set_flags": ["funds_watched"] } }
+      ]
+    },
+    {
+      "scene_id": "accusation",
+      "title": "Name the Breach",
+      "kind": "standard",
+      "route": "finale",
+      "location": "SOC conference room, 05:40",
+      "speaker_id": "char_mira_kade",
+      "narration": "Twenty minutes to six. Mira caps her marker and turns to you. Whatever you say next goes in the report with your name on it.",
+      "dialogue": [
+        "Time to commit. Who signed those transfers?",
+        { "speaker_id": "char_mira_kade", "text": "You haven't touched the money trail. I hope you're sure.", "if": { "not": { "flag": "funds_traced" } } }
+      ],
+      "choices": [
+        { "choice_id": "ch_accuse_sam", "label": "Accuse Sam Okoro", "description": "The contractor whose access never ended.", "resolve_ending": true, "effects": { "set_flags": ["accused_sam"] } },
+        { "choice_id": "ch_accuse_lena", "label": "Accuse Lena Fischer", "description": "She saw everything — and didn't stop it.", "resolve_ending": true, "effects": { "set_flags": ["accused_lena"] } },
+        { "choice_id": "ch_accuse_arjun", "label": "Accuse Arjun Rao", "description": "His credentials, his signature. Insider fraud dressed as a hack.", "resolve_ending": true, "effects": { "set_flags": ["accused_arjun"] } },
+        { "choice_id": "ch_hold_case", "label": "Hold — request 24 more hours", "description": "Don't name anyone you can't prove.", "tone": "careful", "resolve_ending": true, "effects": { "set_flags": ["case_held"] } }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending_id": "end_caught_in_the_act",
+      "title": "Caught in the Act",
+      "outcome": "success",
+      "priority": 10,
+      "conditions": { "all": [ { "flag": "accused_sam" }, { "flag": "funds_watched" }, { "flag": "vpn_profile_linked" }, { "flag": "dormant_account_found" } ] },
+      "summary": "You let the 06:00 cash-out run. When the first withdrawal hit, the collector's phone was already on the contractor VPN profile you had traced. Sam Okoro was arrested at a Koramangala ATM with the money still in the machine.",
+      "epilogue": "Halcyon recovered every rupee. Mira bought the coffee. Nobody mentioned how close it was."
+    },
+    {
+      "ending_id": "end_clean_sweep",
+      "title": "Clean Sweep",
+      "outcome": "success",
+      "priority": 20,
+      "conditions": { "all": [ { "flag": "accused_sam" }, { "flag": "funds_frozen" }, { "flag": "dormant_account_found" }, { "any": [ { "flag": "phishing_confirmed" }, { "flag": "vpn_profile_linked" } ] } ] },
+      "summary": "The mule accounts froze at 05:47. Your file tied Sam Okoro to the phishing domain, the dormant contractor account and the transfers. His lawyer advised him to say nothing. It didn't help.",
+      "epilogue": "The funds were returned within the week, and Halcyon finally closed its deprovisioning ticket."
+    },
+    {
+      "ending_id": "end_money_lost",
+      "title": "Right Name, Empty Accounts",
+      "outcome": "partial",
+      "priority": 30,
+      "conditions": { "all": [ { "flag": "accused_sam" }, { "flag": "funds_watched" } ] },
+      "summary": "You named the right man, but you couldn't tie the collectors to him in time. The cash-out ran, the mule accounts emptied, and ₹4.82 crore disappeared into a dozen wallets.",
+      "epilogue": "Okoro was charged. The money was never found. Mira didn't say 'I told you so'. She didn't have to."
+    },
+    {
+      "ending_id": "end_shaky_case",
+      "title": "A Shaky Case",
+      "outcome": "partial",
+      "priority": 40,
+      "conditions": { "flag": "accused_sam" },
+      "summary": "Your instinct about Sam Okoro was right, but the file was thin. He was detained, questioned and released on bail before lunch, and the defence is already calling the evidence circumstantial.",
+      "epilogue": "The case limps toward trial. Next time, finish the trail before you name the suspect."
+    },
+    {
+      "ending_id": "end_wrong_suspect",
+      "title": "Wrong Suspect",
+      "outcome": "failure",
+      "priority": 50,
+      "conditions": { "any": [ { "flag": "accused_lena" }, { "flag": "accused_arjun" } ] },
+      "summary": "You named someone who didn't do it. While Halcyon's lawyers dealt with the fallout, the real attacker cashed out at 06:00 and went quiet.",
+      "epilogue": "An apology was issued. The money was gone. The file was reassigned."
+    },
+    {
+      "ending_id": "end_cold_case",
+      "title": "Cold Case",
+      "outcome": "failure",
+      "priority": 100,
+      "summary": "You asked for more time, and the clock didn't give it. The ledger reconciled at six and the trail went cold.",
+      "epilogue": "Case 001 sits in a drawer marked 'pending'. Somewhere, someone still has the keys."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.0",
+  "description": "Culprit Reveal Cinematic. Since Phase 9.2 the reveal is a storytelling and educational feature, not a reward: it is available after ANY completed ending of a case, whatever the grade, score, accusation or outcome. Videos live in assets/videos/case_reveals/ and are never renamed, re-encoded or modified by the game.",
+  "availability": {
+    "policy": "any_completed_ending"
+  },
+  "videos": {
+    "case_001": "case_001.mp4",
+    "case_002": "case_002.mp4",
+    "case_003": "case_003.mp4",
+    "case_004": "case_004.mp4"
+  }
+}

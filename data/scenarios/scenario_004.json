@@ -1,0 +1,617 @@
+{
+  "schema_version": "2.0",
+  "scenario_id": "scenario_004",
+  "case_id": "case_004",
+  "title": "Red Light City",
+  "setting": {
+    "location": "Integrated Traffic Command Centre",
+    "time_of_day": "evening",
+    "atmosphere": "A wall of junction feeds frozen on red, horns outside, and a ransom note glowing on every screen.",
+    "background_asset": null,
+    "ambient_sound": null
+  },
+  "entry_scene": "scene_intro",
+  "routes": {
+    "core": "Command",
+    "systems": "Controllers",
+    "people": "Vendor",
+    "attribution": "Attribution",
+    "shadow": "Hidden Lead",
+    "finale": "Recovery"
+  },
+  "objectives": [
+    {
+      "objective_id": "obj4_entry",
+      "text": "Determine how the attackers entered the traffic control network.",
+      "briefing_index": 0
+    },
+    {
+      "objective_id": "obj4_kestrel",
+      "text": "Identify the operator behind the Kestrel alias.",
+      "briefing_index": 1
+    },
+    {
+      "objective_id": "obj4_restore",
+      "text": "Restore signal control without paying the ransom.",
+      "briefing_index": 2
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_intro",
+      "title": "Gridlock",
+      "kind": "standard",
+      "route": "core",
+      "location": "Integrated Traffic Command Centre, Hyderabad",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira is already on the floor when you arrive.",
+      "dialogue": [
+        "Six hours. Then the price doubles, and the hospitals start calling."
+      ],
+      "unlocks_evidence": [
+        "ev_301_ransom_note"
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_004_ciso",
+          "label": "Brief with the city CISO",
+          "description": "Rhea Kapoor has a seized controller.",
+          "next_scene": "scene_ciso"
+        },
+        {
+          "choice_id": "ch_004_ransom",
+          "label": "Study the ransom note",
+          "description": "It's on every screen. Read it properly.",
+          "next_scene": "ransom_analysis"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_ciso",
+      "title": "Control Room",
+      "kind": "standard",
+      "route": "systems",
+      "location": "Operations floor",
+      "speaker_id": "char_rhea_kapoor",
+      "narration": "Rhea hands you a seized controller in an evidence bag.",
+      "dialogue": [
+        "The vendor says this box can't be reprogrammed remotely. Prove them wrong.",
+        "All 48 junction controllers are latched on red. That's the safety system working. Something made it necessary."
+      ],
+      "unlocks_evidence": [
+        "ev_302_firmware_image"
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_004_syslog",
+          "label": "Read the controller syslog",
+          "description": "Every update leaves a line.",
+          "next_scene": "syslog_review"
+        },
+        {
+          "choice_id": "ch_004_vendor",
+          "label": "Talk to the vendor's field engineer",
+          "description": "Tomás Reyes installed these controllers.",
+          "next_scene": "vendor_engineer"
+        },
+        {
+          "choice_id": "ch_004_ciso_to_warroom",
+          "label": "Regroup on the command floor",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "syslog_review",
+      "title": "Ninety-Four Seconds",
+      "kind": "standard",
+      "route": "systems",
+      "location": "Controller syslog",
+      "speaker_id": "char_mira_kade",
+      "narration": "At 17:52:03 the updater on JN-01 logs 'firmware update applied': version 4.2.1-k, account svc_tomas. By 17:53:37 all 48 controllers have it. At 17:55:14 Junction 14 reports a timing table checksum mismatch, then come 41 watchdog resets, and from 18:05 every controller latches ALL RED. At 18:06:30 the ransom banner goes up.",
+      "dialogue": [
+        "Not a network fault. An update. Pushed by an account, in ninety-four seconds.",
+        "The box can be reprogrammed remotely. It just was."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "update_path_found"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_004_examine_image",
+          "label": "Examine the seized controller's firmware",
+          "description": "Junction 14 is in an evidence bag.",
+          "next_scene": "firmware_exam"
+        },
+        {
+          "choice_id": "ch_004_syslog_to_warroom",
+          "label": "Regroup on the command floor",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "firmware_exam",
+      "title": "Junction 14",
+      "kind": "standard",
+      "route": "systems",
+      "location": "Forensics bench",
+      "speaker_id": "char_mira_kade",
+      "narration": "The forensic image of the Junction 14 controller tells the same story from the inside. It ran 4.2.1 until 17:52; then a modified build, 4.2.1-k, was written to flash through the vendor remote-maintenance account svc_tomas. That account's password has not changed since installation.",
+      "dialogue": [
+        "A vendor maintenance account with its installation password. That's the door.",
+        "The name on an account tells you whose credentials were used. Not who typed them."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "entry_established"
+        ],
+        "complete_objectives": [
+          "obj4_entry"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_004_exam_to_vendor",
+          "label": "Ask the vendor about svc_tomas",
+          "next_scene": "vendor_engineer"
+        },
+        {
+          "choice_id": "ch_004_exam_to_warroom",
+          "label": "Regroup on the command floor",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "vendor_engineer",
+      "title": "Unbreakable",
+      "kind": "standard",
+      "route": "people",
+      "location": "Vendor support desk",
+      "speaker_id": "char_tomas_reyes",
+      "narration": "Tomás Reyes arrives with a laptop and the expression of a man whose product is on the evening news.",
+      "dialogue": [
+        "svc_tomas is the remote-maintenance account we set up at installation. My name is on it because I did the install.",
+        "The password was never changed after installation. Anyone who has it can log in as that account.",
+        "I can pull the clean 4.2.1 image from our release server. That one is verified."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "vendor_confirmed"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_004_vendor_to_warroom",
+          "label": "Regroup on the command floor",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "ransom_analysis",
+      "title": "Signed With a Bird",
+      "kind": "standard",
+      "route": "attribution",
+      "location": "Operator console",
+      "speaker_id": "char_mira_kade",
+      "narration": "The note is signed Kestrel, with a hand-drawn bird. Two details matter. It quotes a controller serial number that is only visible from inside the control network. And its payment wallet was used in a 2025 attack on a European port.",
+      "dialogue": [
+        "Whoever wrote this has been inside the network, not just near it.",
+        "A reused wallet links the money to an earlier attack. It doesn't prove who ran this one."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "ransom_analysed"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_004_ransom_to_ciso",
+          "label": "Brief with the city CISO",
+          "next_scene": "scene_ciso"
+        },
+        {
+          "choice_id": "ch_004_ransom_to_warroom",
+          "label": "Regroup on the command floor",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "attribution",
+      "title": "One Operator",
+      "kind": "hidden",
+      "route": "shadow",
+      "location": "Command floor",
+      "locked": true,
+      "unlock_when": {
+        "all": [
+          {
+            "flag": "entry_established"
+          },
+          {
+            "flag": "ransom_analysed"
+          }
+        ]
+      },
+      "speaker_id": "char_mira_kade",
+      "narration": "You put the note beside the logs. The note quotes a serial number that can only be read from inside the control network. Apart from the system itself, the only account in the controller log is svc_tomas, which pushed 4.2.1-k at 17:52 using its installation password. Fourteen minutes later the ransom banner appeared on the same network. The intrusion and the note come from the same operator: the one signing as Kestrel.",
+      "dialogue": [
+        "We don't have a face. We have an entry point, a firmware push and a signature that ties them together.",
+        "That's an attribution. Kestrel did this — through a door anyone with the default password could open."
+      ],
+      "on_enter": {
+        "set_flags": [
+          "kestrel_linked"
+        ],
+        "complete_objectives": [
+          "obj4_kestrel"
+        ],
+        "add_counters": {
+          "leads": 1
+        }
+      },
+      "choices": [
+        {
+          "choice_id": "ch_004_attribution_to_warroom",
+          "label": "Take it to the command floor",
+          "description": "This changes the story.",
+          "next_scene": "war_room"
+        }
+      ]
+    },
+    {
+      "scene_id": "war_room",
+      "title": "The Command Floor",
+      "kind": "shared",
+      "route": "core",
+      "location": "Integrated Traffic Command Centre",
+      "speaker_id": "char_mira_kade",
+      "narration": "The video wall shows 48 junctions, every one of them red. A countdown someone taped to the wall says how long until the ransom doubles.",
+      "dialogue": [
+        "Talk to me. What do we actually know?",
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "A firmware push from svc_tomas, then a checksum fault, a reset storm and all red. That's the how.",
+          "if": {
+            "flag": "update_path_found"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "A vendor account still on its installation password. That's the way in.",
+          "if": {
+            "flag": "entry_established"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "The vendor can give us a verified clean image.",
+          "if": {
+            "flag": "vendor_confirmed"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "And a note written by someone who's been inside the network.",
+          "if": {
+            "flag": "ransom_analysed"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "Entry, push and note: one operator. Kestrel.",
+          "if": {
+            "flag": "kestrel_linked"
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "That's thin. I'm not making the city's biggest decision tonight on a feeling.",
+          "if": {
+            "counter": "leads",
+            "lt": 2
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_004_warroom_ciso",
+          "label": "Brief with the city CISO",
+          "next_scene": "scene_ciso"
+        },
+        {
+          "choice_id": "ch_004_warroom_syslog",
+          "label": "Read the controller syslog",
+          "next_scene": "syslog_review"
+        },
+        {
+          "choice_id": "ch_004_warroom_image",
+          "label": "Examine the seized controller's firmware",
+          "next_scene": "firmware_exam"
+        },
+        {
+          "choice_id": "ch_004_warroom_vendor",
+          "label": "Talk to the vendor's field engineer",
+          "next_scene": "vendor_engineer"
+        },
+        {
+          "choice_id": "ch_004_warroom_ransom",
+          "label": "Study the ransom note",
+          "next_scene": "ransom_analysis"
+        },
+        {
+          "choice_id": "ch_004_warroom_attribution",
+          "label": "Lay out the attribution",
+          "next_scene": "attribution"
+        },
+        {
+          "choice_id": "ch_004_plan_recovery",
+          "label": "Plan the recovery",
+          "description": "Get the signals back before the price doubles.",
+          "conditions": {
+            "flag": "entry_established"
+          },
+          "show_when_locked": true,
+          "locked_hint": "Rhea won't touch the controllers until you know how the attackers got in. Otherwise they can do it again.",
+          "next_scene": "recovery_plan"
+        },
+        {
+          "choice_id": "ch_004_premature_accuse",
+          "label": "Go straight to an attribution",
+          "description": "Name someone now.",
+          "tone": "risky",
+          "next_scene": "accusation"
+        }
+      ]
+    },
+    {
+      "scene_id": "recovery_plan",
+      "title": "Six Hours",
+      "kind": "standard",
+      "route": "finale",
+      "location": "Operations floor",
+      "speaker_id": "char_rhea_kapoor",
+      "narration": "Rhea lays the options out on a single sheet: contain, preserve, restore, harden. The city wants the lights back now. The countdown on the wall wants money.",
+      "dialogue": [
+        "Pick one. Whatever you pick, the city lives with it."
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_004_restore_clean",
+          "label": "Contain, preserve, restore, harden",
+          "description": "Cut svc_tomas off, image the controllers, reflash the verified 4.2.1 and change the maintenance credentials.",
+          "tone": "careful",
+          "conditions": {
+            "flag": "vendor_confirmed"
+          },
+          "show_when_locked": true,
+          "locked_hint": "You need a verified known-good firmware image from the vendor first.",
+          "next_scene": "accusation",
+          "effects": {
+            "set_flags": [
+              "grid_restored"
+            ],
+            "complete_objectives": [
+              "obj4_restore"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_004_reflash_now",
+          "label": "Reflash every controller right now",
+          "description": "Skip the imaging. Get traffic moving.",
+          "tone": "risky",
+          "next_scene": "accusation",
+          "effects": {
+            "set_flags": [
+              "reflashed_unpreserved"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_004_pay_ransom",
+          "label": "Pay the ransom",
+          "description": "Buy the signals back before the price doubles.",
+          "tone": "risky",
+          "next_scene": "accusation",
+          "effects": {
+            "set_flags": [
+              "ransom_paid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "accusation",
+      "title": "Name the Operator",
+      "kind": "standard",
+      "route": "finale",
+      "location": "Command floor",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira switches off the countdown. Whatever you say next goes to the city council with your name on it.",
+      "dialogue": [
+        "Time to commit. Who did this to the city?",
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "You haven't tied the note to the intrusion yet. I hope you're sure.",
+          "if": {
+            "not": {
+              "flag": "kestrel_linked"
+            }
+          }
+        },
+        {
+          "speaker_id": "char_mira_kade",
+          "text": "And the junctions are still red.",
+          "if": {
+            "not": {
+              "any": [
+                {
+                  "flag": "grid_restored"
+                },
+                {
+                  "flag": "reflashed_unpreserved"
+                },
+                {
+                  "flag": "ransom_paid"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_004_attribute_kestrel",
+          "label": "Attribute the attack to Kestrel",
+          "description": "The operator behind the note and the firmware push.",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "accused_kestrel"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_004_accuse_tomas",
+          "label": "Accuse Tomás Reyes",
+          "description": "The maintenance account carries his name.",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "accused_tomas"
+            ]
+          }
+        },
+        {
+          "choice_id": "ch_004_hold_case",
+          "label": "Hold — request more time",
+          "description": "Don't name anyone you can't prove.",
+          "tone": "careful",
+          "resolve_ending": true,
+          "effects": {
+            "set_flags": [
+              "case_held"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending_id": "end_004_grid_restored",
+      "title": "Green Across the City",
+      "outcome": "success",
+      "priority": 10,
+      "conditions": {
+        "all": [
+          {
+            "flag": "accused_kestrel"
+          },
+          {
+            "flag": "entry_established"
+          },
+          {
+            "flag": "ransom_analysed"
+          },
+          {
+            "flag": "kestrel_linked"
+          },
+          {
+            "flag": "grid_restored"
+          }
+        ]
+      },
+      "summary": "The controllers were imaged, reflashed with the verified 4.2.1 and the maintenance credentials changed. One by one the 48 junctions went green. Your file showed how Kestrel got in — a vendor account still on its installation password — the modified 4.2.1-k firmware it pushed, and the ransom note that only someone inside the network could have written.",
+      "epilogue": "Not a rupee was paid. The city required signed firmware and unique maintenance credentials from every vendor. The Kestrel file went to international partners with your evidence attached."
+    },
+    {
+      "ending_id": "end_004_ransom_paid",
+      "title": "Paid in Full",
+      "outcome": "partial",
+      "priority": 20,
+      "conditions": {
+        "all": [
+          {
+            "flag": "accused_kestrel"
+          },
+          {
+            "flag": "kestrel_linked"
+          },
+          {
+            "flag": "ransom_paid"
+          }
+        ]
+      },
+      "summary": "Your attribution to Kestrel was sound. But the city paid, and the signals came back on the attacker's terms. The maintenance account was still open the next morning.",
+      "epilogue": "The payment was traced to the same wallet as before, and then it was gone."
+    },
+    {
+      "ending_id": "end_004_recovery_incomplete",
+      "title": "Right Name, Wrong Recovery",
+      "outcome": "partial",
+      "priority": 25,
+      "conditions": {
+        "all": [
+          {
+            "flag": "accused_kestrel"
+          },
+          {
+            "flag": "kestrel_linked"
+          }
+        ]
+      },
+      "summary": "You named the right operator, and the file showed how Kestrel got in. But the recovery was incomplete: the grid was either reflashed without preserving the controllers or not restored at all, and the city had less to show the courts than it should have.",
+      "epilogue": "The signals came back hours later than they could have. The maintenance account was finally changed the following week."
+    },
+    {
+      "ending_id": "end_004_thin_attribution",
+      "title": "A Name on a Note",
+      "outcome": "partial",
+      "priority": 30,
+      "conditions": {
+        "flag": "accused_kestrel"
+      },
+      "summary": "You attributed the attack to Kestrel, but only because the note said so. The file did not show how the intruder got in or tie the note to the firmware push.",
+      "epilogue": "A signature anyone can draw is not an attribution. The case was sent back for more work."
+    },
+    {
+      "ending_id": "end_004_wrong_engineer",
+      "title": "The Name on the Account",
+      "outcome": "failure",
+      "priority": 40,
+      "conditions": {
+        "flag": "accused_tomas"
+      },
+      "summary": "You accused Tomás Reyes because the maintenance account carried his name. An account name shows whose credentials were used, not who typed them, and this account still had its installation password. Nothing in the file showed that he used it.",
+      "epilogue": "The accusation collapsed within a day. Meanwhile the junctions stayed red, and Kestrel's price doubled."
+    },
+    {
+      "ending_id": "end_004_cold_case",
+      "title": "Red Light City",
+      "outcome": "failure",
+      "priority": 100,
+      "summary": "No one was named. The countdown ran out and the price doubled.",
+      "epilogue": "The file was reassigned with a note: 'Read the note. Then read the logs.'"
+    }
+  ]
+}

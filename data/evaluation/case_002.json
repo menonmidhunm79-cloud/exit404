@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_002",
+  "description": "Evaluation of OPERATION GHOSTPAY (Phase 9.1: full accusation stage). Accusation flags, evidence sufficiency and outcome classes mirror the scenario's own ending conditions; the culprit comes from case.json.",
+  "weights": {
+    "evidence": 22,
+    "analysis": 22,
+    "decisions": 18,
+    "interviews": 10,
+    "objectives": 12,
+    "outcome": 16
+  },
+  "accusations": {
+    "accused_victor": "char_victor_hale",
+    "accused_dev": "char_dev_iyer",
+    "accused_priya": "char_priya_menon"
+  },
+  "evidence_sufficiency": {
+    "all": [
+      {
+        "flag": "debug_route_found"
+      },
+      {
+        "flag": "token_traced"
+      },
+      {
+        "flag": "route_owner_linked"
+      }
+    ]
+  },
+  "decision_rules": [
+    {
+      "rule_id": "accusation_backed",
+      "label": "Accusation backed by the file",
+      "points": 3,
+      "applies": {
+        "flag": "accused_victor"
+      },
+      "supported": {
+        "all": [
+          {
+            "flag": "debug_route_found"
+          },
+          {
+            "flag": "token_traced"
+          },
+          {
+            "flag": "route_owner_linked"
+          }
+        ]
+      },
+      "praise": "The debug route, the test token that opened it and the refund service they belong to were all in the file.",
+      "mistake": "Named the suspect before the file showed the debug route, the token that opened it and whose refund service it was."
+    },
+    {
+      "rule_id": "accusation_wrong",
+      "label": "Accusation matches the evidence",
+      "points": 3,
+      "applies": {
+        "any": [
+          {
+            "flag": "accused_dev"
+          },
+          {
+            "flag": "accused_priya"
+          }
+        ]
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Accused someone the API log does not implicate.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "accusation_withheld",
+      "label": "Case brought to a conclusion",
+      "points": 3,
+      "applies": {
+        "flag": "case_held"
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Asked for more time at the accusation instead of naming a suspect.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "settlement_decision",
+      "label": "Decision on the next settlement",
+      "points": 2,
+      "applies": {
+        "any": [
+          {
+            "flag": "settlement_held"
+          },
+          {
+            "flag": "settlement_released"
+          }
+        ]
+      },
+      "supported": {
+        "flag": "settlement_held"
+      },
+      "praise": "Held the settlement for the debug-route accounts before the money moved again.",
+      "mistake": "Let the settlement run with the debug-route accounts still on the list."
+    },
+    {
+      "rule_id": "premature_accusation",
+      "label": "Timing of the accusation",
+      "points": 2,
+      "applies": {
+        "decision": "ch_002_premature_accuse"
+      },
+      "supported": {
+        "any": [
+          {
+            "all": [
+              {
+                "objective": "obj2_refund_path"
+              },
+              {
+                "objective": "obj2_api_access"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj2_refund_path"
+              },
+              {
+                "objective": "obj2_beneficiaries"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj2_api_access"
+              },
+              {
+                "objective": "obj2_beneficiaries"
+              }
+            ]
+          }
+        ]
+      },
+      "praise": "Named a suspect early, but with most objectives already established.",
+      "mistake": "Went to the accusation before establishing at least two of the three objectives."
+    }
+  ],
+  "outcomes": {
+    "end_002_route_closed": {
+      "class": "solved_strong",
+      "score": 1.0,
+      "impact": "prevented",
+      "note": "The settlement was held and the file tied the debug route and the test token to the refund service Victor Hale wrote."
+    },
+    "end_002_settlement_ran": {
+      "class": "solved_consequences",
+      "score": 0.55,
+      "impact": "not_prevented",
+      "note": "The right person was named, but the next settlement paid the debug-route accounts again."
+    },
+    "end_002_shaky_case": {
+      "class": "solved_weak",
+      "score": 0.4,
+      "impact": "not_applicable",
+      "note": "The accusation was right, but the file did not show the route, the key and who owned them."
+    },
+    "end_002_wrong_suspect": {
+      "class": "wrong_accusation",
+      "score": 0.0,
+      "impact": "not_prevented",
+      "note": "While the wrong person was dealt with, the debug route kept paying out."
+    },
+    "end_002_cold_case": {
+      "class": "cold_case",
+      "score": 0.1,
+      "impact": "not_prevented",
+      "note": "No one was named and the next settlement paid out again."
+    }
+  }
+}

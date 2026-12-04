@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_002",
+  "title": "Refund API — 21 to 23 November",
+  "datasets": {
+    "refunds": {
+      "file": "case_002_refunds.csv",
+      "title": "Refund API log",
+      "description": "Every refund the payments API issued over three days, with the route, the API token and the order it refunded.",
+      "kind": "transactions",
+      "id_column": "refund_id",
+      "time_column": "timestamp",
+      "requires": {
+        "evidence": "ev_101_refund_api_log"
+      },
+      "columns": {
+        "refund_id": {
+          "type": "id"
+        },
+        "timestamp": {
+          "type": "datetime"
+        },
+        "merchant_id": {
+          "type": "category",
+          "normalize": "upper"
+        },
+        "route": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "token": {
+          "type": "category",
+          "normalize": "lower"
+        },
+        "order_id": {
+          "type": "text",
+          "required": true
+        },
+        "amount_inr": {
+          "type": "number"
+        },
+        "customer_id": {
+          "type": "category"
+        }
+      },
+      "params": {
+        "detector": {
+          "type": "transactions",
+          "amount_col": "amount_inr",
+          "time_col": "timestamp",
+          "bank_col": "route",
+          "window_col": "merchant_id"
+        },
+        "amount_column": "amount_inr",
+        "frequency_columns": [
+          "route",
+          "token",
+          "merchant_id"
+        ],
+        "hourly_by": "route",
+        "correlation_columns": [
+          "amount_inr",
+          "robust_z"
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "title": "Debug-route refunds",
+    "sources": [
+      {
+        "dataset": "refunds",
+        "lane": "Refunds",
+        "label_columns": [
+          "route",
+          "token",
+          "amount_inr"
+        ],
+        "filters": [
+          {
+            "column": "order_id",
+            "op": "isnull"
+          }
+        ]
+      }
+    ]
+  },
+  "challenges": [
+    {
+      "challenge_id": "c002_orphan_route",
+      "title": "Refunds without orders",
+      "skill": "Cleaning",
+      "dataset": "refunds",
+      "kind": "choice",
+      "question": "Some refunds have no order_id at all. Which API route issued them?",
+      "answer": {
+        "fn": "top_value",
+        "dataset": "refunds",
+        "column": "route",
+        "filters": [
+          {
+            "column": "order_id",
+            "op": "isnull"
+          }
+        ]
+      },
+      "options": {
+        "fn": "distinct",
+        "dataset": "refunds",
+        "column": "route"
+      },
+      "hint": "Check missing values in the Clean & Profile tab, then filter order_id is missing.",
+      "explanation": "{answer} — a debugging endpoint that should never have reached production.",
+      "reveal_findings": [
+        [
+          "ev_101_refund_api_log",
+          "f_101_debug"
+        ]
+      ]
+    },
+    {
+      "challenge_id": "c002_debug_total",
+      "title": "Size of the leak",
+      "skill": "Statistics",
+      "dataset": "refunds",
+      "kind": "numeric",
+      "unit": "₹",
+      "question": "What is the total amount (₹) refunded through that route, after removing duplicate rows?",
+      "answer": {
+        "fn": "sum",
+        "dataset": "refunds",
+        "column": "amount_inr",
+        "filters": [
+          {
+            "column": "route",
+            "op": "eq",
+            "value": "/v1/refunds/_debug"
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "spec": {
+            "fn": "sum",
+            "dataset": "refunds",
+            "column": "amount_inr",
+            "cleaned": false,
+            "filters": [
+              {
+                "column": "route",
+                "op": "eq",
+                "value": "/v1/refunds/_debug"
+              }
+            ]
+          },
+          "message": "That total still includes rows the log exported twice. Clean the data first."
+        }
+      ],
+      "requires": {
+        "challenge": "c002_orphan_route"
+      },
+      "locked_hint": "Identify the route first.",
+      "hint": "Filter the route and sum amount_inr on the cleaned data.",
+      "explanation": "₹{answer} — refunds with no purchase behind them.",
+      "effects": {
+        "unlock_evidence": [
+          "ev_102_merchant_statement"
+        ]
+      }
+    },
+    {
+      "challenge_id": "c002_token",
+      "title": "Whose key?",
+      "skill": "Access analysis",
+      "dataset": "refunds",
+      "kind": "choice",
+      "question": "Which API token authorised the refunds on the debug route?",
+      "answer": {
+        "fn": "top_value",
+        "dataset": "refunds",
+        "column": "token",
+        "filters": [
+          {
+            "column": "route",
+            "op": "eq",
+            "value": "/v1/refunds/_debug"
+          }
+        ]
+      },
+      "options": {
+        "fn": "distinct",
+        "dataset": "refunds",
+        "column": "token"
+      },
+      "requires": {
+        "challenge": "c002_orphan_route"
+      },
+      "locked_hint": "Identify the route first.",
+      "hint": "Group the debug-route refunds by token.",
+      "explanation": "{answer} — a test-mode key accepted by the live system.",
+      "reveal_findings": [
+        [
+          "ev_101_refund_api_log",
+          "f_101_token"
+        ]
+      ]
+    }
+  ]
+}

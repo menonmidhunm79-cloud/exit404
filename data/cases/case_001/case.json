@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_001",
+  "case_number": "001",
+  "sequence": 1,
+  "title": "The Midnight Breach",
+  "codename": "OPERATION NIGHTFALL",
+  "status": "available",
+  "difficulty": "rookie",
+  "estimated_minutes": 25,
+  "classification": "Financial Fraud / Unauthorized Access",
+  "scenario_id": "scenario_001",
+  "synopsis": "At 02:14 IST, Halcyon Pay's settlement system approved 37 transfers to accounts nobody recognises. The CFO's credentials signed every one of them. The CFO was asleep. Trace the intrusion, separate the insider from the outsider, and freeze the money before the ledger closes at dawn.",
+  "briefing": {
+    "issued_by": "char_mira_kade",
+    "location": "Halcyon Pay HQ, Bengaluru",
+    "incident_time": "2026-11-14T02:14:00+05:30",
+    "objectives": [
+      "Identify how the CFO's account was accessed.",
+      "Determine whether an insider assisted the attack.",
+      "Locate the destination of the stolen funds."
+    ]
+  },
+  "characters": [
+    "char_mira_kade",
+    "char_arjun_rao",
+    "char_lena_fischer",
+    "char_sam_okoro"
+  ],
+  "evidence_ids": [
+    "ev_001_auth_log",
+    "ev_002_phish_email",
+    "ev_003_chat_export",
+    "ev_004_transfer_batch",
+    "ev_005_vpn_capture",
+    "ev_006_contractor_account"
+  ],
+  "solution": {
+    "culprit_id": "char_sam_okoro",
+    "accomplice_id": null,
+    "key_evidence": [
+      "ev_001_auth_log",
+      "ev_002_phish_email"
+    ],
+    "explanation": "Sam Okoro, an outside contractor, sent a spoofed MFA-reset email to the CFO, captured the session token, and logged in through an unregistered VPN exit node minutes before the transfers."
+  },
+  "scoring": {
+    "max_score": 1000,
+    "time_bonus_threshold_minutes": 20,
+    "wrong_accusation_penalty": 250
+  },
+  "tags": [
+    "phishing",
+    "session-hijack",
+    "fintech",
+    "tutorial"
+  ],
+  "cover_asset": "case_001.svg"
+}

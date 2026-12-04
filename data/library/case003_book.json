@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "book_id": "case003_book",
+  "kind": "case",
+  "case_id": "case_003",
+  "title": "Case Book 003 — The 11:47 Mystery",
+  "subtitle": "St. Aurelia General · record tampering · 24–30 November",
+  "description": "Working notes for OPERATION STILL HOUR: reading an EHR audit trail, measuring a clock offset, and testing an alibi against several independent records.",
+  "file_code": "LIB-CB-003",
+  "classification": "CASE FILE · OPERATION STILL HOUR",
+  "chapters": [
+    {
+      "chapter_id": "cb003_audit_trail",
+      "title": "Reading the EHR Audit Trail",
+      "category": "Logs & Time",
+      "reading_minutes": 4,
+      "intro": "Every night at 11:47 PM patient records at St. Aurelia General change, and the audit trail names Dr. Nisha Varma. Before deciding what that means, understand exactly what the audit trail records.",
+      "sections": [
+        {"heading": "Fields in the EHR access log", "points": [
+          "access_id",
+          "server_time — the EHR server's own clock",
+          "ntp_time — the same moment stamped by the hospital's NTP-synchronised audit proxy",
+          "account — whose credentials were used",
+          "workstation — the terminal the action came from",
+          "action — view or update",
+          "record_id — the patient record touched"
+        ], "body": "Two clocks for every row is unusual and very useful."},
+        {"heading": "Account, workstation, person", "body": "The account says whose credentials were used. The workstation says where the action came from. Neither says who was sitting there. Keep the three separate."},
+        {"heading": "Patterns that point to automation", "body": "Count how many different nights an update happens at each HH:MM. A person's edits scatter across the evening; a scheduled job lands on the same minute night after night."}
+      ],
+      "terms": [
+        {"term": "EHR", "definition": "Electronic health record: the hospital's patient record system."},
+        {"term": "Audit trail", "definition": "The log of who viewed or changed which record, and when."},
+        {"term": "Workstation ID", "definition": "The name of the terminal an action was performed from."}
+      ],
+      "examples": [
+        {"title": "Same minute, different days", "body": "An HH:MM that appears on seven different nights is not a coincidence. The Patterns tab lists recurring times by number of distinct days."}
+      ],
+      "detective_notes": [
+        "Treat the named account holder as a witness until the records place her at the keyboard."
+      ],
+      "applications": [
+        {"case_id": "case_003", "text": "Open the EHR access log in the Analysis Lab and solve 'Clockwork'."}
+      ],
+      "related_chapters": ["mh_logs", "mh_auth", "cb003_two_clocks"],
+      "links": {
+        "evidence": ["ev_201_scheduler_table"],
+        "challenges": ["c003_recurring_minute"],
+        "datasets": ["case_003:ehr"],
+        "scenes": ["case_003:scene_intro"]
+      },
+      "tags": ["EHR", "audit trail", "workstation", "recurring time", "hospital"]
+    },
+    {
+      "chapter_id": "cb003_two_clocks",
+      "title": "Two Clocks: Measuring the Offset",
+      "category": "Logs & Time",
+      "reading_minutes": 4,
+      "intro": "\"Either the logs are lying, or the clock is.\" The EHR log gives you both the server's clock and a synchronised reference for each event, so you can measure the clock instead of guessing.",
+      "sections": [
+        {"heading": "Computing the offset", "points": [
+          "For each row: offset = server_time − ntp_time, in seconds.",
+          "Take the median over all rows to ignore occasional delays.",
+          "Positive means the server clock runs ahead of real time."
+        ], "body": "The Patterns tab shows the clock comparison automatically."},
+        {"heading": "Why a server drifts", "body": "Servers should synchronise with the hospital's time source over NTP. If a server is pointed at a different host, or stops syncing, its clock can run steadily wrong. The time-synchronisation capture shows which source the records server actually used."},
+        {"heading": "Correcting times", "body": "Once you know the offset, subtract it from server times before comparing them with any other record, such as the theatre schedule or mail log."}
+      ],
+      "diagram": {"kind": "compare", "title": "One event, two timestamps", "left": {"title": "server_time", "points": ["EHR server clock", "what the audit view shows", "may drift"]}, "right": {"title": "ntp_time", "points": ["audit proxy clock", "synchronised by NTP", "reference for correction"]}},
+      "terms": [
+        {"term": "NTP", "definition": "Network Time Protocol, used to synchronise clocks with a trusted source."},
+        {"term": "Median offset", "definition": "The middle value of all per-row differences; robust to outliers."}
+      ],
+      "examples": [
+        {"title": "Constant vs changing offset", "body": "A constant offset across all rows suggests a misconfigured clock. An offset that changes suddenly suggests someone changed it."}
+      ],
+      "detective_notes": [
+        "Ask who controls the server's time configuration as well as who controls its jobs."
+      ],
+      "applications": [
+        {"case_id": "case_003", "text": "Solve 'Two clocks' in the Analysis Lab; it brings the time-synchronisation capture into your case file."}
+      ],
+      "related_chapters": ["mh_time", "mh_networks", "cb003_alibi"],
+      "links": {
+        "evidence": ["ev_202_ntp_capture"],
+        "challenges": ["c003_clock_offset"],
+        "datasets": ["case_003:ehr"]
+      },
+      "tags": ["clock offset", "NTP", "time sync", "server time", "skew"]
+    },
+    {
+      "chapter_id": "cb003_alibi",
+      "title": "Testing an Alibi Against Independent Records",
+      "category": "Response & Method",
+      "reading_minutes": 4,
+      "intro": "Dr. Varma says she was in theatre at 11:47 with witnesses. The case gives you three independent records to test that claim and to find where the changes really came from.",
+      "sections": [
+        {"heading": "The three sources", "points": [
+          "Theatre schedule — surgeon, theatre, start and end of each booking.",
+          "EHR access log — account, workstation and two timestamps for each change.",
+          "Mail relay log — sender, recipient, subject and the client that sent each message."
+        ], "body": "Each was produced by a different system, so they corroborate or contradict each other independently."},
+        {"heading": "How to compare them", "points": [
+          "Correct EHR server times with the measured offset.",
+          "Lay the theatre bookings and the corrected edits on one timeline.",
+          "Check which workstation and which mail client appear at the moment of each change."
+        ], "body": "The Timeline tab merges all three for the night of 24 November."},
+        {"heading": "The people", "points": [
+          "Dr. Nisha Varma — Chief of Surgery.",
+          "Owen Pereira — Systems Administrator.",
+          "Mira Kade — Lead Investigator."
+        ], "body": "Interview statements should be tested against the records above."}
+      ],
+      "terms": [
+        {"term": "Alibi", "definition": "Evidence that a person was elsewhere when an act took place."},
+        {"term": "Automated notification", "definition": "A message sent by a system rather than a person, often right after a job runs."}
+      ],
+      "examples": [
+        {"title": "Location of an action", "body": "If every change comes from the same terminal, find out where that terminal is and who uses it."}
+      ],
+      "detective_notes": [
+        "An alibi supported by a schedule and witnesses outweighs a log entry from a clock you know is wrong.",
+        "Do not name anyone until the job, the clock and the credentials are all explained."
+      ],
+      "applications": [
+        {"case_id": "case_003", "text": "Solve 'Who pressed send' in the Analysis Lab after finding the recurring time."}
+      ],
+      "related_chapters": ["mh_methodology", "mh_time", "cb003_audit_trail"],
+      "links": {
+        "challenges": ["c003_mail_client"],
+        "datasets": ["case_003:theatre", "case_003:mail"],
+        "scenes": ["case_003:scene_doctor"]
+      },
+      "tags": ["alibi", "theatre schedule", "mail log", "corroboration", "timeline"]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "description": "Achievements. Conditions use player metrics computed from the progress database. Each unlocks once and stays unlocked.",
+  "achievements": [
+    {
+      "achievement_id": "ach_badge_issued",
+      "name": "Badge Issued",
+      "description": "Joined the Cyber Crime Cell.",
+      "icon": "ach_badge",
+      "xp": 0,
+      "condition": {
+        "metric": "always",
+        "gte": 1
+      }
+    },
+    {
+      "achievement_id": "ach_first_case",
+      "name": "First Blood",
+      "description": "Complete your first investigation.",
+      "icon": "ach_case",
+      "xp": 50,
+      "condition": {
+        "metric": "cases_completed",
+        "gte": 1
+      }
+    },
+    {
+      "achievement_id": "ach_evidence_hunter",
+      "name": "Evidence Hunter",
+      "description": "Discover 8 evidence items.",
+      "icon": "ach_eye",
+      "xp": 75,
+      "condition": {
+        "metric": "evidence_discovered",
+        "gte": 8
+      }
+    },
+    {
+      "achievement_id": "ach_detail_detective",
+      "name": "Detail Detective",
+      "description": "Examine 6 different evidence items.",
+      "icon": "ach_eye",
+      "xp": 75,
+      "condition": {
+        "metric": "evidence_examined",
+        "gte": 6
+      }
+    },
+    {
+      "achievement_id": "ach_digital_analyst",
+      "name": "Digital Analyst",
+      "description": "Solve 10 Analysis Lab challenges.",
+      "icon": "ach_network",
+      "xp": 100,
+      "condition": {
+        "metric": "challenges_solved",
+        "gte": 10
+      }
+    },
+    {
+      "achievement_id": "ach_truth_seeker",
+      "name": "Truth Seeker",
+      "description": "Prove 3 contradictions in interviews.",
+      "icon": "ach_shield",
+      "xp": 75,
+      "condition": {
+        "metric": "contradictions_proven",
+        "gte": 3
+      }
+    },
+    {
+      "achievement_id": "ach_sharp_eye",
+      "name": "Sharp Eye",
+      "description": "Find every critical clue in a single case.",
+      "icon": "ach_eye",
+      "xp": 100,
+      "condition": {
+        "metric": "cases_no_missed_critical",
+        "gte": 1
+      }
+    },
+    {
+      "achievement_id": "ach_clean_record",
+      "name": "Clean Record",
+      "description": "Solve a case by naming the right suspect.",
+      "icon": "ach_shield",
+      "xp": 100,
+      "condition": {
+        "metric": "correct_accusations",
+        "gte": 1
+      }
+    },
+    {
+      "achievement_id": "ach_sharp_mind",
+      "name": "Sharp Mind",
+      "description": "Earn an evaluation grade of A or better.",
+      "icon": "ach_badge",
+      "xp": 150,
+      "condition": {
+        "metric": "best_grade_index",
+        "gte": 4
+      }
+    },
+    {
+      "achievement_id": "ach_perfect_investigation",
+      "name": "Perfect Investigation",
+      "description": "Earn an S grade: correct accusation, strong evidence, near-perfect work.",
+      "icon": "ach_badge",
+      "xp": 250,
+      "condition": {
+        "metric": "s_grades",
+        "gte": 1
+      }
+    },
+    {
+      "achievement_id": "ach_case_closer",
+      "name": "Case Closer",
+      "description": "Successfully complete 2 different cases.",
+      "icon": "ach_case",
+      "xp": 150,
+      "condition": {
+        "metric": "cases_successful",
+        "gte": 2
+      }
+    },
+    {
+      "achievement_id": "ach_network_ghost",
+      "name": "Network Ghost",
+      "description": "Close all four cases in the library.",
+      "icon": "ach_network",
+      "xp": 300,
+      "condition": {
+        "metric": "cases_completed",
+        "gte": 4
+      }
+    },
+    {
+      "achievement_id": "ach_master_investigator",
+      "name": "Master Investigator",
+      "description": "Reach the rank of Master Detective.",
+      "icon": "ach_badge",
+      "xp": 0,
+      "condition": {
+        "metric": "rank_index",
+        "gte": 8
+      }
+    },
+    {
+      "achievement_id": "ach_against_clock",
+      "name": "Against the Clock",
+      "description": "Beat a case's time-bonus threshold.",
+      "icon": "ach_clock",
+      "xp": 0,
+      "condition": {
+        "metric": "always",
+        "gte": 1
+      },
+      "enabled": false,
+      "note": "Retired until investigation timing is measured; kept so the original placeholder ID stays reserved."
+    }
+  ]
+}

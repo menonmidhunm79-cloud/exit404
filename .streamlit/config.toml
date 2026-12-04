@@ -1,0 +1,17 @@
+# EXIT 404 — Dark Cinematic Cyber-Noir theme
+[theme]
+base = "dark"
+primaryColor = "#2389FF"            # Electric Blue
+backgroundColor = "#0B1020"         # Midnight Navy
+secondaryBackgroundColor = "#151E32" # Deep Slate
+textColor = "#E8EEF7"               # Soft White
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+runOnSave = false

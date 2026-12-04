@@ -1,0 +1,128 @@
+/* =========================================================================
+   EXIT 404 — main.css
+   Base tokens, typography and global Streamlit overrides.
+   Theme colours are injected as :root variables from config.py; the
+   fallbacks below keep this file usable on its own.
+   ========================================================================= */
+
+:root {
+  --midnight-navy: #0B1020;
+  --deep-slate: #151E32;
+  --raised-slate: #1D2940;
+  --electric-blue: #2389FF;
+  --cyber-cyan: #18C8D9;
+  --alert-red: #F05252;
+  --signal-amber: #E6AA48;
+  --soft-white: #E8EEF7;
+
+  --text-muted: rgba(232, 238, 247, 0.62);
+  --border-subtle: rgba(35, 137, 255, 0.18);
+  --border-strong: rgba(24, 200, 217, 0.45);
+  --glow-blue: 0 0 24px rgba(35, 137, 255, 0.35);
+  --glow-cyan: 0 0 18px rgba(24, 200, 217, 0.35);
+
+  /* Fallback stacks. Real stacks come from config.FONT_STACKS; the fonts
+     themselves are embedded from assets/fonts — no remote web fonts. */
+  --font-display: "Space Grotesk", "Inter Display", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+}
+
+/* --- App background: layered radial light on midnight navy --------------- */
+[data-testid="stAppViewContainer"],
+.stApp {
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(35, 137, 255, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(24, 200, 217, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--midnight-navy) 0%, #080C18 100%);
+  color: var(--soft-white);
+  font-family: var(--font-body);
+}
+
+/* Subtle grid overlay */
+[data-testid="stAppViewContainer"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(35, 137, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 137, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  z-index: 0;
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stSidebar"] {
+  background: var(--deep-slate);
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* Phase 2: the game uses its own navigation — hide Streamlit's sidebar chrome */
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"],
+[data-testid="stDecoration"] {
+  display: none !important;
+}
+
+/* Night-city skyline anchored to the bottom of the viewport */
+[data-testid="stAppViewContainer"]::after {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 46vh;
+  pointer-events: none;
+  background: var(--bg-city) center bottom / cover no-repeat;
+  opacity: 0.32;
+  mask-image: linear-gradient(to top, black 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 35%, transparent 100%);
+  z-index: 0;
+}
+
+/* Base font for app text (Material icon spans keep their own font) */
+.stApp, .stMarkdown, [data-testid="stMarkdownContainer"] p, .stButton button p,
+[data-testid="stExpander"] summary p, [data-testid="stTooltipContent"] {
+  font-family: var(--font-body);
+}
+
+/* --- Typography ---------------------------------------------------------- */
+h1, h2, h3, h4 {
+  color: var(--soft-white);
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* Hide Streamlit's auto-generated heading anchor icons on custom HTML */
+[data-testid="stHeaderActionElements"],
+.x-hero h1 a, .x-card h2 a, .x-card h3 a { display: none !important; }
+
+a { color: var(--cyber-cyan); }
+a:hover { color: var(--electric-blue); }
+
+::selection {
+  background: rgba(24, 200, 217, 0.35);
+  color: var(--soft-white);
+}
+
+.x-mono { font-family: var(--font-mono); }
+.x-muted { color: var(--text-muted); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--midnight-navy); }
+::-webkit-scrollbar-thumb { background: var(--raised-slate); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--electric-blue); }

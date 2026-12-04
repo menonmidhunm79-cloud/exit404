@@ -1,0 +1,110 @@
+/* =========================================================================
+   EXIT 404 — reveal.css  (Phase 9: Culprit Reveal Cinematic; Phase 9.2: universal reveal).
+   Theme variables only (main.css); fonts via typography.css roles.
+   The cinematic sits in the middle of the content area: ~72% of its width,
+   capped at 850px, full width on small screens. Never fullscreen by itself.
+   ========================================================================= */
+
+@keyframes x-reveal-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes x-reveal-scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes x-reveal-stamp { 0% { opacity: 0; transform: rotate(-9deg) scale(1.7); } 100% { opacity: .85; transform: rotate(-9deg) scale(1); } }
+
+.x-reveal-kicker { display: block; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--cyber-cyan); }
+.x-reveal-kicker--red { color: var(--alert-red); }
+
+/* --- prompt ---------------------------------------------------------------- */
+.st-key-reveal_prompt, .st-key-reveal_theater {
+  box-sizing: border-box; width: 72%; max-width: 850px; margin: .2rem auto 1.4rem; align-self: center;
+}
+.st-key-reveal_theater *, .st-key-reveal_prompt * { box-sizing: border-box; }
+.st-key-reveal_prompt { align-items: center; gap: .9rem; }
+.x-reveal-prompt {
+  position: relative; overflow: hidden; width: 100%; text-align: center; padding: 1.6rem 1.4rem 1.2rem;
+  border-radius: var(--radius-lg); border: 1px solid var(--border-strong);
+  background: radial-gradient(520px 200px at 50% 0%, rgba(24, 200, 217, .16), transparent 70%),
+              linear-gradient(160deg, var(--raised-slate), var(--midnight-navy));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45), var(--glow-cyan); animation: x-reveal-rise .6s cubic-bezier(.2,.7,.2,1) both;
+}
+.x-reveal-prompt__scan { position: absolute; inset: 0 auto auto 0; width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyber-cyan), transparent); animation: x-reveal-scan 3.2s linear infinite; }
+.x-reveal-prompt__status { margin: .7rem 0 .2rem; font-family: var(--font-ui); font-size: .78rem; letter-spacing: .26em; text-transform: uppercase; color: var(--signal-amber); }
+.x-reveal-prompt .x-reveal-prompt__title { margin: 0; padding: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 3.4vw, 2rem); letter-spacing: .06em; text-transform: uppercase; color: var(--soft-white); }
+.x-reveal-prompt__hint { margin: .5rem auto 0; max-width: 46ch; font-family: var(--font-body); font-size: .86rem; color: var(--text-muted); }
+.st-key-reveal_prompt .stButton { display: flex; justify-content: center; }
+.st-key-reveal_prompt .stButton > button,
+.st-key-reveal_prompt .stButton > button[kind="primary"],
+.st-key-reveal_prompt .stButton > button[data-testid="stBaseButton-primary"] { min-width: 260px; padding: .7rem 1.6rem; letter-spacing: .18em;
+  border: 1px solid rgba(240, 82, 82, .75); background: linear-gradient(135deg, rgba(240, 82, 82, .9), rgba(150, 30, 45, .95));
+  box-shadow: 0 0 26px rgba(240, 82, 82, .35); }
+.st-key-reveal_prompt .stButton > button:hover,
+.st-key-reveal_prompt .stButton > button[kind="primary"]:hover,
+.st-key-reveal_prompt .stButton > button[data-testid="stBaseButton-primary"]:hover { border-color: var(--soft-white); box-shadow: 0 0 34px rgba(240, 82, 82, .55); }
+
+/* --- theater --------------------------------------------------------------- */
+.st-key-reveal_theater {
+  gap: .75rem; padding: 1rem 1rem 1.1rem; border-radius: var(--radius-lg); border: 1px solid var(--border-strong);
+  background: radial-gradient(700px 260px at 50% -10%, rgba(35, 137, 255, .14), transparent 70%), linear-gradient(170deg, var(--deep-slate), var(--midnight-navy));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(232, 238, 247, .03); animation: x-reveal-rise .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.x-reveal-theater__head { text-align: center; }
+.x-reveal-theater__title { margin: .25rem 0 0; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .05em; color: var(--soft-white); }
+
+[class*="st-key-reveal_player_"] { border-radius: var(--radius-md); overflow: hidden; background: #000; border: 1px solid var(--border-subtle); }
+[class*="st-key-reveal_player_"] video { display: block; width: 100%; height: auto; max-height: 70vh; border-radius: var(--radius-md); background: #000; object-fit: contain; }
+[class*="st-key-reveal_player_"] .stVideo, [class*="st-key-reveal_player_"] [data-testid="stVideo"] { width: 100%; }
+
+.x-reveal-slate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; aspect-ratio: 16 / 9; padding: 1.2rem;
+  text-align: center; background: repeating-linear-gradient(0deg, rgba(232, 238, 247, .025) 0 2px, transparent 2px 4px), var(--midnight-navy); }
+.x-reveal-slate__icon { width: 30px; height: 30px; opacity: .8; }
+.x-reveal-slate__title { margin: 0; font-family: var(--font-ui); font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; color: var(--signal-amber); }
+.x-reveal-slate__text { margin: 0; max-width: 48ch; font-family: var(--font-body); font-size: .84rem; color: var(--text-muted); }
+.x-reveal-hint { margin: 0; text-align: center; font-family: var(--font-body); font-size: .8rem; color: var(--text-muted); }
+.st-key-reveal_controls .stButton > button { width: 100%; }
+
+/* --- identity -------------------------------------------------------------- */
+.x-reveal-id { position: relative; display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; border-radius: var(--radius-md);
+  border: 1px solid rgba(240, 82, 82, .55); background: linear-gradient(135deg, rgba(240, 82, 82, .1), rgba(11, 16, 32, .6));
+  animation: x-reveal-rise .6s cubic-bezier(.2,.7,.2,1) both; overflow: hidden; }
+.x-reveal-id__frame { flex: 0 0 auto; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+  border: 2px solid var(--accent, var(--alert-red)); background: var(--raised-slate); overflow: hidden; }
+.x-reveal-id__portrait { width: 100%; height: 100%; object-fit: cover; }
+.x-reveal-id__glyph { width: 34px; height: 34px; opacity: .75; }
+.x-reveal-id__body { min-width: 0; }
+.x-reveal-id__name { margin: .2rem 0 0; font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: .04em; color: var(--soft-white); overflow-wrap: anywhere; }
+.x-reveal-id__title { margin: .1rem 0 0; font-family: var(--font-body); font-size: .9rem; color: var(--soft-white); opacity: .85; }
+.x-reveal-id__accomplice { margin: .3rem 0 0; font-family: var(--font-body); font-size: .84rem; color: var(--soft-white); }
+.x-reveal-id__accomplice span { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+.x-reveal-id__case { margin: .45rem 0 0; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; color: var(--text-muted); }
+.x-reveal-id__stamp { position: absolute; right: 1rem; top: .8rem; padding: .1rem .55rem; border: 2px solid rgba(240, 82, 82, .7); border-radius: 4px;
+  font-family: var(--font-display); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(240, 82, 82, .85);
+  animation: x-reveal-stamp .6s .25s cubic-bezier(.2,.7,.2,1) both; pointer-events: none; }
+
+/* --- Phase 9.2: outcome-aware prompt, the truth panel, sealed explanation ---- */
+.x-reveal-prompt--partial .x-reveal-prompt__status { color: var(--signal-amber); }
+.x-reveal-prompt--failure .x-reveal-prompt__status { color: var(--alert-red); }
+.x-reveal-prompt--failure { border-color: rgba(240, 82, 82, .45); }
+.x-reveal-truth { display: grid; gap: .7rem; padding: .9rem 1rem; border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle); background: rgba(232, 238, 247, .03); animation: x-reveal-rise .6s .1s cubic-bezier(.2,.7,.2,1) both; }
+.x-reveal-truth__block p { margin: .25rem 0 0; font-family: var(--font-body); font-size: .9rem; line-height: 1.5; color: var(--soft-white); }
+.x-reveal-truth__evidence { margin: .3rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.x-reveal-truth__evidence li { padding: .2rem .55rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+  font-family: var(--font-mono); font-size: .74rem; color: var(--cyber-cyan); background: rgba(24, 200, 217, .06); }
+.x-reveal-truth__yours { padding-top: .6rem; border-top: 1px solid var(--border-subtle); }
+.x-reveal-truth__sep { margin: 0 .45rem; color: var(--text-muted); }
+.x-reveal-truth__final { font-family: var(--font-mono) !important; font-size: .74rem !important; color: var(--text-muted) !important; }
+.x-eval-explain--sealed { border-style: dashed; opacity: .85; }
+.x-eval-explain--sealed p { color: var(--text-muted); }
+
+/* --- responsive & accessibility ------------------------------------------- */
+@media (max-width: 900px) {
+  .st-key-reveal_prompt, .st-key-reveal_theater { width: 100%; }
+}
+@media (max-width: 640px) {
+  .st-key-reveal_theater { padding: .7rem; }
+  .x-reveal-id { flex-direction: column; align-items: flex-start; }
+  .st-key-reveal_prompt .stButton > button { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .x-reveal-prompt, .st-key-reveal_theater, .x-reveal-id, .x-reveal-id__stamp, .x-reveal-truth { animation: none; }
+  .x-reveal-prompt__scan { animation: none; opacity: 0; }
+}

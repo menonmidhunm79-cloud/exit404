@@ -1,0 +1,120 @@
+/* =========================================================================
+   EXIT 404 — layout.css
+   Page structure: container width, status bar, hero, grids, footer.
+   ========================================================================= */
+
+.block-container {
+  max-width: 1180px;
+  padding-top: 1.25rem;
+  padding-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Status bar ---------------------------------------------------------- */
+.x-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.55rem 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(21, 30, 50, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(6px);
+}
+
+.x-statusbar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cyber-cyan);
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+.x-hero {
+  position: relative;
+  margin: var(--space-4) 0 var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(600px 240px at 50% 0%, rgba(35, 137, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(21, 30, 50, 0.85), rgba(11, 16, 32, 0.9));
+  overflow: hidden;
+}
+
+.x-hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.x-hero__mark {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-3);
+  filter: drop-shadow(0 0 12px rgba(24, 200, 217, 0.45));
+}
+
+.x-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--signal-amber);
+}
+
+.x-hero__title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--soft-white);
+  text-shadow: 0 0 22px rgba(35, 137, 255, 0.55), 0 0 2px rgba(232, 238, 247, 0.8);
+}
+
+.x-hero__subtitle {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--cyber-cyan);
+}
+
+.x-hero__tagline {
+  display: inline-block;
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* --- Grids --------------------------------------------------------------- */
+.x-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+/* --- Footer -------------------------------------------------------------- */
+.x-footer {
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}

@@ -1,0 +1,126 @@
+event_id,timestamp,user,event,source_ip,location,device,result
+AUTH-00001,2026-11-13 00:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00002,2026-11-13 00:25:00,shift.lead,login,10.0.7.80,internal,workstation,success
+AUTH-00003,2026-11-13 00:27:00,d.rao,login,10.0.7.81,,workstation,success
+AUTH-00004,2026-11-13 00:40:00,lena.fischer,login,10.0.7.88,internal,workstation,success
+AUTH-00004,2026-11-13 00:40:00,lena.fischer,login,10.0.7.88,internal,workstation,success
+AUTH-00005,2026-11-13 02:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00006,2026-11-13 04:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00007,13/11/2026 05:44:00,shift.lead,logout,10.0.7.80,,workstation,success
+AUTH-00008,2026-11-13 05:51:00,d.rao,logout,10.0.7.81,internal,workstation,success
+AUTH-00009,2026-11-13 06:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00010,2026-11-13 06:24:00,lena.fischer,logout,10.0.7.88,internal,workstation,success
+AUTH-00011,2026-11-13 08:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00012,2026-11-13 08:25:00,arjun.rao,login,10.0.1.10,internal,workstation,success
+AUTH-00013,2026-11-13 08:25:00,j.thomas,login,10.0.2.51,internal,workstation,success
+AUTH-00014,2026-11-13 08:25:00,n.joshi,login,10.0.5.23,internal,workstation,success
+AUTH-00015,2026-11-13 08:34:49,h.kapoor,login,10.0.8.42,internal,workstation,failed
+AUTH-00016,2026-11-13 08:36:00,h.kapoor,login,10.0.8.42,internal,workstation,success
+AUTH-00017,2026-11-13 08:37:09,p.shah,login,10.0.5.22,,workstation,failed
+AUTH-00018,2026-11-13 08:38:00,p.shah,login,10.0.5.22,internal,workstation,success
+AUTH-00019,2026-11-13 08:44:30,a.menon,login,10.0.3.11,internal,workstation,failed
+AUTH-00020,13/11/2026 08:46:00,a.menon,login,10.0.3.11,internal,workstation,success
+AUTH-00020,13/11/2026 08:46:00,a.menon,login,10.0.3.11,internal,workstation,success
+AUTH-00021,2026-11-13 08:46:00,r.iyer,login,10.0.5.21,internal,workstation,success
+AUTH-00022,2026-11-13 08:50:00,v.nair,login,10.0.8.41,internal,workstation,success
+AUTH-00023,2026-11-13 08:54:05,l.pinto,login,10.0.2.52,internal,workstation,failed
+AUTH-00024,13/11/2026 08:55:00,l.pinto,login,10.0.2.52,internal,workstation,success
+AUTH-00025,13/11/2026 08:56:00,t.george,login,10.0.6.32,internal,workstation,success
+AUTH-00026,2026-11-13 08:59:00,k.bhat,login,10.0.3.12,internal,workstation,success
+AUTH-00027,2026-11-13 09:09:38,s.raman ,login,10.0.3.14,internal,workstation,failed
+AUTH-00028,2026-11-13 09:10:28,m.dsouza,login,10.0.6.31,internal,workstation,failed
+AUTH-00029,2026-11-13 09:11:00,m.dsouza,login,10.0.6.31,internal,workstation,success
+AUTH-00030,2026-11-13 09:11:00,s.raman,login,10.0.3.14,internal,workstation,success
+AUTH-00031,2026-11-13 10:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00031,2026-11-13 10:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00032,2026-11-13 12:01:12,svc_batch,login,10.0.4.21,,server,success
+AUTH-00033,13/11/2026 13:31:00,j.thomas,login,10.0.2.51,internal,workstation,SUCCESS
+AUTH-00033,13/11/2026 13:31:00,j.thomas,login,10.0.2.51,internal,workstation,SUCCESS
+AUTH-00034,2026-11-13 13:34:00,p.shah,login,10.0.5.22,internal,workstation,success
+AUTH-00034,2026-11-13 13:34:00,p.shah,login,10.0.5.22,internal,workstation,success
+AUTH-00035,2026-11-13 13:37:00,r.iyer,login,10.0.5.21,internal,workstation,SUCCESS
+AUTH-00036,2026-11-13T13:38:00,t.george,login,10.0.6.32,internal,workstation,success
+AUTH-00037,2026-11-13 13:39:00,a.menon,login,10.0.3.11,internal,workstation,success
+AUTH-00038,2026-11-13 13:39:00,h.kapoor,login,10.0.8.42,internal,workstation,success
+AUTH-00038,2026-11-13 13:39:00,h.kapoor,login,10.0.8.42,internal,workstation,success
+AUTH-00039,2026-11-13 13:43:00, s.raman,login,10.0.3.14,internal,workstation,success
+AUTH-00040,2026-11-13 13:46:00,k.bhat,login,10.0.3.12,internal,workstation,success
+AUTH-00041,2026-11-13 13:54:00,arjun.rao,login,10.0.1.10,internal,workstation,success
+AUTH-00041,2026-11-13 13:54:00,arjun.rao,login,10.0.1.10,internal,workstation,success
+AUTH-00042,2026-11-13 13:56:00,m.dsouza,login,10.0.6.31,internal,workstation,success
+AUTH-00043,2026-11-13 13:56:00,n.joshi,login,10.0.5.23,internal,workstation,success
+AUTH-00044,2026-11-13 13:57:00,l.pinto,login,10.0.2.52,internal,workstation,success
+AUTH-00045,2026-11-13T13:57:00,v.nair,login,10.0.8.41,internal,workstation,success
+AUTH-00045,2026-11-13T13:57:00,v.nair,login,10.0.8.41,internal,workstation,success
+AUTH-00046,2026-11-13 14:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00047,13/11/2026 16:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00048,2026-11-13 18:01:12, svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00049,2026-11-13 18:06:00,k.bhat,logout,10.0.3.12,internal,workstation,SUCCESS
+AUTH-00050,2026-11-13 18:07:00,t.george,logout,10.0.6.32,internal,workstation,success
+AUTH-00050,2026-11-13 18:07:00,t.george,logout,10.0.6.32,internal,workstation,success
+AUTH-00051,2026-11-13 18:17:00,m.dsouza,logout,10.0.6.31,internal,workstation,success
+AUTH-00052,2026-11-13 18:18:00,h.kapoor,logout,10.0.8.42,,workstation,success
+AUTH-00053,2026-11-13 18:19:00,l.pinto,logout,10.0.2.52,internal,workstation,success
+AUTH-00054,2026-11-13 18:27:00,s.raman,logout,10.0.3.14,internal,workstation,success
+AUTH-00055,2026-11-13 18:30:00,j.thomas,logout,10.0.2.51,internal,workstation,success
+AUTH-00056,2026-11-13 18:30:00,n.joshi,logout,10.0.5.23,internal,workstation,success
+AUTH-00057,2026-11-13 18:32:00,p.shah,logout,10.0.5.22,internal,workstation,success
+AUTH-00058,2026-11-13 18:46:00,arjun.rao,logout,10.0.1.10,internal,workstation,SUCCESS
+AUTH-00059,2026-11-13 18:47:00,a.menon,logout,10.0.3.11,internal,workstation,success
+AUTH-00060,2026-11-13T18:48:00,r.iyer,logout,10.0.5.21,internal,workstation,success
+AUTH-00061,2026-11-13 18:53:00,v.nair,logout,10.0.8.41,internal,workstation,success
+AUTH-00062,2026-11-13 20:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00063,2026-11-13 21:07:00,r.iyer,login,10.8.0.31,vpn,laptop,success
+AUTH-00064,2026-11-13 21:33:00,p.shah,login,10.8.0.22,vpn,laptop,success
+AUTH-00065,2026-11-13 22:01:12,svc_batch,login,10.0.4.21,internal,server,success
+AUTH-00066,2026-11-13 22:03:00,r.iyer,logout,10.8.0.31,vpn,laptop,success
+AUTH-00067,2026-11-13 22:14:05,arjun.rao,login,49.205.18.77,Mysuru IN,laptop,success
+AUTH-00068,2026-11-13 22:29:00,p.shah,logout,10.8.0.22,vpn,laptop,success
+AUTH-00068,2026-11-13 22:29:00,p.shah,logout,10.8.0.22,vpn,laptop,success
+AUTH-00069,2026-11-13 22:51:40,arjun.rao,logout,49.205.18.77,Mysuru IN,laptop,success
+AUTH-00070,2026-11-14T00:02:15,shift.lead,login,10.0.7.80,internal,workstation,success
+AUTH-00070,2026-11-14T00:02:15,shift.lead,login,10.0.7.80,internal,workstation,success
+AUTH-00071,2026-11-14 00:09:44,d.rao,login,10.0.7.81,internal,workstation,success
+AUTH-00072,2026-11-14 00:12:31,p.shah,login,10.8.0.57,vpn,laptop,success
+AUTH-00073,14/11/2026 00:48:02,p.shah,logout,10.8.0.57,vpn,laptop,success
+AUTH-00074,2026-11-14 01:20:04,a.menon,login,185.220.101.47,unknown,unknown,failed
+AUTH-00075,14/11/2026 01:20:42,k.bhat,login,185.220.101.47,unknown,unknown,failed
+AUTH-00076,2026-11-14 01:21:19,s.raman,login,185.220.101.47,unknown,unknown,failed
+AUTH-00077,2026-11-14 01:21:57,j.thomas ,login,185.220.101.47,unknown,unknown,failed
+AUTH-00078,2026-11-14 01:22:30,l.pinto,login,185.220.101.47,unknown,unknown,failed
+AUTH-00078,2026-11-14 01:22:30,l.pinto,login,185.220.101.47,unknown,unknown,failed
+AUTH-00079,2026-11-14 01:23:08,m.dsouza,login,185.220.101.47,unknown,unknown,failed
+AUTH-00080,2026-11-14 01:23:51,arjun.rao,login,185.220.101.47,unknown,unknown,FAILED
+AUTH-00081,2026-11-14 01:24:25,v.nair,login,185.220.101.47,unknown,unknown,failed
+AUTH-00082,2026-11-14 01:25:03,t.george,login,185.220.101.47,unknown,unknown,FAILED
+AUTH-00083,2026-11-14 01:25:33,a.menon,login,185.220.101.47,unknown,unknown,failed
+AUTH-00084,2026-11-14T01:26:13,k.bhat,login,185.220.101.47,,unknown,failed
+AUTH-00085,2026-11-14 01:26:57,s.raman,login,185.220.101.47,,unknown,failed
+AUTH-00086,2026-11-14 01:27:27,j.thomas,login,185.220.101.47,unknown,unknown,failed
+AUTH-00087,2026-11-14 01:28:06,l.pinto,login,185.220.101.47,unknown,unknown,FAILED
+AUTH-00088,2026-11-14 01:28:33,m.dsouza,login,185.220.101.47,unknown,unknown,failed
+AUTH-00089,2026-11-14 01:29:12,arjun.rao,login,185.220.101.47,unknown,unknown,failed
+AUTH-00090,2026-11-14 01:29:49,v.nair,login,185.220.101.47,unknown,unknown,failed
+AUTH-00091,2026-11-14 01:30:34,t.george,login,185.220.101.47,unknown,unknown,failed
+AUTH-00092,2026-11-14 01:31:10,a.menon,login,185.220.101.47,unknown,unknown,failed
+AUTH-00093,2026-11-14 01:31:12,svc_batch,login,10.0.4.21,internal,server,SUCCESS
+AUTH-00094,2026-11-14 01:31:52,k.bhat,login,185.220.101.47,unknown,unknown,failed
+AUTH-00095,2026-11-14 01:32:17,s.raman,login,185.220.101.47,unknown,unknown,failed
+AUTH-00095,2026-11-14 01:32:17,s.raman,login,185.220.101.47,unknown,unknown,failed
+AUTH-00096,2026-11-14 01:32:53,j.thomas,login,185.220.101.47,unknown,unknown,failed
+AUTH-00096,2026-11-14 01:32:53,j.thomas,login,185.220.101.47,unknown,unknown,failed
+AUTH-00097,2026-11-14 01:33:38,l.pinto,login,185.220.101.47,unknown,unknown,failed
+AUTH-00098,2026-11-14 01:34:21,m.dsouza,login,185.220.101.47,unknown,unknown,failed
+AUTH-00099,2026-11-14 01:34:58,arjun.rao,login,185.220.101.47,unknown,unknown,failed
+AUTH-00100,2026-11-14 01:35:36,v.nair,login,185.220.101.47,unknown,unknown,failed
+AUTH-00101,2026-11-14 01:36:11,t.george,login,185.220.101.47,,unknown,failed
+AUTH-00102,2026-11-14 01:40:02,s.okoro_ext,login,10.8.0.14,vpn,laptop,SUCCESS
+AUTH-00103,2026-11-14 01:44:03,arjun.rao,password_reset_email_opened,49.205.18.77,Mysuru IN,phone,success
+AUTH-00104,2026-11-14 01:52:40,arjun.rao,mfa_reset,185.220.101.47,unknown,unknown,approved
+AUTH-00105,2026-11-14 02:02:15,lena.fischer,login,10.0.7.88,internal,workstation,success
+AUTH-00106,2026-11-14 02:09:58,arjun.rao,login,185.220.101.47,unknown,unknown,success
+AUTH-00107,2026-11-14 02:10:41,arjun.rao ,beneficiary_added,185.220.101.47,unknown,unknown,success
+AUTH-00108,2026-11-14 02:14:00,arjun.rao,batch_approved,185.220.101.47,unknown,unknown,success
+AUTH-00109,2026-11-14T02:20:33,lena.fischer,alert_raised,10.0.7.88,internal,workstation,acknowledged
+AUTH-00110,2026-11-14 02:27:09,arjun.rao,logout,185.220.101.47,unknown,unknown,success
+AUTH-00111,2026-11-14 02:31:50,s.okoro_ext,logout,10.8.0.14,vpn,laptop,success

@@ -1,0 +1,257 @@
+log_id,timestamp,controller_id,level,component,message,firmware,actor
+SYS-00001,2026-12-08 16:30:00,JN-30,INFO,detector,cycle ok,4.2.1,system
+SYS-00002,2026-12-08 16:30:55,JN-09,INFO,detector,cycle ok,4.2.1,system
+SYS-00003,2026-12-08 16:31:26,JN-19,INFO,detector,cycle ok,4.2.1,system
+SYS-00004,2026-12-08 16:32:13,JN-21,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00005,2026-12-08 16:32:55,JN-10,INFO,detector,cycle ok,4.2.1,system
+SYS-00006,2026-12-08 16:33:31,JN-03,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00007,2026-12-08 16:34:26,JN-48,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00008,2026-12-08 16:35:26,JN-21,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00009,2026-12-08 16:35:48,JN-46,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00010,2026-12-08 16:36:47,JN-31,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00011,2026-12-08 16:37:39,JN-33,INFO,detector,cycle ok,4.2.1,system
+SYS-00012,2026-12-08 16:38:07,JN-23,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00013,2026-12-08 16:38:40,JN-29,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00014,2026-12-08 16:39:18,JN-15,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00015,2026-12-08 16:40:03,JN-23,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00016,2026-12-08 16:40:54,JN-09,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00017,2026-12-08 16:41:15,JN-08,INFO,detector,cycle ok,4.2.1,system
+SYS-00018,2026-12-08 16:42:04,JN-13,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00019,2026-12-08 16:42:33,JN-21,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00020,2026-12-08 16:42:57,JN-39,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00021,2026-12-08 16:43:47,JN-19,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00022,2026-12-08 16:44:33,JN-28,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00023,2026-12-08 16:45:33,JN-22,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00024,2026-12-08 16:45:53,JN-24,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00025,2026-12-08 16:46:45,JN-44,INFO,detector,cycle ok,4.2.1,system
+SYS-00026,2026-12-08 16:47:20,JN-06,INFO,detector,cycle ok,4.2.1,system
+SYS-00027,2026-12-08 16:47:50,JN-42,INFO,detector,cycle ok,4.2.1,system
+SYS-00028,2026-12-08 16:48:43,JN-35,INFO,detector,cycle ok,4.2.1,system
+SYS-00029,2026-12-08 16:49:43,JN-14,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00030,2026-12-08 16:50:37,JN-02,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00031,2026-12-08 16:50:58,JN-36,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00032,2026-12-08 16:51:44,JN-19,INFO,detector,cycle ok,4.2.1,system
+SYS-00033,2026-12-08 16:52:43,JN-13,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00034,2026-12-08 16:53:23,JN-48,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00035,2026-12-08 16:53:50,JN-32,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00036,2026-12-08 16:54:31,JN-08,INFO,detector,cycle ok,4.2.1,system
+SYS-00037,2026-12-08 16:55:29,JN-13,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00038,2026-12-08 16:56:29,JN-31,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00039,2026-12-08 16:57:21,JN-38,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00040,2026-12-08 16:57:58,JN-20,INFO,detector,cycle ok,4.2.1,system
+SYS-00041,2026-12-08 16:58:41,JN-35,INFO,detector,cycle ok,4.2.1,system
+SYS-00042,2026-12-08 16:59:12,JN-40,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00043,2026-12-08 17:00:09,JN-26,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00044,2026-12-08 17:00:45,JN-46,INFO,detector,cycle ok,4.2.1,system
+SYS-00045,2026-12-08 17:01:38,JN-30,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00046,2026-12-08 17:02:20,JN-35,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00047,2026-12-08 17:03:17,JN-16,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00048,2026-12-08 17:03:57,JN-38,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00049,2026-12-08 17:04:28,JN-38,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00050,2026-12-08 17:05:03,JN-03,INFO,detector,cycle ok,4.2.1,system
+SYS-00051,2026-12-08 17:05:57,JN-02,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00052,2026-12-08 17:06:44,JN-20,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00053,2026-12-08 17:07:40,JN-41,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00054,2026-12-08 17:08:06,JN-02,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00055,2026-12-08 17:08:39,JN-29,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00056,2026-12-08 17:09:11,JN-05,INFO,detector,cycle ok,4.2.1,system
+SYS-00057,2026-12-08 17:09:31,JN-10,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00058,2026-12-08 17:10:16,JN-15,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00059,2026-12-08 17:10:52,JN-48,INFO,detector,cycle ok,4.2.1,system
+SYS-00060,2026-12-08 17:11:36,JN-14,INFO,detector,cycle ok,4.2.1,system
+SYS-00061,2026-12-08 17:12:29,JN-33,INFO,detector,cycle ok,4.2.1,system
+SYS-00062,2026-12-08 17:12:54,JN-48,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00063,2026-12-08 17:13:24,JN-17,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00064,2026-12-08 17:13:53,JN-39,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00065,2026-12-08 17:14:35,JN-27,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00066,2026-12-08 17:15:15,JN-35,INFO,detector,cycle ok,4.2.1,system
+SYS-00067,2026-12-08 17:15:43,JN-18,INFO,detector,cycle ok,4.2.1,system
+SYS-00068,2026-12-08 17:16:22,JN-15,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00069,2026-12-08 17:16:57,JN-09,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00070,2026-12-08 17:17:36,JN-23,INFO,detector,cycle ok,4.2.1,system
+SYS-00071,2026-12-08 17:18:16,JN-25,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00072,2026-12-08 17:19:05,JN-45,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00073,2026-12-08 17:19:32,JN-31,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00074,2026-12-08 17:20:27,JN-35,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00075,2026-12-08 17:21:25,JN-17,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00076,2026-12-08 17:21:54,JN-43,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00077,2026-12-08 17:22:20,JN-42,INFO,detector,cycle ok,4.2.1,system
+SYS-00078,2026-12-08 17:23:05,JN-31,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00079,2026-12-08 17:23:26,JN-18,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00080,2026-12-08 17:24:13,JN-46,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00081,2026-12-08 17:24:49,JN-07,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00082,2026-12-08 17:25:36,JN-09,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00083,2026-12-08 17:25:56,JN-42,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00084,2026-12-08 17:26:20,JN-36,INFO,detector,cycle ok,4.2.1,system
+SYS-00085,2026-12-08 17:26:47,JN-36,INFO,detector,cycle ok,4.2.1,system
+SYS-00086,2026-12-08 17:27:14,JN-35,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00087,2026-12-08 17:28:13,JN-42,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00088,2026-12-08 17:28:43,JN-19,INFO,detector,cycle ok,4.2.1,system
+SYS-00089,2026-12-08 17:29:36,JN-32,INFO,detector,cycle ok,4.2.1,system
+SYS-00090,2026-12-08 17:30:02,JN-09,INFO,detector,cycle ok,4.2.1,system
+SYS-00091,2026-12-08 17:30:48,JN-15,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00092,2026-12-08 17:31:48,JN-30,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00093,2026-12-08 17:32:31,JN-03,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00094,2026-12-08 17:33:26,JN-09,INFO,detector,cycle ok,4.2.1,system
+SYS-00095,2026-12-08 17:34:19,JN-47,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00096,2026-12-08 17:34:48,JN-46,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00097,2026-12-08 17:35:28,JN-10,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00098,2026-12-08 17:36:12,JN-17,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00099,2026-12-08 17:36:41,JN-06,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00100,2026-12-08 17:37:20,JN-28,INFO,detector,cycle ok,4.2.1,system
+SYS-00101,2026-12-08 17:37:57,JN-24,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00102,2026-12-08 17:38:21,JN-16,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00103,2026-12-08 17:38:58,JN-48,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00104,2026-12-08 17:39:56,JN-19,INFO,detector,cycle ok,4.2.1,system
+SYS-00105,2026-12-08 17:40:36,JN-11,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00106,2026-12-08 17:41:27,JN-06,INFO,detector,cycle ok,4.2.1,system
+SYS-00107,2026-12-08 17:42:02,JN-11,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00108,2026-12-08 17:42:47,JN-29,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00109,2026-12-08 17:43:38,JN-24,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00110,2026-12-08 17:44:26,JN-20,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00111,2026-12-08 17:45:21,JN-47,INFO,detector,cycle ok,4.2.1,system
+SYS-00112,2026-12-08 17:45:42,JN-46,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00113,2026-12-08 17:46:29,JN-31,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00114,2026-12-08 17:47:04,JN-45,INFO,scheduler,cycle ok,4.2.1,system
+SYS-00115,2026-12-08 17:47:50,JN-19,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00116,2026-12-08 17:48:23,JN-42,INFO,detector,cycle ok,4.2.1,system
+SYS-00117,2026-12-08 17:49:14,JN-13,INFO,phase-timer,cycle ok,4.2.1,system
+SYS-00118,2026-12-08 17:52:03,JN-01,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00119,2026-12-08 17:52:05,JN-02,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00120,2026-12-08 17:52:07,JN-03,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00121,2026-12-08 17:52:09,JN-04,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00122,2026-12-08 17:52:11,JN-05,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00123,2026-12-08 17:52:13,JN-06,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00124,2026-12-08 17:52:15,JN-07,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00125,2026-12-08 17:52:17,JN-08,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00126,2026-12-08 17:52:19,JN-09,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00127,2026-12-08 17:52:21,JN-10,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00128,2026-12-08 17:52:23,JN-11,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00129,2026-12-08 17:52:25,JN-12,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00130,2026-12-08 17:52:27,JN-13,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00131,2026-12-08 17:52:29,JN-14,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00132,2026-12-08 17:52:31,JN-15,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00133,2026-12-08 17:52:33,JN-16,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00134,2026-12-08 17:52:35,JN-17,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00135,2026-12-08 17:52:37,JN-18,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00136,2026-12-08 17:52:39,JN-19,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00137,2026-12-08 17:52:41,JN-20,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00138,2026-12-08 17:52:43,JN-21,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00139,2026-12-08 17:52:45,JN-22,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00140,2026-12-08 17:52:47,JN-23,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00141,2026-12-08 17:52:49,JN-24,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00142,2026-12-08 17:52:51,JN-25,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00143,2026-12-08 17:52:53,JN-26,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00144,2026-12-08 17:52:55,JN-27,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00145,2026-12-08 17:52:57,JN-28,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00146,2026-12-08 17:52:59,JN-29,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00147,2026-12-08 17:53:01,JN-30,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00148,2026-12-08 17:53:03,JN-31,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00149,2026-12-08 17:53:05,JN-32,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00150,2026-12-08 17:53:07,JN-33,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00151,2026-12-08 17:53:09,JN-34,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00152,2026-12-08 17:53:11,JN-35,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00153,2026-12-08 17:53:13,JN-36,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00154,2026-12-08 17:53:15,JN-37,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00155,2026-12-08 17:53:17,JN-38,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00156,2026-12-08 17:53:19,JN-39,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00157,2026-12-08 17:53:21,JN-40,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00158,2026-12-08 17:53:23,JN-41,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00159,2026-12-08 17:53:25,JN-42,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00160,2026-12-08 17:53:27,JN-43,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00161,2026-12-08 17:53:29,JN-44,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00162,2026-12-08 17:53:31,JN-45,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00163,2026-12-08 17:53:33,JN-46,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00164,2026-12-08 17:53:35,JN-47,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00165,2026-12-08 17:53:37,JN-48,NOTICE,updater,firmware update applied,4.2.1-k,svc_tomas
+SYS-00166,2026-12-08 17:55:14,JN-14,ERROR,phase-timer,timing table checksum mismatch,4.2.1-k,system
+SYS-00167,2026-12-08 17:58:03,JN-01,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00168,2026-12-08 17:58:10,JN-03,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00169,2026-12-08 17:58:17,JN-04,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00170,2026-12-08 17:58:24,JN-05,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00171,2026-12-08 17:58:31,JN-06,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00172,2026-12-08 17:58:38,JN-07,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00173,2026-12-08 17:58:45,JN-08,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00174,2026-12-08 17:58:52,JN-09,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00175,2026-12-08 17:58:59,JN-10,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00176,2026-12-08 17:59:06,JN-11,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00177,2026-12-08 17:59:13,JN-12,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00178,2026-12-08 17:59:20,JN-13,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00179,2026-12-08 17:59:27,JN-14,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00180,2026-12-08 17:59:34,JN-15,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00181,2026-12-08 17:59:41,JN-16,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00182,2026-12-08 17:59:48,JN-17,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00183,2026-12-08 17:59:55,JN-18,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00184,2026-12-08 18:00:02,JN-19,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00185,2026-12-08 18:00:09,JN-20,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00186,2026-12-08 18:00:16,JN-21,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00187,2026-12-08 18:00:23,JN-22,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00188,2026-12-08 18:00:30,JN-23,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00189,2026-12-08 18:00:37,JN-24,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00190,2026-12-08 18:00:44,JN-25,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00191,2026-12-08 18:00:51,JN-28,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00192,2026-12-08 18:00:58,JN-30,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00193,2026-12-08 18:01:05,JN-31,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00194,2026-12-08 18:01:12,JN-32,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00195,2026-12-08 18:01:19,JN-33,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00196,2026-12-08 18:01:26,JN-35,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00197,2026-12-08 18:01:33,JN-36,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00198,2026-12-08 18:01:40,JN-37,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00199,2026-12-08 18:01:47,JN-39,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00200,2026-12-08 18:01:54,JN-41,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00201,2026-12-08 18:02:01,JN-42,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00202,2026-12-08 18:02:08,JN-43,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00203,2026-12-08 18:02:15,JN-44,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00204,2026-12-08 18:02:22,JN-45,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00205,2026-12-08 18:02:29,JN-46,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00206,2026-12-08 18:02:36,JN-47,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00207,2026-12-08 18:02:43,JN-48,WARN,watchdog,WATCHDOG_RESET,4.2.1-k,system
+SYS-00208,2026-12-08 18:05:00,JN-01,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00209,2026-12-08 18:05:01,JN-02,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00210,2026-12-08 18:05:02,JN-03,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00211,2026-12-08 18:05:03,JN-04,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00212,2026-12-08 18:05:04,JN-05,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00213,2026-12-08 18:05:05,JN-06,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00214,2026-12-08 18:05:06,JN-07,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00215,2026-12-08 18:05:07,JN-08,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00216,2026-12-08 18:05:08,JN-09,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00217,2026-12-08 18:05:09,JN-10,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00218,2026-12-08 18:05:10,JN-11,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00219,2026-12-08 18:05:11,JN-12,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00220,2026-12-08 18:05:12,JN-13,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00221,2026-12-08 18:05:13,JN-14,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00222,2026-12-08 18:05:14,JN-15,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00223,2026-12-08 18:05:15,JN-16,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00224,2026-12-08 18:05:16,JN-17,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00225,2026-12-08 18:05:17,JN-18,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00226,2026-12-08 18:05:18,JN-19,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00227,2026-12-08 18:05:19,JN-20,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00228,2026-12-08 18:05:20,JN-21,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00229,2026-12-08 18:05:21,JN-22,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00230,2026-12-08 18:05:22,JN-23,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00231,2026-12-08 18:05:23,JN-24,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00232,2026-12-08 18:05:24,JN-25,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00233,2026-12-08 18:05:25,JN-26,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00234,2026-12-08 18:05:26,JN-27,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00235,2026-12-08 18:05:27,JN-28,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00236,2026-12-08 18:05:28,JN-29,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00237,2026-12-08 18:05:29,JN-30,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00238,2026-12-08 18:05:30,JN-31,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00239,2026-12-08 18:05:31,JN-32,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00240,2026-12-08 18:05:32,JN-33,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00241,2026-12-08 18:05:33,JN-34,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00242,2026-12-08 18:05:34,JN-35,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00243,2026-12-08 18:05:35,JN-36,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00244,2026-12-08 18:05:36,JN-37,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00245,2026-12-08 18:05:37,JN-38,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00246,2026-12-08 18:05:38,JN-39,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00247,2026-12-08 18:05:39,JN-40,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00248,2026-12-08 18:05:40,JN-41,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00249,2026-12-08 18:05:41,JN-42,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00250,2026-12-08 18:05:42,JN-43,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00251,2026-12-08 18:05:43,JN-44,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00252,2026-12-08 18:05:44,JN-45,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00253,2026-12-08 18:05:45,JN-46,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00254,2026-12-08 18:05:46,JN-47,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00255,2026-12-08 18:05:47,JN-48,CRIT,signal-head,ALL RED latched,4.2.1-k,system
+SYS-00256,2026-12-08 18:06:30,JN-01,CRIT,console,ransom banner displayed,4.2.1-k,system

@@ -1,0 +1,690 @@
+{
+  "schema_version": "1.0",
+  "book_id": "master_handbook",
+  "kind": "master",
+  "case_id": null,
+  "title": "Master Handbook",
+  "subtitle": "Field knowledge for every cybercrime investigation",
+  "description": "The division's core training file: how systems, networks and people fail, how evidence is kept honest, and how an investigator turns records into proof.",
+  "file_code": "LIB-MH-01",
+  "classification": "INTERNAL · ALL AGENTS",
+  "chapters": [
+    {
+      "chapter_id": "mh_cyber_fundamentals",
+      "title": "Cybersecurity Fundamentals",
+      "category": "Foundations",
+      "reading_minutes": 4,
+      "intro": "Every case in this division starts with the same question: what was supposed to be protected, and which protection failed? This chapter gives you the vocabulary to answer it.",
+      "sections": [
+        {"heading": "The CIA triad", "body": "Security protects three properties of information. When you write up a case, name the property that was broken.", "points": [
+          "Confidentiality: only the right people can read it (a leaked customer list breaks it).",
+          "Integrity: it has not been changed without authority (an edited patient record breaks it).",
+          "Availability: it is there when needed (signals frozen by ransomware break it)."
+        ]},
+        {"heading": "Threat, vulnerability, risk", "body": "A threat is someone or something that could cause harm. A vulnerability is the weakness they use. Risk is the chance of harm multiplied by how bad it would be. An attacker with no weakness to use is a threat with little risk; an unpatched system nobody targets is a vulnerability with little risk."},
+        {"heading": "Defence in depth and least privilege", "body": "Good systems never depend on a single control. Passwords are backed by MFA, MFA by monitoring, monitoring by people who escalate alerts. Least privilege means every account gets only the access its job needs, for only as long as it needs it. Most breaches you will investigate are a chain of small failures across several layers, not one dramatic hack."}
+      ],
+      "diagram": {"kind": "layers", "title": "Defence in depth — every layer is a chance to stop or detect the attacker", "steps": [
+        {"label": "People", "detail": "training, escalation of alerts"},
+        {"label": "Identity", "detail": "passwords, MFA, account lifecycle"},
+        {"label": "Network", "detail": "firewalls, VPN, segmentation"},
+        {"label": "Application", "detail": "authorisation checks, safe defaults"},
+        {"label": "Data", "detail": "encryption, backups, audit trails"}
+      ]},
+      "terms": [
+        {"term": "Attack surface", "definition": "Every point where an attacker could try to get in: accounts, exposed services, people, suppliers."},
+        {"term": "Control", "definition": "A safeguard that prevents, detects or limits harm (MFA, a log alert, a backup)."},
+        {"term": "Indicator of compromise (IOC)", "definition": "An observable trace of an attack, such as a malicious IP address, domain or file hash."},
+        {"term": "Insider threat", "definition": "Harm caused by someone with legitimate access: an employee, contractor or supplier."}
+      ],
+      "examples": [
+        {"title": "One alert, three properties", "body": "A payment system that sends money to the wrong place has lost integrity (the instruction was not genuine) even if no data was stolen and the system never went offline."}
+      ],
+      "detective_notes": [
+        "Ask which control should have stopped the attack, then ask why it did not. The answer is usually a process, not a piece of software.",
+        "Suppliers and contractors are part of the attack surface. Their accounts deserve the same scrutiny as staff accounts."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Identify which layers of Halcyon Pay's defences the attacker passed before the settlement batch was approved."},
+        {"case_id": "case_004", "text": "Availability is the property under attack when a whole signal network stops working."}
+      ],
+      "related_chapters": ["mh_auth", "mh_incident_response", "mh_methodology"],
+      "links": {"scenes": ["case_001:breach_alert", "case_004:scene_intro"]},
+      "tags": ["CIA triad", "risk", "defence in depth", "least privilege"]
+    },
+    {
+      "chapter_id": "mh_auth",
+      "title": "Authentication and Authorization",
+      "category": "Identity & Access",
+      "reading_minutes": 5,
+      "intro": "Authentication proves who you are. Authorization decides what you may do. Attackers rarely break either; they borrow an identity that already has the access they want.",
+      "sections": [
+        {"heading": "Authentication factors", "body": "A factor is a type of proof. Multi-factor authentication (MFA) combines at least two different types, so stealing one is not enough.", "points": [
+          "Something you know: a password or PIN.",
+          "Something you have: a phone authenticator, a hardware key, a certificate on a device.",
+          "Something you are: a fingerprint or face."
+        ]},
+        {"heading": "Sessions and tokens", "body": "After a successful login the system issues a session or token so the user does not log in for every click. Whoever holds that token is treated as the user until it expires. That is why stolen tokens and certificates are as valuable as passwords."},
+        {"heading": "Authorization", "body": "Once identified, a user is allowed actions according to roles or permissions (role-based access control). A CFO account that can approve settlement batches is powerful because of its authorization, not its password."},
+        {"heading": "Account lifecycle", "body": "Accounts are created when someone joins, changed when they move, and must be disabled when they leave (joiner–mover–leaver). Service accounts and contractor accounts are the ones most often forgotten, because no manager notices when they keep working."}
+      ],
+      "diagram": {"kind": "flow", "title": "From login to action", "steps": [
+        {"label": "Identify", "detail": "username or certificate"},
+        {"label": "Authenticate", "detail": "password + second factor"},
+        {"label": "Session issued", "detail": "token or tunnel"},
+        {"label": "Authorize", "detail": "role allows the action?"},
+        {"label": "Audit", "detail": "event written to the log"}
+      ]},
+      "terms": [
+        {"term": "MFA reset", "definition": "Replacing or re-enrolling a user's second factor. A legitimate help-desk task, and a favourite step in account takeover."},
+        {"term": "Service account", "definition": "A non-human account used by software, for example to run scheduled jobs or push updates."},
+        {"term": "Deprovisioning", "definition": "Disabling an account and revoking its credentials and certificates when access is no longer needed."},
+        {"term": "Privileged account", "definition": "An account that can make high-impact changes: approve payments, change configurations, push firmware."}
+      ],
+      "examples": [
+        {"title": "Right password, wrong person", "body": "A log shows a successful login with a valid password and a valid second factor. The authentication system worked perfectly; the question is whether the person holding those factors was the account's owner."},
+        {"title": "The forgotten leaver", "body": "A contract ends on the 31st. A ticket is raised to disable the account, but nobody picks it up. Weeks later the account still authenticates, and every log entry looks routine."}
+      ],
+      "detective_notes": [
+        "Separate the account from the person. Logs record accounts; you must prove which human was behind them.",
+        "An MFA change followed quickly by a login from somewhere new deserves a timeline of its own.",
+        "Compare account status with HR or contract records. A login after an end date is a fact, not an opinion."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The settlement gateway log records MFA changes and logins; the staff directory records contract end dates. Read them together."},
+        {"case_id": "case_003", "text": "The audit trail names an account. Establish whether its owner could physically have used it at that moment."},
+        {"case_id": "case_004", "text": "Firmware updates are pushed by an account. Find out whose, and how that account was protected."}
+      ],
+      "related_chapters": ["mh_passwords", "mh_logs", "mh_methodology"],
+      "links": {
+        "evidence": ["ev_001_auth_log", "ev_006_contractor_account"],
+        "findings": ["f_001_mfa", "f_006_lastlogin", "f_006_ticket"],
+        "challenges": ["c001_mfa_gap", "c001_expired_contract", "c004_pusher"],
+        "datasets": ["case_001:auth", "case_001:directory"],
+        "scenes": ["case_001:mfa_trail", "case_001:dormant_account"]
+      },
+      "tags": ["MFA", "authentication", "authorization", "session", "token", "service account", "deprovisioning", "access control"]
+    },
+    {
+      "chapter_id": "mh_passwords",
+      "title": "Password Security and Account Compromise",
+      "category": "Identity & Access",
+      "reading_minutes": 5,
+      "intro": "Most account takeovers do not crack anything. They guess, reuse, trick or replace. Each technique leaves a different shape in the logs.",
+      "sections": [
+        {"heading": "How passwords should be stored", "body": "Systems should store a salted, slow hash of each password, never the password itself. Even then, a weak or reused password can be guessed online through the login page."},
+        {"heading": "Attack patterns and their log signatures", "points": [
+          "Brute force: many passwords against one account. Signature: a burst of failures for a single user, often followed by a lockout.",
+          "Password spraying: one or two common passwords against many accounts, slowly, to stay under lockout limits. Signature: failures for many different users from the same source address.",
+          "Credential stuffing: username/password pairs leaked from other sites. Signature: many accounts, many sources, with a few unexpected successes.",
+          "Phishing and MFA abuse: the victim is tricked into giving a password, an MFA approval or a reset. Signature: a legitimate-looking reset or approval just before a login from a new place."
+        ], "body": "Learn the shape, not just the name."},
+        {"heading": "After the takeover", "body": "Attackers act quickly once inside: they add payees, create forwarding rules, request resets for other accounts, or download data. The time between the compromise and the first harmful action is often measured in minutes."}
+      ],
+      "diagram": {"kind": "compare", "title": "Brute force vs password spraying", "left": {"title": "Brute force", "points": ["one account", "many passwords", "fast", "triggers lockout"]}, "right": {"title": "Password spraying", "points": ["many accounts", "few passwords", "slow and steady", "avoids lockout"]}},
+      "terms": [
+        {"term": "Account takeover (ATO)", "definition": "An attacker gains control of a genuine user's account and acts as that user."},
+        {"term": "Lockout threshold", "definition": "The number of failed attempts after which an account is temporarily blocked."},
+        {"term": "Salted hash", "definition": "A one-way transformation of a password combined with random data so identical passwords do not produce identical stored values."},
+        {"term": "Session hijacking", "definition": "Stealing an active session token so the attacker can skip the login entirely."}
+      ],
+      "examples": [
+        {"title": "Reading a spray", "body": "Thirty failed logins against a dozen different employees, all from one external address within a few minutes, is not twenty-seven forgetful users. Count failures per source address, then count distinct users per address."}
+      ],
+      "detective_notes": [
+        "A spray that fails is still evidence: it tells you which address the attacker used and when they started.",
+        "Never stop at the first successful login. Ask what the account did in the next thirty minutes."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The authentication gateway export holds failed and successful logins for the whole night. Group the failures by source IP before drawing conclusions."}
+      ],
+      "related_chapters": ["mh_auth", "mh_ip_traffic", "mh_social_engineering"],
+      "links": {
+        "evidence": ["ev_001_auth_log"],
+        "findings": ["f_001_exit"],
+        "challenges": ["c001_exit_ip"],
+        "datasets": ["case_001:auth"],
+        "scenes": ["case_001:server_logs"]
+      },
+      "tags": ["password spraying", "brute force", "credential stuffing", "account takeover", "lockout", "failed login"]
+    },
+    {
+      "chapter_id": "mh_networks",
+      "title": "Network Fundamentals",
+      "category": "Networks",
+      "reading_minutes": 5,
+      "intro": "Every login, transfer and firmware push travels across a network. Knowing how traffic moves tells you where it can be observed — and where it can hide.",
+      "sections": [
+        {"heading": "Clients, servers and ports", "body": "A client opens a connection to a server. The server listens on a port that identifies the service.", "points": [
+          "443 — HTTPS (web applications and most APIs)",
+          "22 — SSH (remote administration)",
+          "53 — DNS (name lookups)",
+          "123 — NTP (time synchronisation)"
+        ]},
+        {"heading": "TCP and UDP", "body": "TCP sets up a connection and guarantees delivery in order; most web and login traffic uses it. UDP sends independent messages without a connection; DNS and NTP commonly use it. Both carry a source address and port and a destination address and port."},
+        {"heading": "VPNs, firewalls and segmentation", "body": "A VPN builds an encrypted tunnel so a remote device behaves as if it were inside the network, usually receiving an internal address from a VPN pool. Firewalls decide which flows are allowed between zones. Segmentation keeps sensitive systems (payment gateways, medical records, industrial controllers) in their own zone so one compromised laptop cannot reach everything."},
+        {"heading": "Where to observe traffic", "body": "Packet captures record full packets at a mirror port; flow records summarise each conversation (who, to whom, which port, how many bytes, how long). Captures show content, flows show patterns over long periods."}
+      ],
+      "diagram": {"kind": "flow", "title": "A remote login through a VPN", "steps": [
+        {"label": "Remote device", "detail": "public IP"},
+        {"label": "VPN gateway", "detail": "authenticates a certificate"},
+        {"label": "Internal address", "detail": "from the VPN pool"},
+        {"label": "Firewall", "detail": "allows the flow?"},
+        {"label": "Target service", "detail": "e.g. a settlement gateway"}
+      ]},
+      "terms": [
+        {"term": "Port", "definition": "A number identifying a service on a host, such as 443 for HTTPS."},
+        {"term": "VPN profile", "definition": "The configuration and credential (often a certificate) used to build a VPN tunnel for a specific user or device."},
+        {"term": "Network segmentation", "definition": "Dividing a network into zones with controlled paths between them."},
+        {"term": "Mirror (SPAN) port", "definition": "A switch port that copies traffic so it can be recorded without disturbing it."}
+      ],
+      "examples": [
+        {"title": "Inside or outside?", "body": "A connection from 172.20.0.14 looks internal, but if 172.20.0.0/24 is the VPN pool, the person behind it may be anywhere in the world. Always check which range an internal address belongs to."}
+      ],
+      "detective_notes": [
+        "A VPN certificate identifies a profile, not a person. Find out who the profile was issued to and whether it was ever revoked.",
+        "Short, small flows just before a big action can be an attacker testing the path."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The perimeter capture and the network flow records show which tunnels reached the settlement gateway and when."},
+        {"case_id": "case_003", "text": "Time-sync traffic (NTP) shows which time source a server actually listened to."}
+      ],
+      "related_chapters": ["mh_ip_traffic", "mh_time", "mh_forensics"],
+      "links": {
+        "evidence": ["ev_005_vpn_capture", "ev_202_ntp_capture"],
+        "findings": ["f_005_staging"],
+        "challenges": ["c001_vpn_profile"],
+        "datasets": ["case_001:netflow"],
+        "scenes": ["case_001:network_analysis", "case_001:vpn_profile"]
+      },
+      "tags": ["TCP", "UDP", "port", "VPN", "firewall", "segmentation", "packet capture", "NTP"]
+    },
+    {
+      "chapter_id": "mh_ip_traffic",
+      "title": "IP Addresses and Network Traffic",
+      "category": "Networks",
+      "reading_minutes": 5,
+      "intro": "An IP address is the closest thing to a return address the internet has. It is useful, frequently misleading, and never by itself the name of a person.",
+      "sections": [
+        {"heading": "Reading an IPv4 address", "body": "An IPv4 address is four numbers from 0 to 255 (for example 203.0.113.25). Ranges are written in CIDR notation: 10.0.0.0/8 means every address starting with 10."},
+        {"heading": "Private and public ranges", "body": "Some ranges are reserved for internal networks and are never routed on the internet.", "points": [
+          "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 — private (RFC 1918)",
+          "127.0.0.0/8 — loopback (the machine itself)",
+          "100.64.0.0/10 — shared carrier address space (many home users behind one address)",
+          "Everything else that is globally routable — public"
+        ]},
+        {"heading": "Anonymising infrastructure", "body": "Commercial VPNs, proxies and anonymity networks such as Tor relay traffic so the destination sees the relay's address instead of the user's. Addresses of such exit points are often published in threat-intelligence lists. A login from one means \"someone chose to hide\", not \"someone in that country\"."},
+        {"heading": "Flow analysis", "body": "Flow records describe each conversation with a 5-tuple (source IP, source port, destination IP, destination port, protocol) plus bytes, packets and duration. Useful questions: which address talked to the sensitive host, how much data left, and did the same address appear in other systems?"}
+      ],
+      "terms": [
+        {"term": "CIDR", "definition": "Notation for an address range: the number after the slash is how many leading bits are fixed."},
+        {"term": "Exit node", "definition": "The last relay of an anonymity network; the destination sees its address instead of the user's."},
+        {"term": "GeoIP", "definition": "A database guess of where an address is located. Approximate, and meaningless for VPNs and proxies."},
+        {"term": "5-tuple", "definition": "Source IP, source port, destination IP, destination port and protocol — the identity of a network flow."}
+      ],
+      "examples": [
+        {"title": "One address, several systems", "body": "If the same public address appears in the failed-login spray, in a network flow to an internal service and in the session that approved a payment, those three events are linked by infrastructure, even if the account names differ."},
+        {"title": "New address ≠ attacker", "body": "A user logging in from an address they have never used is a lead. A staff member on the office VPN for the first time produces exactly the same signal. Check the range before you escalate."}
+      ],
+      "detective_notes": [
+        "Classify every address you meet: private, VPN pool, known partner, or public. Most confusion disappears once each address has a label.",
+        "Correlate addresses across datasets. One address in three different logs is stronger than any single log entry."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Compare source IPs in the gateway log, the network flows and the transfer approvals. The Analysis Lab can classify each address as public or private."},
+        {"case_id": "case_003", "text": "Workstation names play the role of addresses inside the hospital: they tell you where an action was performed from."}
+      ],
+      "related_chapters": ["mh_networks", "mh_passwords", "mh_data_analysis"],
+      "links": {
+        "evidence": ["ev_001_auth_log", "ev_005_vpn_capture"],
+        "findings": ["f_001_exit", "f_002_origin"],
+        "challenges": ["c001_exit_ip", "c001_new_ip_logins", "c001_common_ip"],
+        "datasets": ["case_001:auth", "case_001:netflow", "case_001:transfers"]
+      },
+      "tags": ["IP address", "IPv4", "private IP", "public IP", "CIDR", "Tor", "exit node", "GeoIP", "netflow"]
+    },
+    {
+      "chapter_id": "mh_logs",
+      "title": "Server Logs and Event Analysis",
+      "category": "Logs & Time",
+      "reading_minutes": 5,
+      "intro": "Logs are the witness statements of machines. They are precise, tireless and literal — and, like any witness, they can be incomplete, duplicated or wrong about the time.",
+      "sections": [
+        {"heading": "Anatomy of a log event", "body": "Almost every useful event answers the same questions.", "points": [
+          "When — a timestamp, and in which clock and time zone",
+          "Who — an account, service or device",
+          "From where — an IP address, workstation or controller ID",
+          "What — the action (login, refund, update, reset)",
+          "Outcome — success, failure, error level"
+        ]},
+        {"heading": "Collection and SIEM", "body": "Organisations forward logs from many systems into a SIEM (security information and event management platform). Collection can duplicate events, mix date formats or change capitalisation between sources. Cleaning the export is part of the analysis, not a chore before it."},
+        {"heading": "Baselines and anomalies", "body": "An event is only suspicious compared with what normally happens: this user's usual hours, this service's usual volume, this controller's usual messages. Build the baseline first, then look for what breaks it."},
+        {"heading": "Severity levels", "body": "System logs label events by severity (for example DEBUG, INFO, NOTICE, WARN, ERROR, CRIT). The first ERROR in a cascade is usually more informative than the hundred that follow it."}
+      ],
+      "diagram": {"kind": "flow", "title": "From raw log to finding", "steps": [
+        {"label": "Collect", "detail": "export with integrity hash"},
+        {"label": "Clean", "detail": "duplicates, formats, casing"},
+        {"label": "Baseline", "detail": "what is normal?"},
+        {"label": "Filter & group", "detail": "by user, IP, time"},
+        {"label": "Correlate", "detail": "with other sources"}
+      ]},
+      "terms": [
+        {"term": "SIEM", "definition": "A platform that collects, normalises and searches logs from many systems."},
+        {"term": "Audit trail", "definition": "A log of who did what to which record, kept for accountability."},
+        {"term": "Normalisation", "definition": "Converting events from different sources into the same field names, formats and time zone."},
+        {"term": "Double ingestion", "definition": "The same event collected twice, producing exact duplicate rows that inflate counts."}
+      ],
+      "examples": [
+        {"title": "Counting honestly", "body": "An export holds 200 rows, 20 of which are exact duplicates from a collector retry. Any count, average or rate computed on the raw export is wrong by 10% or more."},
+        {"title": "First error wins", "body": "When dozens of devices report failures, sort by time and find the first ERROR. Later messages are usually consequences."}
+      ],
+      "detective_notes": [
+        "Always record how many rows you started with and how many survived cleaning. Reviewers will ask.",
+        "A log entry proves that an account did something, from somewhere, at a time according to that system's clock. Each part needs checking."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The authentication gateway export contains duplicates, alternate date formats and inconsistent casing. Clean it before counting anything."},
+        {"case_id": "case_002", "text": "The refund API log records the route and token for every call."},
+        {"case_id": "case_003", "text": "The EHR audit trail records two timestamps for each access."},
+        {"case_id": "case_004", "text": "The controller syslog records severity, component and the acting account."}
+      ],
+      "related_chapters": ["mh_time", "mh_data_analysis", "mh_evidence_integrity"],
+      "links": {
+        "evidence": ["ev_001_auth_log", "ev_101_refund_api_log"],
+        "findings": ["f_001_sessions"],
+        "challenges": ["c001_clean_count", "c004_first_error"],
+        "datasets": ["case_001:auth", "case_002:refunds", "case_003:ehr", "case_004:syslog"],
+        "scenes": ["case_001:server_logs"]
+      },
+      "tags": ["logs", "SIEM", "audit trail", "baseline", "anomaly", "severity", "syslog", "duplicates"]
+    },
+    {
+      "chapter_id": "mh_time",
+      "title": "Timestamps, Time Zones and Clock Offsets",
+      "category": "Logs & Time",
+      "reading_minutes": 5,
+      "intro": "Timelines decide cases. A two-minute error in one clock can turn an alibi into an accusation, or make an effect appear before its cause.",
+      "sections": [
+        {"heading": "Formats and time zones", "body": "The same moment can be written many ways: 2026-11-14 02:09:58, 14/11/2026 02:09:58, 2026-11-14T02:09:58+05:30. India Standard Time is UTC+05:30. Before comparing sources, convert every timestamp to one format and one zone."},
+        {"heading": "Clock drift and synchronisation", "body": "Computer clocks drift. Servers correct themselves with NTP (Network Time Protocol, UDP port 123) by asking a trusted time source. A server that is pointed at the wrong source, or stops syncing, can run seconds or minutes away from real time while every log line looks normal."},
+        {"heading": "Measuring an offset", "body": "If a system records two clocks for the same event — its own and a trusted one — the difference per row is the offset. Take the median of many rows rather than a single value, so a few delayed rows do not distort the result.", "points": [
+          "offset = system time − reference time",
+          "positive offset: the system clock is ahead",
+          "corrected time = system time − offset"
+        ]},
+        {"heading": "Recurring times", "body": "Humans are irregular; schedulers are exact. An action at the same minute on many different days points to an automated job (a cron entry or scheduled task) and to whoever configured it."}
+      ],
+      "diagram": {"kind": "flow", "title": "Correcting a timeline", "steps": [
+        {"label": "Parse", "detail": "every format → one"},
+        {"label": "Normalise zone", "detail": "e.g. all IST"},
+        {"label": "Measure offset", "detail": "median of differences"},
+        {"label": "Correct", "detail": "system time − offset"},
+        {"label": "Merge", "detail": "one ordered timeline"}
+      ]},
+      "terms": [
+        {"term": "NTP", "definition": "Network Time Protocol: how computers synchronise their clocks with a time source."},
+        {"term": "Clock skew / offset", "definition": "The difference between a system's clock and true time at a given moment."},
+        {"term": "ISO 8601", "definition": "The international date-time format YYYY-MM-DDTHH:MM:SS with an optional zone offset."},
+        {"term": "Scheduled job", "definition": "A task run automatically at set times by a scheduler such as cron."}
+      ],
+      "examples": [
+        {"title": "The alibi that moves", "body": "A record is edited at 22:15:30 according to a server whose clock is 90 seconds fast. The real time was 22:14:00. If a witness's schedule is precise to the minute, that difference matters."},
+        {"title": "Minutes between two events", "body": "A password reset at 03:10:05 and a login at 03:24:40 are 14 minutes 35 seconds apart. Say which clock both come from before you compare them with a third system."}
+      ],
+      "detective_notes": [
+        "Write the time zone and the source clock next to every time you quote.",
+        "When several sources disagree, look for a constant offset before you suspect tampering."
+      ],
+      "applications": [
+        {"case_id": "case_003", "text": "The EHR log keeps a server time and an NTP time for each access. The difference between them is measurable."},
+        {"case_id": "case_001", "text": "Measure the gap between the MFA reset and the takeover login in the gateway log."}
+      ],
+      "related_chapters": ["mh_logs", "mh_networks", "mh_methodology"],
+      "links": {
+        "evidence": ["ev_201_scheduler_table", "ev_202_ntp_capture"],
+        "challenges": ["c003_clock_offset", "c003_recurring_minute", "c001_mfa_gap"],
+        "datasets": ["case_003:ehr"],
+        "scenes": ["case_003:scene_intro"]
+      },
+      "tags": ["timestamp", "time zone", "IST", "UTC", "NTP", "clock skew", "offset", "cron", "timeline"]
+    },
+    {
+      "chapter_id": "mh_forensics",
+      "title": "Digital Forensics",
+      "category": "Digital Forensics",
+      "reading_minutes": 4,
+      "intro": "Digital forensics is the disciplined recovery and interpretation of digital traces, done in a way that another expert could repeat and reach the same answer.",
+      "sections": [
+        {"heading": "The forensic process", "points": [
+          "Identification — what data exists and where",
+          "Preservation — stop it changing",
+          "Collection — make verified copies",
+          "Examination — extract the relevant artefacts",
+          "Analysis — interpret them and test hypotheses",
+          "Reporting — explain findings so others can check them"
+        ], "body": "Each step is documented."},
+        {"heading": "Order of volatility", "body": "Collect the most fragile data first: memory and live network connections disappear when a device is switched off; disk and flash storage survive longer; backups and archived logs last longest."},
+        {"heading": "Images and artefacts", "body": "A forensic image is a bit-for-bit copy of a disk or flash chip. Investigators examine the image, never the original. Artefacts are the traces inside: configuration files, firmware versions, account records, timestamps in file metadata."}
+      ],
+      "terms": [
+        {"term": "Forensic image", "definition": "An exact, verified copy of a storage device, including deleted and unallocated space."},
+        {"term": "Artefact", "definition": "A trace left by system or user activity that can be examined."},
+        {"term": "Volatile data", "definition": "Data lost when power is removed, such as RAM contents."},
+        {"term": "Metadata", "definition": "Data about data: owner, created and modified times, size, version."}
+      ],
+      "examples": [
+        {"title": "Seized controller", "body": "A seized device is imaged before anyone powers it up for testing. Analysis of the image can show which firmware it runs and how that firmware got there, without changing the evidence."}
+      ],
+      "detective_notes": [
+        "If you cannot explain how a copy was made, the court will not care what it contains.",
+        "Rebooting a compromised system can destroy the very evidence you need. Capture first."
+      ],
+      "applications": [
+        {"case_id": "case_004", "text": "The firmware image from a seized signal controller is examined as a copy."},
+        {"case_id": "case_001", "text": "The VPN capture and the preserved mailbox copy are forensic collections with integrity hashes."}
+      ],
+      "related_chapters": ["mh_evidence_integrity", "mh_incident_response", "mh_methodology"],
+      "links": {
+        "evidence": ["ev_302_firmware_image", "ev_005_vpn_capture"],
+        "scenes": ["case_004:scene_ciso"]
+      },
+      "tags": ["forensics", "forensic image", "artefact", "volatility", "metadata", "firmware"]
+    },
+    {
+      "chapter_id": "mh_evidence_integrity",
+      "title": "Evidence Preservation and Integrity",
+      "category": "Digital Forensics",
+      "reading_minutes": 4,
+      "intro": "Digital evidence can be copied perfectly and changed invisibly. Integrity controls are how you prove it was not.",
+      "sections": [
+        {"heading": "Hashing", "body": "A cryptographic hash such as SHA-256 turns any file into a fixed-length fingerprint. Change one bit and the hash changes completely. Hash evidence when it is collected and again before analysis; matching hashes show the copy is unchanged."},
+        {"heading": "Chain of custody", "body": "A written record of who collected each item, when, how, where it was stored and every hand it passed through. Gaps in the chain give the defence room to argue tampering."},
+        {"heading": "Working safely", "points": [
+          "Work on verified copies, never on originals.",
+          "Use write-blocking when reading original media.",
+          "Record tools and versions used.",
+          "Keep notes of every step, including dead ends."
+        ], "body": "Habits that keep evidence admissible."}
+      ],
+      "diagram": {"kind": "flow", "title": "Chain of custody", "steps": [
+        {"label": "Collect", "detail": "who, when, source"},
+        {"label": "Hash", "detail": "SHA-256 at collection"},
+        {"label": "Store", "detail": "sealed, logged"},
+        {"label": "Copy", "detail": "verify hash matches"},
+        {"label": "Analyse", "detail": "on the copy only"}
+      ]},
+      "terms": [
+        {"term": "SHA-256", "definition": "A cryptographic hash function producing a 256-bit fingerprint, shown as 64 hexadecimal characters."},
+        {"term": "Chain of custody", "definition": "The documented history of an item of evidence from collection to court."},
+        {"term": "Write blocker", "definition": "Hardware or software that lets you read a device without being able to change it."},
+        {"term": "Admissibility", "definition": "Whether evidence may be used in legal proceedings, which depends partly on how it was handled."}
+      ],
+      "examples": [
+        {"title": "The integrity line in the Vault", "body": "Every item in the Evidence Vault shows a SHA-256 integrity hash and the time it was collected. That is the start of its chain of custody."}
+      ],
+      "detective_notes": [
+        "Preserve first, analyse second. A rushed examination can cost you the whole case.",
+        "Logs that an attacker could have edited need corroboration from a source they could not reach."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The phishing email was preserved as a copy from the mailbox before anyone replied or clicked."},
+        {"case_id": "case_003", "text": "When an audit trail itself is in doubt, compare it with independent sources such as schedules and mail logs."}
+      ],
+      "related_chapters": ["mh_forensics", "mh_methodology"],
+      "links": {"evidence": ["ev_002_phish_email", "ev_003_chat_export", "ev_302_firmware_image"]},
+      "tags": ["hash", "SHA-256", "chain of custody", "integrity", "preservation", "write blocker"]
+    },
+    {
+      "chapter_id": "mh_social_engineering",
+      "title": "Social Engineering",
+      "category": "Social Engineering",
+      "reading_minutes": 5,
+      "intro": "The cheapest way into a system is to ask someone to open the door. Social engineering exploits trust, urgency and routine.",
+      "sections": [
+        {"heading": "Common techniques", "points": [
+          "Phishing — mass messages that imitate a trusted sender.",
+          "Spear phishing — a message crafted for one person, using their role and context.",
+          "Pretexting — an invented scenario (\"IT security check\") that makes a request seem normal.",
+          "Look-alike domains — halcyonpay-secure.co instead of halcyonpay.com."
+        ], "body": "Different packaging, same goal: a credential, an approval or a payment."},
+        {"heading": "Reading an email like an investigator", "body": "The visible From name is decoration. Check the actual sender address and domain, the Reply-To header (where answers really go), the Received headers (which servers handled the message) and authentication results such as SPF, DKIM and DMARC."},
+        {"heading": "Pressure signals", "body": "Urgency (\"verify within 30 minutes\"), authority (\"from IT security\"), and fear (\"your key will be disabled\") are designed to stop the reader thinking. In the message itself they are evidence of intent."}
+      ],
+      "diagram": {"kind": "compare", "title": "What the victim sees vs what the headers say", "left": {"title": "Displayed", "points": ["Halcyon IT Security", "Urgent: verify your key", "Professional layout"]}, "right": {"title": "Headers", "points": ["sender domain differs", "Reply-To goes elsewhere", "sent via an unexpected server"]}},
+      "terms": [
+        {"term": "Reply-To header", "definition": "An email header telling mail clients where to send replies; it can differ from the sender."},
+        {"term": "SPF / DKIM / DMARC", "definition": "Email authentication checks that show whether a message really came from servers allowed to send for a domain."},
+        {"term": "Domain registrant", "definition": "The person or organisation recorded as registering a domain name."},
+        {"term": "Pretext", "definition": "The invented story used to make a social-engineering request believable."}
+      ],
+      "examples": [
+        {"title": "Character by character", "body": "Compare the sender domain with the real one letter by letter. Extra words (\"-secure\", \"-support\") and different endings (.co instead of .com) are the classic giveaways."}
+      ],
+      "detective_notes": [
+        "A phishing email links three things: the message, the infrastructure that sent it, and whoever registered that infrastructure. Trace all three.",
+        "Victims of social engineering are usually not accomplices. Treat them as witnesses until evidence says otherwise."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The preserved \"Urgent: Verify Your Security Key\" email can be examined for its domain, Reply-To, registrant and sending server."}
+      ],
+      "related_chapters": ["mh_passwords", "mh_methodology", "mh_ip_traffic"],
+      "links": {
+        "evidence": ["ev_002_phish_email"],
+        "findings": ["f_002_domain", "f_002_replyto", "f_002_registrant", "f_002_origin"],
+        "scenes": ["case_001:mfa_trail"]
+      },
+      "tags": ["phishing", "spear phishing", "pretexting", "look-alike domain", "email headers", "Reply-To", "SPF", "DKIM", "DMARC"]
+    },
+    {
+      "chapter_id": "mh_financial_crime",
+      "title": "Financial Cybercrime Fundamentals",
+      "category": "Financial Crime",
+      "reading_minutes": 5,
+      "intro": "Money moves fast, but it leaves the cleanest records of any crime. Follow where it went, how it was authorised and how it is meant to leave.",
+      "sections": [
+        {"heading": "Common schemes", "points": [
+          "Account takeover payments — a genuine account approves fraudulent transfers.",
+          "Business email compromise — a forged instruction to pay a new account.",
+          "Refund and API abuse — money sent back for purchases that never happened.",
+          "Mule accounts — bank accounts that receive and quickly move stolen funds."
+        ], "body": "The record that matters is the authorisation."},
+        {"heading": "Red flags in transfer data", "points": [
+          "Beneficiaries added minutes before they are paid.",
+          "Many payments to one receiving bank branch.",
+          "Amounts kept just under an approval or reporting limit (structuring).",
+          "Activity outside business hours from an unusual session.",
+          "A scheduled cash-out soon after the money lands."
+        ], "body": "No single flag proves fraud; several together tell a story."},
+        {"heading": "Indian banking identifiers", "body": "An IFSC (Indian Financial System Code) has 11 characters: four letters for the bank, a zero, and six characters for the branch. Grouping transfers by IFSC shows where the money concentrated."},
+        {"heading": "Speed matters", "body": "Investigators race the cash-out. Freezing receiving accounts before withdrawals can recover funds; watching them can reveal the network behind the mules. Which one to choose is a judgement call."}
+      ],
+      "diagram": {"kind": "flow", "title": "Life of a fraudulent payment", "steps": [
+        {"label": "Access", "detail": "compromised session"},
+        {"label": "Add payees", "detail": "new beneficiaries"},
+        {"label": "Approve batch", "detail": "authorised account"},
+        {"label": "Land in mules", "detail": "few branches"},
+        {"label": "Cash-out", "detail": "ATM or onward transfer"}
+      ]},
+      "terms": [
+        {"term": "Beneficiary", "definition": "The account registered to receive a payment."},
+        {"term": "Money mule", "definition": "A person or account used to receive and move criminal proceeds."},
+        {"term": "Structuring", "definition": "Splitting money into amounts just below a threshold to avoid scrutiny."},
+        {"term": "Settlement batch", "definition": "A group of payments processed together, usually approved as one instruction."},
+        {"term": "Reconciliation", "definition": "Matching two records of the same money (e.g. refunds against sales) to find differences."}
+      ],
+      "examples": [
+        {"title": "Reading a batch", "body": "Dozens of payments, each just under the same limit, to payees registered minutes earlier and all banking at the same branch, form a pattern no routine payroll produces."}
+      ],
+      "detective_notes": [
+        "Count transfers on cleaned data: exported ledgers often repeat rows, and a duplicate payment is not a second theft.",
+        "Ask who approved, from which session, and how quickly after the payee was added."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The settlement ledger holds a week of transfers with beneficiary registration times and approving sessions."},
+        {"case_id": "case_002", "text": "Reconcile refunds against orders and merchant sales."}
+      ],
+      "related_chapters": ["mh_data_analysis", "mh_auth", "mh_incident_response"],
+      "links": {
+        "evidence": ["ev_004_transfer_batch", "ev_101_refund_api_log", "ev_102_merchant_statement"],
+        "findings": ["f_004_branch", "f_004_session", "f_004_cashout", "f_101_debug"],
+        "challenges": ["c001_branch", "c001_fresh_beneficiaries", "c002_debug_total"],
+        "datasets": ["case_001:transfers", "case_002:refunds"],
+        "scenes": ["case_001:ledger_trace"]
+      },
+      "tags": ["fraud", "mule account", "beneficiary", "IFSC", "structuring", "refund fraud", "settlement", "reconciliation"]
+    },
+    {
+      "chapter_id": "mh_data_analysis",
+      "title": "Data Analysis for Investigators",
+      "category": "Data Analysis",
+      "reading_minutes": 6,
+      "intro": "Datasets do not hand over conclusions. You earn them by cleaning, counting, comparing and checking — and by being able to show your working.",
+      "sections": [
+        {"heading": "Clean before you count", "points": [
+          "Remove exact duplicates (collector retries, double exports).",
+          "Trim whitespace and standardise case (\"ARJUN.RAO \" and \"arjun.rao\" are one user).",
+          "Parse every date format into one.",
+          "Decide what missing values mean and label them explicitly."
+        ], "body": "Every later number depends on it."},
+        {"heading": "Describe the data", "body": "Count, sum, minimum and maximum, mean and median, spread. When a few extreme values exist, the median and the interquartile range (IQR) describe the typical case better than the mean."},
+        {"heading": "Find the unusual", "body": "Outliers can be flagged with a robust z-score built from the median and the median absolute deviation (MAD), which extreme values cannot drag around. Frequency tables show which values dominate; hourly counts show when activity happens."},
+        {"heading": "Connect datasets", "body": "Joins bring facts together: a login log joined to a staff directory shows logins after a contract ended; addresses intersected across three logs show shared infrastructure. Correlation between two numbers shows they move together, never that one causes the other."}
+      ],
+      "diagram": {"kind": "flow", "title": "Analysis workflow in the Lab", "steps": [
+        {"label": "Preview", "detail": "what columns exist?"},
+        {"label": "Clean", "detail": "duplicates, formats"},
+        {"label": "Profile", "detail": "missing, unique"},
+        {"label": "Statistics", "detail": "distribution, frequency"},
+        {"label": "Patterns", "detail": "detectors, timeline"}
+      ]},
+      "terms": [
+        {"term": "Median", "definition": "The middle value when data is sorted; unaffected by a few extreme values."},
+        {"term": "IQR", "definition": "Interquartile range: the spread of the middle half of the data (Q3 − Q1)."},
+        {"term": "Robust z-score", "definition": "0.6745 × (value − median) ÷ MAD. Values above about 3.5 are unusual."},
+        {"term": "Join", "definition": "Combining two tables on a shared key, such as an account name."},
+        {"term": "Correlation", "definition": "A number from −1 to 1 describing how two measures move together."}
+      ],
+      "examples": [
+        {"title": "Raw vs clean", "body": "A ledger export lists 52 rows for one batch. Four are exact duplicates; the batch really has 48 transfers. Reporting 52 would overstate the fraud."},
+        {"title": "Median beats mean", "body": "Daily refunds of about ₹50,000 with one ₹13,00,000 day have a mean that describes no real day. The median still describes a normal day."}
+      ],
+      "detective_notes": [
+        "State the filters you used with every number you report.",
+        "If an answer surprises you, re-run it on the raw data and compare. Most surprises are cleaning mistakes."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Every Analysis Lab answer in this case is computed on cleaned data."},
+        {"case_id": "case_002", "text": "Refund totals must be computed after removing duplicate rows."},
+        {"case_id": "case_004", "text": "Counting watchdog resets after the update shows the scale of the failure."}
+      ],
+      "related_chapters": ["mh_logs", "mh_financial_crime", "mh_methodology"],
+      "links": {
+        "challenges": ["c001_clean_count", "c001_new_ip_logins", "c001_fresh_beneficiaries", "c002_debug_total", "c004_watchdog"],
+        "datasets": ["case_001:auth", "case_001:transfers", "case_002:refunds", "case_004:syslog"]
+      },
+      "tags": ["data cleaning", "duplicates", "median", "IQR", "outlier", "MAD", "robust z-score", "join", "correlation", "pandas"]
+    },
+    {
+      "chapter_id": "mh_incident_response",
+      "title": "Incident Response",
+      "category": "Response & Method",
+      "reading_minutes": 5,
+      "intro": "An incident is a race between the attacker's next step and your ability to see it, stop it and recover. A plan made before the crisis is worth more than talent during it.",
+      "sections": [
+        {"heading": "The response lifecycle", "body": "Widely used frameworks such as NIST's describe four phases.", "points": [
+          "Preparation — plans, contacts, logging and backups in place before anything happens.",
+          "Detection and analysis — confirm the incident, scope it, collect evidence.",
+          "Containment, eradication and recovery — stop the spread, remove the attacker's access, restore safely.",
+          "Post-incident activity — lessons learned, fixes, reporting."
+        ]},
+        {"heading": "Containment choices", "body": "Containment trades evidence and intelligence against damage. Disabling an account stops the attacker but warns them; watching it may reveal more but risks further loss. Record who decided, when, and why."},
+        {"heading": "Ransomware", "body": "Isolate affected systems, preserve evidence before rebuilding, restore from known-good backups or images, and involve leadership and law enforcement. Paying does not guarantee recovery and funds further attacks; official guidance generally advises against it."},
+        {"heading": "Escalation", "body": "Many incidents are noticed early by someone who is not believed. A clear escalation path turns a junior analyst's \"this looks odd\" into a response."}
+      ],
+      "diagram": {"kind": "flow", "title": "Incident response lifecycle", "steps": [
+        {"label": "Prepare", "detail": "plans, logs, backups"},
+        {"label": "Detect & analyse", "detail": "confirm and scope"},
+        {"label": "Contain", "detail": "limit the damage"},
+        {"label": "Eradicate & recover", "detail": "remove access, restore"},
+        {"label": "Learn", "detail": "fix the root cause"}
+      ]},
+      "terms": [
+        {"term": "Containment", "definition": "Actions that stop an incident spreading or causing more harm."},
+        {"term": "Eradication", "definition": "Removing the attacker's access and tools: accounts, credentials, malicious firmware."},
+        {"term": "Root cause", "definition": "The underlying failure that made the incident possible."},
+        {"term": "Known-good image", "definition": "A verified copy of software or firmware that can be restored with confidence."}
+      ],
+      "examples": [
+        {"title": "The ignored alert", "body": "An analyst raises an alert at 02:20 that is acknowledged and never escalated. In the post-incident review the question is not who was wrong but why the process let it stop there."}
+      ],
+      "detective_notes": [
+        "Preserve evidence before recovery wipes it.",
+        "Deadlines (a ledger closing, a ransom doubling) are part of the case. Plan your investigation around them."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Decide how to deal with the stolen funds before the ledger closes at dawn."},
+        {"case_id": "case_004", "text": "Restore signal control without paying the ransom."}
+      ],
+      "related_chapters": ["mh_forensics", "mh_cyber_fundamentals", "mh_methodology"],
+      "links": {
+        "evidence": ["ev_301_ransom_note", "ev_003_chat_export"],
+        "findings": ["f_003_ack"],
+        "scenes": ["case_001:breach_alert", "case_001:war_room", "case_004:scene_intro"]
+      },
+      "tags": ["incident response", "NIST", "containment", "eradication", "recovery", "ransomware", "escalation"]
+    },
+    {
+      "chapter_id": "mh_methodology",
+      "title": "Investigation Methodology",
+      "category": "Response & Method",
+      "reading_minutes": 5,
+      "intro": "Tools find facts. Method turns facts into a conclusion that survives challenge. The goal is not a suspect; it is the truth you can prove.",
+      "sections": [
+        {"heading": "Hypotheses, not hunches", "body": "Write down what you think happened as a hypothesis, list what evidence would support it and what would disprove it, then go looking for both. Keep at least one alternative explanation alive until the evidence kills it."},
+        {"heading": "Evidence and inference", "body": "Separate what a record shows (\"account X logged in from address Y at 02:09\") from what you infer (\"the CFO did not make this login\"). Each inference needs its own support."},
+        {"heading": "Corroboration and contradiction", "points": [
+          "Corroboration: independent sources agree (a log, a capture and a ledger point to the same session).",
+          "Contradiction: a statement conflicts with a record. Note it, then test it — people misremember as well as lie.",
+          "Single points of failure: a conclusion resting on one record is fragile."
+        ], "body": "Strong cases rest on several independent sources."},
+        {"heading": "Common traps", "points": [
+          "Confirmation bias — only looking for evidence that fits your favourite suspect.",
+          "Anchoring on the first name in the log.",
+          "Treating the account owner as the actor.",
+          "Accusing before the evidence is complete."
+        ], "body": "Experienced investigators fall into them too."}
+      ],
+      "diagram": {"kind": "flow", "title": "From question to proof", "steps": [
+        {"label": "Question", "detail": "what happened?"},
+        {"label": "Hypotheses", "detail": "at least two"},
+        {"label": "Evidence", "detail": "collect & examine"},
+        {"label": "Test", "detail": "support or refute"},
+        {"label": "Conclusion", "detail": "with corroboration"}
+      ]},
+      "terms": [
+        {"term": "Corroboration", "definition": "Independent evidence that supports the same fact."},
+        {"term": "Inference", "definition": "A conclusion drawn from evidence, as opposed to the evidence itself."},
+        {"term": "Confirmation bias", "definition": "The tendency to favour information that confirms what you already believe."},
+        {"term": "Means, motive, opportunity", "definition": "The classic test of whether a person could and would have committed an act."}
+      ],
+      "examples": [
+        {"title": "The obvious name", "body": "An audit log names an account holder for every change. A schedule shows that person elsewhere each time. The log is accurate about the account and silent about the person — a reason to look harder, not to accuse."}
+      ],
+      "detective_notes": [
+        "Before naming anyone, list the evidence for and against them on one page.",
+        "Talk to witnesses early and treat their statements as evidence that can be tested, not as conclusions."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Several people were active on the night of the breach. Build the case for and against each before you name the breach."},
+        {"case_id": "case_003", "text": "The audit trail names one person while witnesses place her elsewhere. Resolve the contradiction with evidence."}
+      ],
+      "related_chapters": ["mh_evidence_integrity", "mh_time", "mh_data_analysis"],
+      "links": {
+        "evidence": ["ev_003_chat_export"],
+        "findings": ["f_001_sessions", "f_003_okoro"],
+        "scenes": ["case_001:accusation", "case_001:interview_lena", "case_003:scene_doctor"]
+      },
+      "tags": ["methodology", "hypothesis", "corroboration", "contradiction", "confirmation bias", "inference", "witness"]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "book_id": "case004_book",
+  "kind": "case",
+  "case_id": "case_004",
+  "title": "Case Book 004 — The Broken System",
+  "subtitle": "Hyderabad traffic grid · ransomware on signal controllers · 8 December",
+  "description": "Working notes for OPERATION GRIDLOCK: reading controller syslog, understanding how firmware reaches a signal controller, and recognising a failure cascade.",
+  "file_code": "LIB-CB-004",
+  "classification": "CASE FILE · OPERATION GRIDLOCK",
+  "chapters": [
+    {
+      "chapter_id": "cb004_syslog",
+      "title": "Reading Controller Syslog",
+      "category": "Systems & Infrastructure",
+      "reading_minutes": 4,
+      "intro": "At rush hour every traffic signal in Hyderabad froze on red. The 48 junction controllers kept sending syslog to the command centre until the end. That log is your flight recorder.",
+      "sections": [
+        {"heading": "Fields in the controller syslog", "points": [
+          "log_id, timestamp",
+          "controller_id — the junction (JN-01, JN-14…)",
+          "level — INFO, NOTICE, WARN, ERROR, CRIT",
+          "component — which part of the controller reported (updater, watchdog, phase timer…)",
+          "message, firmware version",
+          "actor — the account behind an action, when there is one"
+        ], "body": "The dataset covers 16:30 to 18:10 on 8 December."},
+        {"heading": "Reading a cascade", "points": [
+          "Find the last normal period and what changed right after it.",
+          "Sort by time and find the first ERROR — later errors are usually consequences.",
+          "Watch the firmware column: a version change is a configuration event."
+        ], "body": "Use the Timeline tab, which shows NOTICE, ERROR and CRIT events for 17:45–18:10."}
+      ],
+      "terms": [
+        {"term": "Syslog", "definition": "A standard way for devices to send log messages to a central collector."},
+        {"term": "Signal controller", "definition": "The computer at a junction that runs the signal phases."},
+        {"term": "Phase timer", "definition": "The table that decides how long each signal phase lasts."}
+      ],
+      "examples": [
+        {"title": "One cause, many symptoms", "body": "Forty devices reporting the same error at once usually share one cause that reached all of them, such as a configuration or software change."}
+      ],
+      "detective_notes": [
+        "The ransom note arrived after the failure. Establish what happened to the controllers first."
+      ],
+      "applications": [
+        {"case_id": "case_004", "text": "Solve 'First fault' in the Analysis Lab."}
+      ],
+      "related_chapters": ["mh_logs", "cb004_firmware", "cb004_recovery"],
+      "links": {
+        "evidence": ["ev_301_ransom_note"],
+        "challenges": ["c004_first_error"],
+        "datasets": ["case_004:syslog"],
+        "scenes": ["case_004:scene_intro"]
+      },
+      "tags": ["syslog", "controller", "severity", "cascade", "traffic signals"]
+    },
+    {
+      "chapter_id": "cb004_firmware",
+      "title": "Firmware Updates and Vendor Maintenance Accounts",
+      "category": "Systems & Infrastructure",
+      "reading_minutes": 4,
+      "intro": "The vendor says the controllers cannot be reprogrammed remotely. Firmware updates, however, are a form of remote reprogramming — and they are pushed by accounts.",
+      "sections": [
+        {"heading": "How firmware reaches a controller", "points": [
+          "An account with update rights connects to the controllers.",
+          "The updater component receives the new image and writes it to flash.",
+          "The controller verifies the image (a checksum or signature) and restarts into it."
+        ], "body": "Every step can leave a syslog line."},
+        {"heading": "Weak points", "points": [
+          "Vendor remote-maintenance accounts kept for convenience.",
+          "Default or never-changed passwords.",
+          "Updates accepted without a cryptographic signature check.",
+          "No separation between the corporate network and the control network."
+        ], "body": "Industrial systems are often installed once and rarely revisited."},
+        {"heading": "Examining the seized controller", "body": "The firmware image from Junction 14 is a forensic copy of the controller's flash storage. Its contents and metadata show which firmware was installed and how."}
+      ],
+      "diagram": {"kind": "flow", "title": "Firmware update path", "steps": [
+        {"label": "Account", "detail": "maintenance login"},
+        {"label": "Push", "detail": "updater receives image"},
+        {"label": "Verify", "detail": "checksum / signature"},
+        {"label": "Restart", "detail": "new version runs"}
+      ]},
+      "terms": [
+        {"term": "Firmware", "definition": "Software stored on a device's flash memory that controls its hardware."},
+        {"term": "Code signing", "definition": "A cryptographic signature proving firmware came from the vendor unchanged."},
+        {"term": "Default credentials", "definition": "Usernames and passwords shipped with a product, often publicly known."}
+      ],
+      "examples": [
+        {"title": "Who pushed it?", "body": "Filter the syslog to the updater component. The actor column shows which account delivered the update and when."}
+      ],
+      "detective_notes": [
+        "An account name tells you whose credentials were used, not who typed them. Ask who else knew the password."
+      ],
+      "applications": [
+        {"case_id": "case_004", "text": "Solve 'Who pushed it' in the Analysis Lab; it brings the firmware image into your case file."}
+      ],
+      "related_chapters": ["mh_forensics", "mh_auth", "cb004_syslog"],
+      "links": {
+        "evidence": ["ev_302_firmware_image"],
+        "challenges": ["c004_pusher"],
+        "datasets": ["case_004:syslog"],
+        "scenes": ["case_004:scene_ciso"]
+      },
+      "tags": ["firmware", "maintenance account", "default password", "code signing", "ICS"]
+    },
+    {
+      "chapter_id": "cb004_recovery",
+      "title": "Watchdogs, Safe States and Recovery",
+      "category": "Response & Method",
+      "reading_minutes": 4,
+      "intro": "The city has six hours before the ransom doubles. Understanding how the controllers fail — and how they are meant to fail — tells you how to restore them without paying.",
+      "sections": [
+        {"heading": "Watchdog timers", "body": "A watchdog restarts a device when its software stops responding. One reset is a recovery; repeated resets across many controllers mean the software itself is broken, so every restart returns to the same fault."},
+        {"heading": "Fail-safe states", "body": "Signal controllers are designed to fall back to a safe state when they detect a fault, such as showing red in all directions. Frozen red signals are the safety system working — the attack is what made it necessary."},
+        {"heading": "Recovering without paying", "points": [
+          "Contain: cut the path the update came through.",
+          "Preserve: image affected controllers before reflashing.",
+          "Restore: reinstall known-good firmware from the vendor or a verified backup.",
+          "Harden: change maintenance credentials and require signed updates."
+        ], "body": "Recovery that skips preservation destroys the evidence you need to name Kestrel."}
+      ],
+      "terms": [
+        {"term": "Watchdog", "definition": "A hardware or software timer that restarts a device that stops responding."},
+        {"term": "Fail-safe", "definition": "A default state a system enters when it fails, chosen to minimise harm."},
+        {"term": "Known-good firmware", "definition": "A verified version that can be restored with confidence."}
+      ],
+      "examples": [
+        {"title": "Counting the storm", "body": "Count watchdog resets after the update time. The number shows how widely the faulty firmware spread."}
+      ],
+      "detective_notes": [
+        "The ransom note contains details about the network. Ask how the author could have known them."
+      ],
+      "applications": [
+        {"case_id": "case_004", "text": "Solve 'Reset storm' in the Analysis Lab."}
+      ],
+      "related_chapters": ["mh_incident_response", "cb004_firmware", "cb004_syslog"],
+      "links": {
+        "evidence": ["ev_301_ransom_note", "ev_302_firmware_image"],
+        "challenges": ["c004_watchdog"],
+        "datasets": ["case_004:syslog"]
+      },
+      "tags": ["watchdog", "fail-safe", "all red", "recovery", "ransomware", "known-good"]
+    }
+  ]
+}

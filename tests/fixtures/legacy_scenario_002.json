@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "scenario_002",
+  "case_id": "case_002",
+  "title": "Refunds From Nowhere",
+  "setting": {
+    "location": "VaultLine war room, Lower Parel",
+    "time_of_day": "night",
+    "atmosphere": "Whiteboards full of arrows, cold chai, and a finance team that has stopped talking.",
+    "background_asset": null,
+    "ambient_sound": null
+  },
+  "entry_scene": "scene_intro",
+  "scenes": [
+    {
+      "scene_id": "scene_intro",
+      "title": "Money Going Backwards",
+      "speaker_id": "char_mira_kade",
+      "narration": "Mira forwards you a spreadsheet with one column highlighted in red.",
+      "dialogue": [
+        "Refunds without purchases. The system thinks it's being generous.",
+        "Start with the API logs. Systems lie less than people."
+      ],
+      "unlocks_evidence": [
+        "ev_101_refund_api_log"
+      ],
+      "choices": [
+        {
+          "choice_id": "ch_002_logs",
+          "label": "Inspect the refund API log",
+          "next_scene": "scene_merchant"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_merchant",
+      "title": "The Merchant's Story",
+      "speaker_id": "char_priya_menon",
+      "narration": "Priya has printed every statement herself.",
+      "dialogue": [
+        "My shops are paying customers who never walked in. Tell me how that's possible."
+      ],
+      "unlocks_evidence": [
+        "ev_102_merchant_statement"
+      ],
+      "choices": []
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "book_id": "case001_book",
+  "kind": "case",
+  "case_id": "case_001",
+  "title": "Case Book 001 — The Midnight Breach",
+  "subtitle": "Halcyon Pay · settlement fraud · night of 13–14 November",
+  "description": "Working notes for OPERATION NIGHTFALL: what each record in the case file contains, which techniques apply to it, and what questions it can answer. Method only — the conclusions are yours to prove.",
+  "file_code": "LIB-CB-001",
+  "classification": "CASE FILE · OPERATION NIGHTFALL",
+  "chapters": [
+    {
+      "chapter_id": "cb001_gateway_log",
+      "title": "Reading the Settlement Gateway Log",
+      "category": "Logs & Time",
+      "reading_minutes": 4,
+      "intro": "Halcyon Pay's authentication gateway records every login, failure, MFA change and logout for the settlement system. It is the first record you receive and the backbone of the timeline.",
+      "sections": [
+        {"heading": "What the export contains", "body": "The Analysis Lab version covers 12–14 November; the Vault view shows the critical 01:30–02:30 window.", "points": [
+          "event_id and timestamp (gateway clock, IST)",
+          "user — the account, not necessarily the person",
+          "event — login, logout, mfa_reset, password_reset_email_opened, beneficiary_added, batch_approved, alert_raised…",
+          "source_ip, location (GeoIP or site), device fingerprint",
+          "result — success, failed, approved, acknowledged"
+        ]},
+        {"heading": "Known data-quality problems", "body": "The export came straight from the SIEM. Before counting anything, deal with:", "points": [
+          "rows ingested twice",
+          "some timestamps in DD/MM/YYYY or ISO \"T\" format",
+          "user names with stray capitals or spaces",
+          "results in upper case",
+          "missing locations"
+        ]},
+        {"heading": "Questions this log can answer", "points": [
+          "Which address produced the failed logins, and against how many accounts?",
+          "Which successful logins came from addresses new to that account?",
+          "What happened to the CFO's account between the email being opened and the transfers?",
+          "Who else was active in the window, and from where?"
+        ], "body": "Work through them in the Analysis Lab."}
+      ],
+      "terms": [
+        {"term": "Settlement gateway", "definition": "The system through which Halcyon Pay approves outbound settlement batches."},
+        {"term": "Exit node", "definition": "A public relay used to hide the true origin of a connection."},
+        {"term": "Night shift baseline", "definition": "The normal pattern of logins before midnight, used to judge what is new afterwards."}
+      ],
+      "examples": [
+        {"title": "Account vs person", "body": "The log shows the CFO's account approving a batch. The CFO says he was asleep. Both can be true: the log records the account, and you must find out who held its session."}
+      ],
+      "detective_notes": [
+        "Clean first. Duplicate rows inflate failure counts and make some addresses look busier than they were.",
+        "Check every other session in the window, not only the CFO's."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Start with the Clean & Profile tab, then group failed logins by source IP in Patterns & Anomalies."}
+      ],
+      "related_chapters": ["mh_logs", "mh_passwords", "cb001_takeover", "cb001_new_addresses"],
+      "links": {
+        "evidence": ["ev_001_auth_log"],
+        "findings": ["f_001_exit", "f_001_sessions"],
+        "challenges": ["c001_clean_count", "c001_exit_ip"],
+        "datasets": ["case_001:auth"],
+        "scenes": ["case_001:server_logs", "case_001:breach_alert"]
+      },
+      "tags": ["authentication log", "gateway", "SIEM", "failed login", "Halcyon Pay"]
+    },
+    {
+      "chapter_id": "cb001_takeover",
+      "title": "Account Takeover and the MFA Trail",
+      "category": "Identity & Access",
+      "reading_minutes": 4,
+      "intro": "The CFO's credentials signed every transfer. Before you decide who used them, reconstruct how the account changed hands: a message, a reset, a login, an action.",
+      "sections": [
+        {"heading": "The sequence to rebuild", "body": "Order these events from the gateway log and the preserved email, with exact times:", "points": [
+          "the password-reset email being opened",
+          "the MFA reset and how it was approved",
+          "the next successful login to the CFO account, and its source",
+          "the first beneficiary added and the batch approval"
+        ]},
+        {"heading": "Reading the security-key email", "body": "The email is styled as an internal IT notice. Its evidence lives in the details: the sender domain, the Reply-To address, who registered the domain and which server sent it. Each detail can be examined in the Vault."},
+        {"heading": "Why the gap matters", "body": "The minutes between an MFA reset and a login from a new address show whether the reset was the owner fixing his phone or someone else enrolling a new device. Measure it on the cleaned log."}
+      ],
+      "diagram": {"kind": "flow", "title": "Account takeover chain", "steps": [
+        {"label": "Lure", "detail": "security-key email"},
+        {"label": "Reset", "detail": "MFA changed"},
+        {"label": "Login", "detail": "from a new source"},
+        {"label": "Payees", "detail": "beneficiaries added"},
+        {"label": "Approval", "detail": "batch signed"}
+      ]},
+      "terms": [
+        {"term": "MFA reset", "definition": "Re-enrolling the second factor. Approved resets look legitimate in logs."},
+        {"term": "Look-alike domain", "definition": "A domain made to resemble a real one, such as an extra word or a different ending."},
+        {"term": "Session", "definition": "What the gateway trusts after login; whoever holds it acts as the account."}
+      ],
+      "examples": [
+        {"title": "Measuring from the right event", "body": "Two clocks start naturally here: the email being opened and the MFA reset. They answer different questions. State which one you measured from."}
+      ],
+      "detective_notes": [
+        "The CFO is a victim until evidence says otherwise. Interview him as a witness.",
+        "Tie the email to the login: if the infrastructure that sent the lure also logged in, the two events share an operator."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Examine the security-key email in the Vault and solve the 'Reset to takeover' challenge in the Lab."}
+      ],
+      "related_chapters": ["mh_auth", "mh_social_engineering", "mh_time", "cb001_gateway_log"],
+      "links": {
+        "evidence": ["ev_001_auth_log", "ev_002_phish_email"],
+        "findings": ["f_001_mfa", "f_002_domain", "f_002_replyto", "f_002_registrant", "f_002_origin"],
+        "challenges": ["c001_mfa_gap"],
+        "datasets": ["case_001:auth"],
+        "scenes": ["case_001:mfa_trail", "case_001:call_cfo"]
+      },
+      "tags": ["account takeover", "MFA", "phishing", "security key", "CFO"]
+    },
+    {
+      "chapter_id": "cb001_new_addresses",
+      "title": "Unfamiliar Addresses and Baselines",
+      "category": "Data Analysis",
+      "reading_minutes": 3,
+      "intro": "\"New IP\" is one of the most common alerts in any security team, and one of the most misread. This chapter shows how to use it without jumping to conclusions.",
+      "sections": [
+        {"heading": "Building the baseline", "body": "Take every successful login before midnight on 14 November and record which addresses each account normally uses. A login after midnight from an address not in that account's set is flagged as new."},
+        {"heading": "Reading the flags", "points": [
+          "A new private address from the office VPN pool may be routine.",
+          "A new public address is worth a closer look.",
+          "A new address right after an MFA reset deserves the closest look of all."
+        ], "body": "Combine the new-IP flag with the address type and with what happened just before."}
+      ],
+      "terms": [
+        {"term": "Baseline period", "definition": "The time span used to learn normal behaviour (here: before 00:00 on 14 November)."},
+        {"term": "False positive", "definition": "A flag raised on harmless activity."}
+      ],
+      "examples": [
+        {"title": "Three flags, three stories", "body": "Each flagged login has its own explanation. Select the records the detector flags, then check each address in the IP analysis before treating any as hostile."}
+      ],
+      "detective_notes": [
+        "Document why you dismissed a flag as well as why you escalated one."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The 'Unfamiliar addresses' Lab challenge asks you to select every post-midnight login from an address new to its account."}
+      ],
+      "related_chapters": ["mh_ip_traffic", "mh_data_analysis", "cb001_gateway_log"],
+      "links": {
+        "evidence": ["ev_001_auth_log"],
+        "challenges": ["c001_new_ip_logins"],
+        "datasets": ["case_001:auth"]
+      },
+      "tags": ["baseline", "new IP", "anomaly", "false positive"]
+    },
+    {
+      "chapter_id": "cb001_contractors",
+      "title": "Contractor Accounts and Deprovisioning",
+      "category": "Identity & Access",
+      "reading_minutes": 3,
+      "intro": "Halcyon Pay uses external contractors with '_ext' accounts. An account whose contract has ended but which still works is invisible to most monitoring — every login looks like routine use.",
+      "sections": [
+        {"heading": "The staff directory", "body": "The identity team's export lists every account with settlement access.", "points": [
+          "account, owner, department",
+          "employment_type — employee, contractor or service",
+          "status — ACTIVE or DISABLED",
+          "contract_end — empty for permanent staff",
+          "groups — the access the account holds"
+        ]},
+        {"heading": "The join", "body": "Neither file alone is suspicious. Join the gateway log to the directory on the account name and compare each successful login with the account's contract_end. Any login after that date is a fact that needs explaining."},
+        {"heading": "What to check next", "points": [
+          "Was a deprovisioning ticket raised, and was it ever assigned?",
+          "Does the account hold a VPN certificate that was never revoked?",
+          "When was its last interactive login?"
+        ], "body": "The account record in the Vault answers these once discovered."}
+      ],
+      "terms": [
+        {"term": "Deprovisioning ticket", "definition": "The request to disable a leaver's access."},
+        {"term": "Dormant account", "definition": "An account that should be unused but still works."}
+      ],
+      "examples": [
+        {"title": "Status says ACTIVE", "body": "An account can be ACTIVE in the directory and still have no business logging in. Status reflects what was configured, not what was intended."}
+      ],
+      "detective_notes": [
+        "A working account is an opportunity, not proof of who used it. Connect it to infrastructure and timing."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Solve 'Ghost contractor' in the Lab, then examine the contractor account record in the Vault."}
+      ],
+      "related_chapters": ["mh_auth", "mh_data_analysis", "cb001_wire"],
+      "links": {
+        "evidence": ["ev_006_contractor_account"],
+        "findings": ["f_006_ticket", "f_006_lastlogin"],
+        "challenges": ["c001_expired_contract"],
+        "datasets": ["case_001:directory", "case_001:auth"],
+        "scenes": ["case_001:dormant_account"]
+      },
+      "tags": ["contractor", "deprovisioning", "dormant account", "staff directory", "join"]
+    },
+    {
+      "chapter_id": "cb001_wire",
+      "title": "The Wire: VPN Tunnels and Network Flows",
+      "category": "Networks",
+      "reading_minutes": 4,
+      "intro": "The perimeter capture and the edge flow records show what crossed the network between 22:00 and 03:00. They let you connect an account to a tunnel and a tunnel to the moment of the attack.",
+      "sections": [
+        {"heading": "The network flow export", "points": [
+          "flow_id, timestamp, src_ip",
+          "dst_host and dst_port — which internal service was reached",
+          "protocol, bytes_out, bytes_in, duration_s",
+          "vpn_profile — the certificate profile of a tunnel, when there is one",
+          "detail — a short description of the flow"
+        ], "body": "Most rows are routine traffic. Filter them out first."},
+        {"heading": "Staging", "body": "Attackers often prepare a session before using it: a small flow to the target service minutes before the real action. Look at which tunnels touched the settlement gateway shortly before the 02:09 login."},
+        {"heading": "Correlating across systems", "body": "Take the public addresses from the gateway log, the network flows and the transfer approvals, and intersect them. An address present in all three is infrastructure shared by the whole operation."}
+      ],
+      "diagram": {"kind": "compare", "title": "Two views of the same night", "left": {"title": "Packet capture (Vault)", "points": ["full detail", "01:30–02:30", "certificates and payloads"]}, "right": {"title": "Flow records (Lab)", "points": ["summaries", "22:00–03:00", "volumes, hosts, profiles"]}},
+      "terms": [
+        {"term": "VPN profile", "definition": "The certificate-based identity a tunnel authenticated with."},
+        {"term": "Staging", "definition": "Preparing a path or session before the main action."},
+        {"term": "Certificate revocation", "definition": "Invalidating a certificate so it can no longer authenticate."}
+      ],
+      "examples": [
+        {"title": "Inside and outside together", "body": "An internal tunnel and an external address can be two hands of one operator. Compare their timing to the second."}
+      ],
+      "detective_notes": [
+        "A certificate name points to whoever it was issued to. Confirm when it was issued and whether it was revoked before you rely on it."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The network flow dataset unseals once the VPN capture is in your case file."}
+      ],
+      "related_chapters": ["mh_networks", "mh_ip_traffic", "cb001_contractors"],
+      "links": {
+        "evidence": ["ev_005_vpn_capture"],
+        "findings": ["f_005_cert", "f_005_staging"],
+        "challenges": ["c001_vpn_profile", "c001_common_ip"],
+        "datasets": ["case_001:netflow"],
+        "scenes": ["case_001:network_analysis", "case_001:vpn_profile"]
+      },
+      "tags": ["VPN", "netflow", "packet capture", "staging", "certificate", "correlation"]
+    },
+    {
+      "chapter_id": "cb001_money",
+      "title": "Following Settlement Batch SB-7731",
+      "category": "Financial Crime",
+      "reading_minutes": 4,
+      "intro": "Batch SB-7731 sent 37 transfers totalling ₹4.82 crore. The ledger shows where the money went, how fast the payees appeared, and how it is meant to leave.",
+      "sections": [
+        {"heading": "The ledger extract", "points": [
+          "transfer_id, timestamp, batch_id",
+          "beneficiary and beneficiary_added_at",
+          "ifsc — the receiving bank branch",
+          "amount_inr, approved_by, session_ip"
+        ], "body": "A week of routine settlements plus the night batches. Some rows of the night batch were exported twice."},
+        {"heading": "Patterns to test", "points": [
+          "Concentration: how many night transfers went to each IFSC?",
+          "Payee age: minutes between beneficiary_added_at and the transfer.",
+          "Amounts: are they kept just under a limit?",
+          "Session: which address approved the batch?"
+        ], "body": "Compare SB-7731 with the routine batch SB-7729 that the batch service ran the same night."},
+        {"heading": "The clock is running", "body": "The ledger closes at dawn, and examination of the batch can reveal a scheduled cash-out. What you do with the receiving accounts affects how the case ends."}
+      ],
+      "terms": [
+        {"term": "SB-7731", "definition": "The settlement batch approved at 02:14 IST on 14 November."},
+        {"term": "IFSC", "definition": "The 11-character code identifying an Indian bank branch."},
+        {"term": "Cash-out", "definition": "Withdrawing stolen funds before they can be frozen."}
+      ],
+      "examples": [
+        {"title": "A routine batch for contrast", "body": "Batch SB-7729 ran earlier the same night under the batch service account. Compare its payee ages, amounts and approving session with SB-7731 before deciding what is unusual."}
+      ],
+      "detective_notes": [
+        "Count on the cleaned ledger; duplicates are an export problem, not extra theft.",
+        "Freezing and watching the funds are both legitimate choices with different consequences."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "The transfers dataset unseals when the settlement batch enters your case file."}
+      ],
+      "related_chapters": ["mh_financial_crime", "mh_data_analysis", "cb001_correlation"],
+      "links": {
+        "evidence": ["ev_004_transfer_batch"],
+        "findings": ["f_004_branch", "f_004_session", "f_004_cashout"],
+        "challenges": ["c001_branch", "c001_fresh_beneficiaries"],
+        "datasets": ["case_001:transfers"],
+        "scenes": ["case_001:ledger_trace"]
+      },
+      "tags": ["SB-7731", "transfers", "beneficiary", "IFSC", "mule", "ledger", "cash-out"]
+    },
+    {
+      "chapter_id": "cb001_correlation",
+      "title": "Correlating the Evidence Before You Accuse",
+      "category": "Response & Method",
+      "reading_minutes": 4,
+      "intro": "Several people were awake and connected on the night of the breach. Your final accusation is judged on what you can prove, so bring the threads together deliberately.",
+      "sections": [
+        {"heading": "The people in the file", "points": [
+          "Mira Kade — Lead Investigator, Cyber Crime Cell.",
+          "Arjun Rao — Chief Financial Officer; his account signed the batch.",
+          "Lena Fischer — Night-Shift Operations Analyst; she raised an alert at 02:20.",
+          "Sam Okoro — Contract Penetration Tester; his contract ended two weeks before the breach."
+        ], "body": "Interview them in the Interview Room and record their statements."},
+        {"heading": "Threads to connect", "points": [
+          "The lure: who sent it and through which infrastructure?",
+          "The access: which account, tunnel and address reached the gateway?",
+          "The money: which session approved the batch and where did it go?",
+          "The people: whose statements agree with the records, and whose do not?"
+        ], "body": "A strong accusation is supported by at least two independent records for each thread."},
+        {"heading": "The night-shift chat", "body": "The #ops-night export shows how the 02:20 alert was handled and what the analysts noticed earlier in the night. Use it to test statements, not to replace evidence."}
+      ],
+      "terms": [
+        {"term": "Contradiction", "definition": "A statement that conflicts with a record. The game records each one you prove."},
+        {"term": "Corroboration", "definition": "Independent records agreeing on the same fact."}
+      ],
+      "examples": [
+        {"title": "Evidence table", "body": "List each person in a row and each thread in a column. Fill each cell with evidence for or against. Empty columns show what you still need."}
+      ],
+      "detective_notes": [
+        "Accusing the wrong person, or the right person without evidence, both have consequences in this case.",
+        "Ask whether anyone acted negligently rather than maliciously; they are different findings."
+      ],
+      "applications": [
+        {"case_id": "case_001", "text": "Use the War Room to review your leads and the Evidence Network to see which threads are connected before you name the breach."}
+      ],
+      "related_chapters": ["mh_methodology", "mh_incident_response", "cb001_money", "cb001_wire"],
+      "links": {
+        "evidence": ["ev_003_chat_export"],
+        "findings": ["f_003_ack", "f_003_okoro"],
+        "challenges": ["c001_common_ip"],
+        "scenes": ["case_001:war_room", "case_001:accusation", "case_001:interview_lena", "case_001:lena_notes"]
+      },
+      "tags": ["correlation", "accusation", "witness", "chat export", "contradiction", "evidence table"]
+    }
+  ]
+}

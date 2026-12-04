@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "description": "XP for each eligible action. Every reward is paid once per player (idempotency key), so reopening, replaying or navigating never pays twice. Incorrect actions have no entry and earn nothing.",
+  "evidence_discovered": {
+    "critical": 25,
+    "standard": 10
+  },
+  "finding_revealed": {
+    "key": 30,
+    "supporting": 15,
+    "context": 5
+  },
+  "challenge_solved": {
+    "first_try": 40,
+    "after_retry": 25
+  },
+  "objective_completed": 50,
+  "contradiction_proven": 30,
+  "decision_supported": 20,
+  "correct_accusation": 150,
+  "case_completion": {
+    "grade": {
+      "S": 500,
+      "A": 400,
+      "B": 300,
+      "C": 180,
+      "D": 80,
+      "F": 0
+    },
+    "outcome_bonus": {
+      "solved_strong": 150,
+      "solved_consequences": 60,
+      "solved_weak": 20,
+      "preliminary": 50,
+      "cold_case": 0,
+      "wrong_accusation": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+timestamp,user,event,source_ip,location,result
+2026-11-14T01:31:12+05:30,svc_batch,login,10.0.4.21,internal,success
+2026-11-14T01:44:03+05:30,arjun.rao,password_reset_email_opened,49.205.18.77,Mysuru IN,success
+2026-11-14T01:52:40+05:30,arjun.rao,mfa_reset,185.220.101.47,unknown,approved
+2026-11-14T02:02:15+05:30,lena.fischer,login,10.0.7.88,internal,success
+2026-11-14T02:09:58+05:30,arjun.rao,login,185.220.101.47,unknown,success
+2026-11-14T02:10:41+05:30,arjun.rao,beneficiary_added,185.220.101.47,unknown,success
+2026-11-14T02:14:00+05:30,arjun.rao,batch_approved,185.220.101.47,unknown,success
+2026-11-14T02:20:33+05:30,lena.fischer,alert_raised,10.0.7.88,internal,acknowledged
+2026-11-14T02:27:09+05:30,arjun.rao,logout,185.220.101.47,unknown,success

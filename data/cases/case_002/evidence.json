@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_002",
+  "evidence": [
+    {
+      "evidence_id": "ev_101_refund_api_log",
+      "title": "Refund API Access Log",
+      "type": "log_file",
+      "source": "VaultLine API gateway",
+      "collected_at": "2026-11-23T01:10:00+05:30",
+      "unlocked_by_default": true,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Every call to the refund service over the last 72 hours, including caller tokens.",
+      "linked_characters": [
+        "char_victor_hale",
+        "char_dev_iyer"
+      ],
+      "integrity_hash": "sha256:4b1e8c2d7a9f3e5b6c1d8a2f7e4b9c3d5a6f1e8b2c7d4a9e3f5b6c1d8a2e7f4b",
+      "clues": [
+        {
+          "clue_id": "clue_101_debug_route",
+          "text": "214 refunds were routed through /v1/refunds/_debug, a path missing from the public API docs.",
+          "is_critical": true
+        },
+        {
+          "clue_id": "clue_102_test_token",
+          "text": "All debug calls used token tk_test_77a, issued to the integration team in March.",
+          "is_critical": true
+        }
+      ]
+    },
+    {
+      "evidence_id": "ev_102_merchant_statement",
+      "title": "Merchant Settlement Statement",
+      "type": "financial_record",
+      "source": "VaultLine finance",
+      "collected_at": "2026-11-23T02:30:00+05:30",
+      "unlocked_by_default": false,
+      "dataset_file": null,
+      "asset_file": null,
+      "summary": "Daily settlement totals for the affected merchants, showing refunds exceeding sales.",
+      "linked_characters": [
+        "char_priya_menon"
+      ],
+      "integrity_hash": "sha256:8c3f1a6e2d9b4c7a5e1f8d3b6a2c9e4f7b1d5a8c3e6f2b9d4a7c1e5f8b3d6a2c",
+      "clues": [
+        {
+          "clue_id": "clue_103_negative_days",
+          "text": "Three merchants recorded more refunds than sales on 21 November.",
+          "is_critical": false
+        }
+      ]
+    }
+  ]
+}

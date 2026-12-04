@@ -1,0 +1,94 @@
+/* =========================================================================
+   EXIT 404 — responsive.css
+   Breakpoints and accessibility preferences. Loaded last.
+   ========================================================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .x-hero { padding: 2rem 1.25rem; }
+  .x-hero__subtitle { letter-spacing: 0.28em; font-size: 0.9rem; }
+  .x-card__title { font-size: 1.6rem; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  .block-container { padding-left: 0.9rem; padding-right: 0.9rem; }
+
+  .x-statusbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    font-size: 0.68rem;
+  }
+
+  .x-hero { margin: 1rem 0; padding: 1.75rem 1rem; }
+  .x-hero__mark { width: 48px; height: 48px; }
+  .x-eyebrow { letter-spacing: 0.18em; font-size: 0.68rem; }
+  .x-hero__subtitle { letter-spacing: 0.18em; font-size: 0.78rem; }
+  .x-hero__tagline { font-size: 0.85rem; }
+
+  .x-grid-2 { grid-template-columns: 1fr; }
+  .x-card { padding: 1.1rem; }
+  .x-card__header { flex-direction: column; align-items: flex-start; }
+  .x-card__title { font-size: 1.35rem; }
+
+  .x-diag__row { flex-direction: column; gap: 0.2rem; }
+  .stButton > button { letter-spacing: 0.14em; }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .glitch::before, .glitch::after { display: none; }
+}
+
+/* High-contrast preference */
+@media (prefers-contrast: more) {
+  :root {
+    --text-muted: rgba(232, 238, 247, 0.85);
+    --border-subtle: rgba(35, 137, 255, 0.45);
+  }
+}
+
+/* --- Phase 2 screens ------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .x-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .x-stat-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .x-achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .x-brand__screen { display: none; }
+  .x-mission-banner__stamp { display: none; }
+  .x-fact { grid-template-columns: 20px 96px 1fr; }
+}
+
+@media (max-width: 640px) {
+  .st-key-topnav { position: static; }
+  .x-guide-grid, .x-achievement-grid, .x-stat-grid--2, .x-stat-grid--3 { grid-template-columns: 1fr; }
+  .x-player { flex-direction: column; align-items: flex-start; }
+  .x-mission-banner__content { padding: 1.4rem 1.1rem; }
+  .x-char-card { flex-direction: column; }
+  .x-char-card__frame { flex-basis: auto; width: 96px; }
+  .x-objective { grid-template-columns: auto 1fr; }
+  .x-objective__state { display: none; }
+  .x-fact { grid-template-columns: 20px 1fr; }
+  .x-fact__value { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="st-key-screen_"], .x-xp__fill, .x-discovery, .x-mission-banner__stamp { animation: none !important; }
+}
+
+/* Keep the top nav a compact wrapped row when Streamlit stacks columns */
+@media (max-width: 640px) {
+  .st-key-topnav [data-testid="stHorizontalBlock"] { flex-direction: row; flex-wrap: wrap; gap: 0.25rem; }
+  .st-key-topnav [data-testid="stColumn"] { flex: 1 1 18% !important; min-width: 0 !important; width: auto !important; }
+  .st-key-topnav [data-testid="stColumn"]:first-child { flex-basis: 100% !important; }
+  .st-key-topnav .stButton > button { padding: 0.35rem 0.2rem; }
+  .st-key-topnav .stButton > button p { font-size: 0.62rem; letter-spacing: 0.06em; }
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_004",
+  "description": "Evaluation of OPERATION GRIDLOCK (Phase 9.1: full attribution and recovery stage). Accusation flags, evidence sufficiency and outcome classes mirror the scenario's own ending conditions; the culprit comes from case.json.",
+  "weights": {
+    "evidence": 22,
+    "analysis": 24,
+    "decisions": 20,
+    "interviews": 0,
+    "objectives": 16,
+    "outcome": 18
+  },
+  "accusations": {
+    "accused_kestrel": "char_kestrel",
+    "accused_tomas": "char_tomas_reyes"
+  },
+  "evidence_sufficiency": {
+    "all": [
+      {
+        "flag": "entry_established"
+      },
+      {
+        "flag": "ransom_analysed"
+      },
+      {
+        "flag": "kestrel_linked"
+      }
+    ]
+  },
+  "decision_rules": [
+    {
+      "rule_id": "accusation_backed",
+      "label": "Accusation backed by the file",
+      "points": 3,
+      "applies": {
+        "flag": "accused_kestrel"
+      },
+      "supported": {
+        "all": [
+          {
+            "flag": "entry_established"
+          },
+          {
+            "flag": "ransom_analysed"
+          },
+          {
+            "flag": "kestrel_linked"
+          }
+        ]
+      },
+      "praise": "The entry point, the firmware push and the ransom note were tied together before attributing the attack.",
+      "mistake": "Attributed the attack before the file showed how the intruder got in and tied the note to the firmware push."
+    },
+    {
+      "rule_id": "accusation_wrong",
+      "label": "Accusation matches the evidence",
+      "points": 3,
+      "applies": {
+        "flag": "accused_tomas"
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Accused someone because an account carried their name, not because the evidence showed they used it.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "accusation_withheld",
+      "label": "Case brought to a conclusion",
+      "points": 3,
+      "applies": {
+        "flag": "case_held"
+      },
+      "supported": {
+        "always": false
+      },
+      "mistake": "Asked for more time at the accusation instead of naming a suspect.",
+      "list_mistake": false
+    },
+    {
+      "rule_id": "recovery_decision",
+      "label": "Recovery of signal control",
+      "points": 2,
+      "applies": {
+        "any": [
+          {
+            "flag": "grid_restored"
+          },
+          {
+            "flag": "reflashed_unpreserved"
+          },
+          {
+            "flag": "ransom_paid"
+          }
+        ]
+      },
+      "supported": {
+        "flag": "grid_restored"
+      },
+      "praise": "Contained, preserved, restored from verified firmware and hardened the credentials, without paying.",
+      "mistake": "Restored the signals by paying the ransom or by reflashing without preserving the controllers."
+    },
+    {
+      "rule_id": "premature_accusation",
+      "label": "Timing of the accusation",
+      "points": 2,
+      "applies": {
+        "decision": "ch_004_premature_accuse"
+      },
+      "supported": {
+        "any": [
+          {
+            "all": [
+              {
+                "objective": "obj4_entry"
+              },
+              {
+                "objective": "obj4_kestrel"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj4_entry"
+              },
+              {
+                "objective": "obj4_restore"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "objective": "obj4_kestrel"
+              },
+              {
+                "objective": "obj4_restore"
+              }
+            ]
+          }
+        ]
+      },
+      "praise": "Named a suspect early, but with most objectives already established.",
+      "mistake": "Went to the accusation before establishing at least two of the three objectives."
+    }
+  ],
+  "outcomes": {
+    "end_004_grid_restored": {
+      "class": "solved_strong",
+      "score": 1.0,
+      "impact": "prevented",
+      "note": "Signal control was restored from verified firmware without paying, and the attribution was tied to the entry point and the firmware push."
+    },
+    "end_004_ransom_paid": {
+      "class": "solved_consequences",
+      "score": 0.5,
+      "impact": "not_prevented",
+      "note": "The attribution was right, but the city paid the ransom."
+    },
+    "end_004_recovery_incomplete": {
+      "class": "solved_consequences",
+      "score": 0.55,
+      "impact": "not_prevented",
+      "note": "The attribution was right, but recovery skipped preservation or did not happen."
+    },
+    "end_004_thin_attribution": {
+      "class": "solved_weak",
+      "score": 0.4,
+      "impact": "not_applicable",
+      "note": "The attribution rested on the note's signature alone."
+    },
+    "end_004_wrong_engineer": {
+      "class": "wrong_accusation",
+      "score": 0.0,
+      "impact": "not_prevented",
+      "note": "The account name was mistaken for the person who used it; the price doubled."
+    },
+    "end_004_cold_case": {
+      "class": "cold_case",
+      "score": 0.1,
+      "impact": "not_prevented",
+      "note": "No one was named and the ransom deadline passed."
+    }
+  }
+}

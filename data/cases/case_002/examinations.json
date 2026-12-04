@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_002",
+  "evidence": {
+    "ev_101_refund_api_log": {
+      "category": "Access logs",
+      "importance": "critical",
+      "relevance": "Every refund call, with the token that made it.",
+      "view": {
+        "kind": "table",
+        "caption": "Refund API gateway · 21–23 November (sample)",
+        "columns": ["Time", "Route", "Token", "Order match", "Amount (₹)"],
+        "rows": [
+          ["21 Nov 22:14", "/v1/refunds", "tk_live_91c", "OK", "1,240"],
+          ["21 Nov 23:02", "/v1/refunds/_debug", "tk_test_77a", "SKIPPED", "48,000"],
+          ["21 Nov 23:02", "/v1/refunds/_debug", "tk_test_77a", "SKIPPED", "47,500"],
+          ["22 Nov 00:10", "/v1/refunds", "tk_live_3fe", "OK", "820"],
+          ["22 Nov 01:44", "/v1/refunds/_debug", "tk_test_77a", "SKIPPED", "49,900"]
+        ]
+      },
+      "findings": [
+        { "finding_id": "f_101_debug", "action": "Group calls by route", "significance": "key",
+          "text": "214 refunds used /v1/refunds/_debug, which skips order matching entirely.", "highlight": ["/v1/refunds/_debug"] },
+        { "finding_id": "f_101_token", "action": "Trace the calling token", "significance": "key",
+          "requires": { "finding": "f_101_debug" }, "locked_hint": "Find the unusual route first.",
+          "text": "Every debug call used tk_test_77a, issued to the integration team in March.", "highlight": ["tk_test_77a"] }
+      ]
+    }
+  }
+}
